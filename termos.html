@@ -1,8 +1,29 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+
+    <!--
+        CASA CONTABIL
+        ARQUIVO: termos.html
+        VERSAO DO DOCUMENTO: 1.1.0
+        ETAPA: 13
+
+        TERMOS DE USO E CONTRATACAO
+
+        - Condicoes comerciais.
+        - Contratacao eletronica.
+        - Pagamento Pix.
+        - Cancelamento.
+        - Direito de arrependimento.
+        - Devolucao de valores.
+        - Responsabilidade profissional.
+        - Protecao de dados.
+        - Seguranca.
+
+        Documento preliminar de homologacao.
+        Publicacao comercial sujeita a revisao.
+    -->
 
     <meta charset="UTF-8">
 
@@ -10,941 +31,4806 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="robots"
-          content="noindex, nofollow">
+          content="noindex, nofollow, noarchive">
+
+    <meta name="referrer"
+          content="no-referrer">
 
     <meta name="theme-color"
           content="#0A2540">
 
-    <title>Termos de Contratação | Casa Contábil</title>
+    <meta name="description"
+          content="Termos de uso, contratação, pagamentos, cancelamentos e condições de prestação de serviços da Casa Contábil.">
+
+    <title>
+        Termos de Contratação | Casa Contábil
+    </title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
+    <!-- ================================================
+         ESTILOS EXCLUSIVOS DOS TERMOS
+
+         Manter os estilos isolados para evitar
+         interferencias nas demais paginas.
+         ================================================ -->
+
+    <style>
+
+        body.cc-terms-page {
+
+            --terms-primary: #0A2540;
+            --terms-gold: #B8935B;
+            --terms-background: #F4F6F9;
+            --terms-surface: #FFFFFF;
+            --terms-text: #344054;
+            --terms-muted: #667085;
+            --terms-border: #E1E6ED;
+
+            margin: 0;
+            background: var(--terms-background);
+            color: var(--terms-text);
+
+            font-family: "Inter", Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+
+        }
+
+        .cc-terms-page *,
+        .cc-terms-page *::before,
+        .cc-terms-page *::after {
+
+            box-sizing: border-box;
+
+        }
+
+        .cc-terms-page [hidden] {
+
+            display: none !important;
+
+        }
+
+        .cc-terms-page a {
+
+            color: var(--terms-primary);
+            overflow-wrap: anywhere;
+
+        }
+
+        .cc-terms-page a:focus-visible {
+
+            outline: 3px solid var(--terms-gold);
+            outline-offset: 4px;
+
+        }
+
+        .cc-terms-page h1,
+        .cc-terms-page h2,
+        .cc-terms-page h3 {
+
+            font-family: "Montserrat", Arial, sans-serif;
+            color: var(--terms-primary);
+            line-height: 1.4;
+
+        }
+
+        .cc-terms-container {
+
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+
+        }
+
+        /* Acessibilidade */
+
+        .cc-terms-skip {
+
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            z-index: 9999;
+
+            padding: 12px 20px;
+
+            background: #FFFFFF;
+            color: #0A2540;
+
+            border: 2px solid #B8935B;
+            border-radius: 6px;
+
+        }
+
+        .cc-terms-skip:focus {
+
+            top: 12px;
+
+        }
+
+        /* Cabecalho */
+
+        .cc-terms-header {
+
+            background: var(--terms-primary);
+            border-bottom: 3px solid var(--terms-gold);
+            color: #FFFFFF;
+
+        }
+
+        .cc-terms-header-inner {
+
+            min-height: 90px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 24px;
+            padding: 16px 0;
+
+        }
+
+        .cc-terms-brand {
+
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            text-decoration: none;
+            color: #FFFFFF !important;
+
+        }
+
+        .cc-terms-brand svg {
+
+            flex-shrink: 0;
+            color: var(--terms-gold);
+
+        }
+
+        .cc-terms-brand strong {
+
+            display: block;
+
+            font-family: "Montserrat", Arial, sans-serif;
+            font-size: 19px;
+            letter-spacing: 1px;
+
+        }
+
+        .cc-terms-brand small {
+
+            display: block;
+            color: #D3DCE6;
+            font-size: 11px;
+
+        }
+
+        .cc-terms-header-link {
+
+            color: #FFFFFF !important;
+            font-size: 13px;
+            text-decoration: none;
+
+        }
+
+        /* Conteudo principal */
+
+        .cc-terms-main {
+
+            padding: 42px 0 64px;
+
+        }
+
+        .cc-terms-breadcrumb {
+
+            margin-bottom: 20px;
+
+            font-size: 13px;
+            color: var(--terms-muted);
+
+        }
+
+        .cc-terms-breadcrumb a {
+
+            text-decoration: none;
+
+        }
+
+        .cc-terms-heading {
+
+            margin-bottom: 26px;
+
+        }
+
+        .cc-terms-eyebrow {
+
+            margin: 0 0 10px;
+
+            color: #80602D;
+
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+
+        }
+
+        .cc-terms-heading h1 {
+
+            margin: 0 0 14px;
+
+            font-size: clamp(26px, 4vw, 38px);
+
+        }
+
+        .cc-terms-heading p {
+
+            margin: 0;
+
+        }
+
+        .cc-terms-metadata {
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 24px;
+
+            margin-top: 18px;
+
+            font-size: 12px;
+            color: var(--terms-muted);
+
+        }
+
+        /* Aviso de homologacao */
+
+        .cc-terms-environment {
+
+            margin-bottom: 24px;
+            padding: 20px 24px;
+
+            background: #FFF8EB;
+            border: 1px solid #E6D3B2;
+            border-left: 4px solid var(--terms-gold);
+
+            border-radius: 8px;
+
+        }
+
+        .cc-terms-environment strong {
+
+            color: #725321;
+
+        }
+
+        .cc-terms-environment p {
+
+            margin: 8px 0 0;
+
+        }
+
+        /* Resumo comercial */
+
+        .cc-terms-summary {
+
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: 16px;
+            margin-bottom: 28px;
+
+        }
+
+        .cc-terms-summary-item {
+
+            padding: 20px;
+
+            background: #FFFFFF;
+            border: 1px solid var(--terms-border);
+
+            border-radius: 10px;
+
+        }
+
+        .cc-terms-summary-item small {
+
+            display: block;
+
+            color: var(--terms-muted);
+            font-size: 12px;
+
+        }
+
+        .cc-terms-summary-item strong {
+
+            display: block;
+            margin: 6px 0;
+
+            color: var(--terms-primary);
+            font-size: 19px;
+
+        }
+
+        .cc-terms-summary-item p {
+
+            margin: 0;
+            font-size: 13px;
+
+        }
+
+        /* Estrutura do documento */
+
+        .cc-terms-layout {
+
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+
+            gap: 24px;
+            align-items: start;
+
+        }
+
+        /* Indice */
+
+        .cc-terms-navigation {
+
+            position: sticky;
+            top: 20px;
+
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+
+            padding: 20px;
+
+            background: #FFFFFF;
+            border: 1px solid var(--terms-border);
+            border-radius: 10px;
+
+        }
+
+        .cc-terms-navigation h2 {
+
+            margin: 0 0 16px;
+
+            font-size: 16px;
+
+        }
+
+        .cc-terms-navigation ol {
+
+            margin: 0;
+            padding-left: 22px;
+
+        }
+
+        .cc-terms-navigation li {
+
+            margin-bottom: 9px;
+
+            font-size: 12px;
+            line-height: 1.6;
+
+        }
+
+        .cc-terms-navigation a {
+
+            text-decoration: none;
+
+        }
+
+        .cc-terms-navigation a:hover {
+
+            text-decoration: underline;
+
+        }
+
+        /* Documento */
+
+        .cc-terms-document {
+
+            min-width: 0;
+            padding: 34px;
+
+            background: #FFFFFF;
+            border: 1px solid var(--terms-border);
+
+            border-radius: 12px;
+
+        }
+
+        .cc-terms-section {
+
+            padding-bottom: 28px;
+            margin-bottom: 28px;
+
+            border-bottom: 1px solid var(--terms-border);
+
+            scroll-margin-top: 24px;
+
+        }
+
+        .cc-terms-section:last-child {
+
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: 0;
+
+        }
+
+        .cc-terms-section h2 {
+
+            margin: 0 0 18px;
+            font-size: 21px;
+
+        }
+
+        .cc-terms-section h3 {
+
+            margin: 22px 0 12px;
+            font-size: 16px;
+
+        }
+
+        .cc-terms-section p {
+
+            margin: 0 0 14px;
+
+        }
+
+        .cc-terms-section ul,
+        .cc-terms-section ol {
+
+            padding-left: 24px;
+            margin: 14px 0 20px;
+
+        }
+
+        .cc-terms-section li {
+
+            margin-bottom: 8px;
+
+        }
+
+        /* Informacoes importantes */
+
+        .cc-terms-highlight {
+
+            margin: 20px 0;
+            padding: 20px;
+
+            background: #F5F8FB;
+            border-left: 4px solid var(--terms-primary);
+            border-radius: 6px;
+
+        }
+
+        .cc-terms-highlight strong {
+
+            color: var(--terms-primary);
+
+        }
+
+        .cc-terms-highlight p:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+        .cc-terms-cancellation {
+
+            margin: 20px 0;
+            padding: 22px;
+
+            background: #FFFAF1;
+            border: 1px solid #E7D7BB;
+            border-radius: 8px;
+
+        }
+
+        .cc-terms-cancellation strong {
+
+            color: #725321;
+
+        }
+
+        .cc-terms-cancellation p:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+        /* Tabelas */
+
+        .cc-terms-table-wrapper {
+
+            width: 100%;
+            overflow-x: auto;
+
+            margin: 20px 0;
+
+            border: 1px solid var(--terms-border);
+            border-radius: 8px;
+
+        }
+
+        .cc-terms-table {
+
+            width: 100%;
+            min-width: 460px;
+
+            border-collapse: collapse;
+
+            font-size: 13px;
+
+        }
+
+        .cc-terms-table th,
+        .cc-terms-table td {
+
+            padding: 13px 15px;
+            text-align: left;
+            vertical-align: top;
+
+            border-bottom: 1px solid var(--terms-border);
+
+        }
+
+        .cc-terms-table th {
+
+            background: #EEF2F6;
+            color: var(--terms-primary);
+
+        }
+
+        .cc-terms-table tbody tr:last-child td {
+
+            border-bottom: 0;
+
+        }
+
+        /* Botoes e atendimento */
+
+        .cc-terms-actions {
+
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 12px;
+            margin: 20px 0;
+
+        }
+
+        .cc-terms-button {
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 46px;
+            padding: 12px 20px;
+
+            border: 1px solid var(--terms-primary);
+            border-radius: 7px;
+
+            background: var(--terms-primary);
+            color: #FFFFFF !important;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            text-decoration: none;
+
+        }
+
+        .cc-terms-button:hover {
+
+            background: #163B5D;
+
+        }
+
+        .cc-terms-button-secondary {
+
+            background: #FFFFFF;
+            color: var(--terms-primary) !important;
+
+        }
+
+        .cc-terms-button-secondary:hover {
+
+            background: #EEF2F6;
+
+        }
+
+        /* Rodape */
+
+        .cc-terms-footer {
+
+            padding: 32px 0;
+
+            background: var(--terms-primary);
+            color: #D5DEE7;
+
+            border-top: 3px solid var(--terms-gold);
+
+        }
+
+        .cc-terms-footer-inner {
+
+            display: flex;
+            justify-content: space-between;
+
+            flex-wrap: wrap;
+            gap: 24px;
+
+        }
+
+        .cc-terms-footer strong {
+
+            color: #FFFFFF;
+
+        }
+
+        .cc-terms-footer p {
+
+            margin: 5px 0;
+            font-size: 12px;
+
+        }
+
+        .cc-terms-footer-links {
+
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+        }
+
+        .cc-terms-footer-links a {
+
+            color: #FFFFFF;
+            font-size: 13px;
+
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 900px) {
+
+            .cc-terms-layout {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .cc-terms-navigation {
+
+                position: static;
+                max-height: none;
+
+            }
+
+            .cc-terms-navigation ol {
+
+                columns: 2;
+                column-gap: 30px;
+
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .cc-terms-container {
+
+                width: calc(100% - 28px);
+
+            }
+
+            .cc-terms-main {
+
+                padding: 26px 0 40px;
+
+            }
+
+            .cc-terms-header-inner {
+
+                flex-wrap: wrap;
+                gap: 12px;
+
+            }
+
+            .cc-terms-brand strong {
+
+                font-size: 16px;
+
+            }
+
+            .cc-terms-summary {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .cc-terms-document {
+
+                padding: 20px;
+
+            }
+
+            .cc-terms-navigation ol {
+
+                columns: 1;
+
+            }
+
+            .cc-terms-section h2 {
+
+                font-size: 19px;
+
+            }
+
+            .cc-terms-actions {
+
+                flex-direction: column;
+
+            }
+
+            .cc-terms-button {
+
+                width: 100%;
+
+            }
+
+            .cc-terms-footer-inner {
+
+                flex-direction: column;
+
+            }
+
+        }
+
+        /* Acessibilidade */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .cc-terms-page *,
+            .cc-terms-page *::before,
+            .cc-terms-page *::after {
+
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+
+            }
+
+        }
+
+        /* Impressao dos termos */
+
+        @page {
+
+            size: A4;
+            margin: 18mm;
+
+        }
+
+        @media print {
+
+            body.cc-terms-page {
+
+                background: #FFFFFF;
+                color: #000000;
+
+                font-size: 10pt;
+
+            }
+
+            .cc-terms-container {
+
+                width: 100%;
+
+            }
+
+            .cc-terms-header,
+            .cc-terms-navigation,
+            .cc-terms-breadcrumb,
+            .cc-terms-actions,
+            .cc-terms-skip,
+            .cc-terms-footer-links {
+
+                display: none !important;
+
+            }
+
+            .cc-terms-main {
+
+                padding: 0;
+
+            }
+
+            .cc-terms-layout {
+
+                display: block;
+
+            }
+
+            .cc-terms-document {
+
+                padding: 0;
+                border: 0;
+
+            }
+
+            .cc-terms-section h2,
+            .cc-terms-section h3 {
+
+                break-after: avoid;
+
+            }
+
+            .cc-terms-summary-item,
+            .cc-terms-highlight,
+            .cc-terms-cancellation {
+
+                break-inside: avoid;
+
+            }
+
+            .cc-terms-table-wrapper {
+
+                overflow: visible;
+
+            }
+
+            .cc-terms-table {
+
+                min-width: 0;
+
+            }
+
+            .cc-terms-table thead {
+
+                display: table-header-group;
+
+            }
+
+            .cc-terms-footer {
+
+                background: #FFFFFF;
+                color: #000000;
+
+                border-top: 1px solid #CCCCCC;
+
+            }
+
+            .cc-terms-footer strong {
+
+                color: #000000;
+
+            }
+
+        }
+
+    </style>
+
 </head>
 
-<body>
+<body class="cc-terms-page">
 
-<main class="cc-shop">
+    <!-- ================================================
+         ACESSIBILIDADE
+         ================================================ -->
 
-    <a href="index.html">
-        ← Voltar ao site
-    </a>
+    <a
+        href="#conteudo-principal"
+        class="cc-terms-skip">
 
-    <h1>Termos de Uso e Condições de Contratação</h1>
-
-    <p>
-        Casa Contábil — Versão 1.0
-    </p>
-
-    <p>
-        Última atualização: 26 de novembro de 2026.
-    </p>
-
-    <p class="cc-notice">
-
-        Documento preliminar para ambiente de testes.
-
-        Nenhuma contratação ou cobrança real
-        será realizada por meio desta versão.
-
-        As condições definitivas deverão ser
-        apresentadas antes da operação comercial.
-
-    </p>
-
-    <!-- 01. IDENTIFICAÇÃO -->
-
-    <h2>1. Identificação</h2>
-
-    <p>
-
-        Nome comercial: Casa Contábil.
-
-    </p>
-
-    <p>
-
-        Localidade: Ji-Paraná — Rondônia.
-
-    </p>
-
-    <p>
-
-        WhatsApp: (69) 99384-2735.
-
-    </p>
-
-    <p>
-
-        E-mail:
-
-        <a href="mailto:diogoreissilva11@gmail.com">
-
-            diogoreissilva11@gmail.com
-
-        </a>
-
-    </p>
-
-    <p>
-
-        A identificação jurídica completa,
-        o endereço profissional e os registros
-        profissionais aplicáveis deverão ser
-        informados antes da disponibilização
-        de contratações reais.
-
-    </p>
-
-    <!-- 02. OBJETO -->
-
-    <h2>2. Objeto da plataforma</h2>
-
-    <p>
-
-        A plataforma Casa Contábil destina-se
-        à apresentação, solicitação e futura
-        contratação de serviços contábeis,
-        fiscais, tributários, trabalhistas
-        e de orientação empresarial.
-
-    </p>
-
-    <p>
-
-        A execução de cada serviço dependerá
-        da análise de viabilidade, da habilitação
-        profissional necessária e das condições
-        acordadas entre as partes.
-
-    </p>
-
-    <!-- 03. CATÁLOGO -->
-
-    <h2>3. Catálogo de serviços</h2>
-
-    <p>
-
-        O usuário poderá consultar os serviços
-        apresentados na central de atendimento.
-
-        Os serviços serão classificados em:
-
-    </p>
-
-    <ul>
-
-        <li>Serviços avulsos padronizados;</li>
-
-        <li>Serviços sujeitos a orçamento;</li>
-
-        <li>Serviços contábeis recorrentes;</li>
-
-        <li>Consultorias especializadas.</li>
-
-    </ul>
-
-    <p>
-
-        As condições específicas, limitações,
-        entregáveis e prazos deverão ser
-        informados antes da contratação.
-
-    </p>
-
-    <!-- 04. CARRINHO -->
-
-    <h2>4. Carrinho de serviços</h2>
-
-    <p>
-
-        O usuário poderá selecionar mais de
-        um serviço em uma mesma solicitação.
-
-    </p>
-
-    <p>
-
-        Antes da confirmação do pedido,
-        será possível:
-
-    </p>
-
-    <ul>
-
-        <li>Adicionar serviços;</li>
-
-        <li>Remover serviços;</li>
-
-        <li>Consultar os valores apresentados;</li>
-
-        <li>Verificar a documentação necessária;</li>
-
-        <li>Revisar as informações cadastrais;</li>
-
-        <li>Conferir o resumo da solicitação.</li>
-
-    </ul>
-
-    <p>
-
-        Serviços sujeitos a orçamento não deverão
-        integrar o valor cobrado antecipadamente
-        sem apresentação e aceite da respectiva
-        proposta comercial.
-
-    </p>
-
-    <!-- 05. HONORÁRIOS -->
-
-    <h2>5. Honorários e valores</h2>
-
-    <p>
-
-        Os valores exibidos no simulador
-        representam estimativas iniciais.
-
-    </p>
-
-    <p>
-
-        A definição dos honorários poderá
-        considerar:
-
-    </p>
-
-    <ul>
-
-        <li>Complexidade do serviço;</li>
-
-        <li>Regime tributário;</li>
-
-        <li>Faturamento empresarial;</li>
-
-        <li>Quantidade de vínculos trabalhistas;</li>
-
-        <li>Volume de documentos;</li>
-
-        <li>Quantidade de estabelecimentos;</li>
-
-        <li>Prazo e condições de execução;</li>
-
-        <li>Responsabilidade profissional;</li>
-
-        <li>Necessidade de atividades adicionais.</li>
-
-    </ul>
-
-    <p>
-
-        Os valores finais, taxas públicas
-        e despesas adicionais deverão ser
-        discriminados antes da contratação.
-
-    </p>
-
-    <p>
-
-        Nenhuma cobrança complementar deverá
-        ser realizada sem informação prévia
-        e autorização do cliente.
-
-    </p>
-
-    <!-- 06. CADASTRO -->
-
-    <h2>6. Cadastro do cliente</h2>
-
-    <p>
-
-        Para solicitar serviços, o usuário
-        poderá preencher um cadastro único
-        com as informações necessárias
-        ao atendimento.
-
-    </p>
-
-    <p>
-
-        O cliente deverá fornecer informações
-        verdadeiras, completas e atualizadas,
-        comunicando eventuais alterações
-        relevantes para a execução do serviço.
-
-    </p>
-
-    <!-- 07. DOCUMENTAÇÃO -->
-
-    <h2>7. Documentação necessária</h2>
-
-    <p>
-
-        A plataforma apresenta uma relação
-        inicial de documentos conforme os
-        serviços selecionados.
-
-    </p>
-
-    <p>
-
-        A relação não é necessariamente
-        exaustiva, podendo ser complementada
-        após análise técnica.
-
-    </p>
-
-    <p>
-
-        A marcação dos documentos no checklist
-        não representa envio, validação ou
-        aprovação da documentação.
-
-    </p>
-
-    <p>
-
-        Documentos confidenciais deverão ser
-        encaminhados exclusivamente pelos
-        canais seguros indicados pela
-        Casa Contábil.
-
-    </p>
-
-    <!-- 08. PAGAMENTO -->
-
-    <h2>8. Pagamento antecipado</h2>
-
-    <p>
-
-        Na futura versão comercial, determinados
-        serviços padronizados poderão ser pagos
-        antecipadamente pelo cliente.
-
-    </p>
-
-    <p>
-
-        O pagamento será processado por meio
-        da plataforma financeira disponibilizada
-        no momento da contratação.
-
-    </p>
-
-    <p>
-
-        A confirmação do pagamento deverá
-        ocorrer mediante validação da operação
-        pelo provedor financeiro.
-
-    </p>
-
-    <p>
-
-        O pagamento antecipado não representa
-        aprovação técnica automática do serviço.
-
-        A Casa Contábil deverá analisar a
-        viabilidade da execução e comunicar
-        sua decisão ao cliente.
-
-    </p>
-
-    <p>
-
-        Essa condição não afasta os direitos
-        e obrigações decorrentes da oferta,
-        do pagamento e da legislação aplicável.
-
-    </p>
-
-    <!-- 09. ANÁLISE -->
-
-    <h2>9. Análise técnica do pedido</h2>
-
-    <p>
-
-        Após o recebimento da solicitação
-        e, quando aplicável, do pagamento,
-        cada serviço poderá ser analisado
-        individualmente.
-
-    </p>
-
-    <p>
-
-        A análise poderá resultar em:
-
-    </p>
-
-    <ul>
-
-        <li>Aceitação do serviço;</li>
-
-        <li>Solicitação de documentação adicional;</li>
-
-        <li>Apresentação de proposta complementar;</li>
-
-        <li>Recusa fundamentada do serviço.</li>
-
-    </ul>
-
-    <p>
-
-        O prazo de análise deverá ser informado
-        ao cliente antes da confirmação
-        do pedido.
-
-    </p>
-
-    <p>
-
-        Eventuais alterações de escopo ou preço
-        dependerão de concordância expressa
-        do cliente.
-
-    </p>
-
-    <!-- 10. APROVAÇÃO PARCIAL -->
-
-    <h2>10. Aprovação individual dos serviços</h2>
-
-    <p>
-
-        Quando uma solicitação contiver
-        diversos serviços, a análise poderá
-        ocorrer individualmente.
-
-    </p>
-
-    <p>
-
-        A Casa Contábil deverá informar quais
-        serviços foram aceitos, recusados
-        ou permanecem pendentes de análise.
-
-    </p>
-
-    <p>
-
-        Caso a execução parcial altere
-        substancialmente a finalidade do pedido,
-        as condições de continuidade deverão
-        ser apresentadas ao cliente.
-
-    </p>
-
-    <!-- 11. DEVOLUÇÕES -->
-
-    <h2>11. Devolução de pagamentos</h2>
-
-    <p>
-
-        Quando a Casa Contábil recusar um
-        serviço previamente pago, deverá
-        devolver integralmente o valor
-        correspondente ao serviço recusado.
-
-    </p>
-
-    <p>
-
-        A devolução poderá ocorrer de forma:
-
-    </p>
-
-    <ul>
-
-        <li>Integral, quando todo o pedido
-            for recusado;</li>
-
-        <li>Parcial, quando apenas determinados
-            serviços forem recusados.</li>
-
-    </ul>
-
-    <p>
-
-        A devolução deverá ser realizada,
-        preferencialmente, pelo meio de
-        pagamento utilizado na contratação.
-
-    </p>
-
-    <p>
-
-        O cliente deverá receber informações
-        sobre a solicitação de devolução
-        e sua situação.
-
-    </p>
-
-    <p>
-
-        Os prazos de processamento financeiro
-        poderão variar conforme o meio de
-        pagamento, sem prejuízo dos prazos
-        e direitos previstos na legislação.
-
-    </p>
-
-    <!-- 12. CANCELAMENTO -->
-
-    <h2>12. Cancelamento e direito de arrependimento</h2>
-
-    <p>
-
-        Nas relações de consumo em que
-        for aplicável o artigo 49 do Código
-        de Defesa do Consumidor, o cliente
-        poderá exercer o direito de arrependimento
-        no prazo legal de sete dias.
-
-    </p>
-
-    <p>
-
-        O prazo será contado conforme
-        os critérios previstos na legislação.
-
-    </p>
-
-    <p>
-
-        O exercício desse direito deverá
-        observar a restituição dos valores
-        pagos, na forma legal.
-
-    </p>
-
-    <p>
-
-        Solicitações de cancelamento fora
-        das hipóteses de arrependimento
-        serão analisadas conforme a legislação,
-        as condições contratuais e o estágio
-        de execução do serviço.
-
-    </p>
-
-    <p>
-
-        Nenhuma disposição deste documento
-        deverá ser interpretada como renúncia
-        a direitos legalmente assegurados.
-
-    </p>
-
-    <!-- 13. CONTRATO -->
-
-    <h2>13. Formalização contratual</h2>
-
-    <p>
-
-        A prestação de serviços contábeis
-        deverá ser formalizada conforme
-        as normas profissionais aplicáveis.
-
-    </p>
-
-    <p>
-
-        Quando exigido, será elaborado
-        instrumento contratual específico,
-        contendo:
-
-    </p>
-
-    <ul>
-
-        <li>Identificação das partes;</li>
-
-        <li>Descrição dos serviços;</li>
-
-        <li>Honorários;</li>
-
-        <li>Forma de pagamento;</li>
-
-        <li>Prazos;</li>
-
-        <li>Responsabilidades das partes;</li>
-
-        <li>Condições de vigência;</li>
-
-        <li>Condições de encerramento;</li>
-
-        <li>Demais cláusulas aplicáveis.</li>
-
-    </ul>
-
-    <p>
-
-        O contrato será elaborado pela
-        Casa Contábil, considerando as
-        características de cada contratação.
-
-        Este documento não substitui o
-        instrumento contratual específico.
-
-    </p>
-
-    <!-- 14. EXECUÇÃO -->
-
-    <h2>14. Execução dos serviços</h2>
-
-    <p>
-
-        A execução dependerá das condições
-        previamente informadas e acordadas,
-        incluindo a documentação necessária,
-        as autorizações e a formalização
-        contratual aplicável.
-
-    </p>
-
-    <p>
-
-        O cliente deverá ser informado
-        sobre os prazos estimados de entrega
-        e eventuais impedimentos relevantes.
-
-    </p>
-
-    <!-- 15. RESPONSABILIDADES -->
-
-    <h2>15. Responsabilidades da Casa Contábil</h2>
-
-    <ul>
-
-        <li>Atuar com responsabilidade profissional;</li>
-
-        <li>Observar as normas técnicas
-            e legais aplicáveis;</li>
-
-        <li>Informar as condições dos serviços;</li>
-
-        <li>Preservar o sigilo profissional;</li>
-
-        <li>Comunicar impedimentos relevantes;</li>
-
-        <li>Executar os serviços conforme
-            as condições contratadas;</li>
-
-        <li>Prestar esclarecimentos relacionados
-            ao atendimento;</li>
-
-        <li>Observar os direitos dos clientes.</li>
-
-    </ul>
-
-    <h2>16. Responsabilidades do cliente</h2>
-
-    <ul>
-
-        <li>Fornecer informações verdadeiras;</li>
-
-        <li>Apresentar os documentos necessários;</li>
-
-        <li>Comunicar alterações relevantes;</li>
-
-        <li>Observar os prazos acordados;</li>
-
-        <li>Efetuar os pagamentos contratados;</li>
-
-        <li>Utilizar adequadamente a plataforma;</li>
-
-        <li>Não utilizar os serviços para
-            finalidades ilícitas.</li>
-
-    </ul>
-
-    <!-- 17. CONSULTORIA -->
-
-    <h2>17. Consultorias e reuniões</h2>
-
-    <p>
-
-        As reuniões poderão ser solicitadas
-        pelos canais disponibilizados
-        na plataforma.
-
-    </p>
-
-    <p>
-
-        A solicitação de reunião não garante
-        automaticamente a disponibilidade
-        do profissional.
-
-    </p>
-
-    <p>
-
-        Consultorias técnicas poderão possuir
-        honorários específicos, que deverão
-        ser informados previamente.
-
-    </p>
-
-    <p>
-
-        Orientações gerais não substituem
-        análises técnicas individualizadas.
-
-    </p>
-
-    <!-- 18. RESULTADOS -->
-
-    <h2>18. Resultados dos serviços</h2>
-
-    <p>
-
-        A Casa Contábil não garante resultados
-        que dependam de decisões de órgãos
-        públicos, instituições financeiras,
-        autoridades fiscais ou terceiros.
-
-    </p>
-
-    <p>
-
-        Também não garante redução de impostos,
-        concessão de benefícios, aprovação
-        de crédito ou deferimento de processos.
-
-    </p>
-
-    <p>
-
-        Essa disposição não exclui a
-        responsabilidade profissional por
-        erros, omissões ou descumprimento
-        das obrigações assumidas.
-
-    </p>
-
-    <!-- 19. MEI -->
-
-    <h2>19. Serviços relacionados ao MEI</h2>
-
-    <p>
-
-        A formalização do Microempreendedor
-        Individual pelo Portal do Empreendedor
-        é gratuita.
-
-    </p>
-
-    <p>
-
-        Eventuais honorários cobrados pela
-        Casa Contábil corresponderão aos
-        serviços profissionais de assessoria,
-        orientação ou execução contratados.
-
-    </p>
-
-    <p>
-
-        A cobrança por serviços profissionais
-        deverá ser claramente diferenciada
-        de taxas públicas e serviços gratuitos
-        disponibilizados pelo governo.
-
-    </p>
-
-    <!-- 20. PROTEÇÃO DE DADOS -->
-
-    <h2>20. Privacidade e proteção de dados</h2>
-
-    <p>
-
-        O tratamento de dados pessoais deverá
-        observar a legislação aplicável
-        e o aviso de privacidade da plataforma.
-
-    </p>
-
-    <p>
-
-        <a href="privacidade.html">
-
-            Consultar aviso de privacidade
-
-        </a>
-
-    </p>
-
-    <!-- 21. SEGURANÇA -->
-
-    <h2>21. Segurança e utilização da plataforma</h2>
-
-    <p>
-
-        É vedada a utilização da plataforma
-        para atividades fraudulentas, acessos
-        não autorizados, manipulação de preços,
-        interferência no processamento de
-        pagamentos ou obtenção indevida
-        de informações de terceiros.
-
-    </p>
-
-    <p>
-
-        O usuário não deverá compartilhar
-        senhas, códigos de autenticação
-        ou credenciais bancárias pelos
-        formulários de atendimento.
-
-    </p>
-
-    <!-- 22. ATENDIMENTO -->
-
-    <h2>22. Atendimento e reclamações</h2>
-
-    <p>
-
-        Solicitações de informações,
-        cancelamentos, devoluções,
-        reclamações e esclarecimentos
-        poderão ser encaminhados pelos
-        canais oficiais de atendimento.
-
-    </p>
-
-    <p>
-
-        E-mail:
-
-        <a href="mailto:diogoreissilva11@gmail.com">
-
-            diogoreissilva11@gmail.com
-
-        </a>
-
-    </p>
-
-    <p>
-
-        WhatsApp:
-
-        <a href="https://wa.me/5569993842735"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            (69) 99384-2735
-
-        </a>
-
-    </p>
-
-    <!-- 23. LEGISLAÇÃO -->
-
-    <h2>23. Legislação aplicável</h2>
-
-    <p>
-
-        As relações estabelecidas por meio
-        da plataforma deverão observar
-        a legislação brasileira e as
-        normas profissionais aplicáveis.
-
-    </p>
-
-    <p>
-
-        Entre as referências legais
-        e profissionais estão:
-
-    </p>
-
-    <ul>
-
-        <li>Lei nº 8.078/1990 —
-            Código de Defesa do Consumidor;</li>
-
-        <li>Lei nº 10.406/2002 —
-            Código Civil;</li>
-
-        <li>Lei nº 13.709/2018 —
-            Lei Geral de Proteção de Dados;</li>
-
-        <li>Decreto nº 7.962/2013 —
-            Comércio eletrônico;</li>
-
-        <li>NBC PG 01 —
-            Código de Ética Profissional
-            do Contador;</li>
-
-        <li>Demais normas contábeis
-            e profissionais aplicáveis.</li>
-
-    </ul>
-
-    <!-- 24. CONTROVÉRSIAS -->
-
-    <h2>24. Solução de controvérsias</h2>
-
-    <p>
-
-        As partes poderão buscar inicialmente
-        a solução consensual de eventuais
-        divergências.
-
-    </p>
-
-    <p>
-
-        Permanecem assegurados os direitos
-        de acesso aos órgãos administrativos,
-        de defesa do consumidor e ao Poder
-        Judiciário, conforme a legislação.
-
-    </p>
-
-    <!-- 25. ATUALIZAÇÕES -->
-
-    <h2>25. Atualizações e vigência</h2>
-
-    <p>
-
-        Este documento poderá ser atualizado
-        em razão de alterações legais,
-        tecnológicas ou operacionais.
-
-    </p>
-
-    <p>
-
-        Alterações posteriores não deverão
-        modificar unilateralmente condições
-        já contratadas em prejuízo do cliente.
-
-    </p>
-
-    <p>
-
-        A versão definitiva das condições
-        comerciais deverá ser disponibilizada
-        antes da ativação dos pagamentos.
-
-    </p>
-
-    <hr>
-
-    <p>
-
-        Casa Contábil — Versão preliminar
-        para ambiente de testes.
-
-    </p>
-
-    <a href="atendimento.html">
-
-        Retornar à central de atendimento
+        Ir para o conteúdo principal
 
     </a>
 
-</main>
+
+    <!-- ================================================
+         CABECALHO INSTITUCIONAL
+         ================================================ -->
+
+    <header class="cc-terms-header">
+
+        <div class="cc-terms-container cc-terms-header-inner">
+
+            <a
+                href="./index.html"
+                class="cc-terms-brand"
+                aria-label="Casa Contábil - Página inicial">
+
+                <svg
+                    viewBox="0 0 80 70"
+                    width="56"
+                    height="49"
+                    fill="none"
+                    aria-hidden="true">
+
+                    <path
+                        d="M10 34 L40 8 L70 34
+                           M18 29 V62 H62 V29
+                           M32 62 V40 H48 V62"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"/>
+
+                </svg>
+
+                <span>
+
+                    <strong>CASA CONTÁBIL</strong>
+
+                    <small>
+                        Gestão • Contabilidade • Consultoria
+                    </small>
+
+                </span>
+
+            </a>
+
+            <a
+                href="./atendimento.html"
+                class="cc-terms-header-link">
+
+                Central de atendimento
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================================================
+         CONTEUDO PRINCIPAL
+         ================================================ -->
+
+    <main
+        id="conteudo-principal"
+        class="cc-terms-main"
+        tabindex="-1">
+
+        <div class="cc-terms-container">
+
+            <nav
+                class="cc-terms-breadcrumb"
+                aria-label="Localização da página">
+
+                <a href="./index.html">Início</a>
+
+                <span aria-hidden="true"> / </span>
+
+                <span aria-current="page">
+
+                    Termos de contratação
+
+                </span>
+
+            </nav>
+
+
+            <!-- Apresentacao -->
+
+            <div class="cc-terms-heading">
+
+                <p class="cc-terms-eyebrow">
+
+                    TRANSPARÊNCIA E RESPONSABILIDADE
+
+                </p>
+
+                <h1>
+
+                    Termos de Uso e Condições de Contratação
+
+                </h1>
+
+                <p>
+
+                    Conheça as condições de utilização
+                    da plataforma, contratação dos serviços,
+                    pagamentos, cancelamentos e atendimento
+                    da Casa Contábil.
+
+                </p>
+
+                <div class="cc-terms-metadata">
+
+                    <span>
+
+                        Versão do documento: 1.1.0
+
+                    </span>
+
+                    <span>
+
+                        Revisão: 05 de dezembro de 2026
+
+                    </span>
+
+                    <span>
+
+                        Situação: preliminar
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 AVISO DE HOMOLOGACAO
+
+                 Manter ate a liberacao formal
+                 da operacao comercial.
+                 ======================================== -->
+
+            <section
+                class="cc-terms-environment"
+                aria-label="Informação sobre o ambiente">
+
+                <strong>
+
+                    Ambiente de homologação
+
+                </strong>
+
+                <p>
+
+                    Esta versão da plataforma é destinada
+                    à preparação e validação do sistema.
+
+                    Os pagamentos reais não estão
+                    habilitados neste ambiente.
+
+                    Não realize transferências financeiras
+                    com base em cobranças de teste.
+
+                </p>
+
+                <p>
+
+                    A disponibilização comercial dependerá
+                    da identificação completa do prestador,
+                    da revisão das condições contratuais
+                    e da liberação dos meios de pagamento.
+
+                </p>
+
+            </section>
+
+
+            <!-- ========================================
+                 RESUMO DAS CONDICOES
+                 ======================================== -->
+
+            <section
+                class="cc-terms-summary"
+                aria-label="Resumo das condições comerciais">
+
+                <article class="cc-terms-summary-item">
+
+                    <small>
+
+                        Direito de arrependimento
+
+                    </small>
+
+                    <strong>
+
+                        7 dias
+
+                    </strong>
+
+                    <p>
+
+                        Nas contratações em que
+                        esse direito seja aplicável.
+
+                    </p>
+
+                </article>
+
+                <article class="cc-terms-summary-item">
+
+                    <small>
+
+                        Meio de pagamento previsto
+
+                    </small>
+
+                    <strong>
+
+                        Pix
+
+                    </strong>
+
+                    <p>
+
+                        Pelo provedor financeiro autorizado,
+                        após a liberação comercial.
+
+                    </p>
+
+                </article>
+
+                <article class="cc-terms-summary-item">
+
+                    <small>
+
+                        Atendimento e cancelamento
+
+                    </small>
+
+                    <strong>
+
+                        Canais oficiais
+
+                    </strong>
+
+                    <p>
+
+                        Atendimento por WhatsApp,
+                        e-mail e recursos da plataforma,
+                        quando disponíveis.
+
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <div class="cc-terms-layout">
+
+
+                <!-- ====================================
+                     INDICE
+                     ==================================== -->
+
+                <aside class="cc-terms-navigation">
+
+                    <nav aria-label="Índice dos termos">
+
+                        <h2>
+
+                            Neste documento
+
+                        </h2>
+
+                        <ol>
+
+                            <li>
+                                <a href="#identificacao">
+                                    Identificação
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#objeto">
+                                    Objeto da plataforma
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#catalogo">
+                                    Catálogo de serviços
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#carrinho">
+                                    Carrinho de serviços
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#honorarios">
+                                    Honorários e valores
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#cadastro">
+                                    Cadastro do cliente
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#documentacao">
+                                    Documentação
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#pagamento">
+                                    Pagamento e Pix
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#analise">
+                                    Análise técnica
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#aprovacao">
+                                    Aprovação dos serviços
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#devolucao">
+                                    Devolução de pagamentos
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#cancelamento">
+                                    Cancelamento
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#contrato">
+                                    Formalização contratual
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#execucao">
+                                    Execução dos serviços
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#responsabilidade-casa">
+                                    Responsabilidades do escritório
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#responsabilidade-cliente">
+                                    Responsabilidades do cliente
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#consultorias">
+                                    Consultorias e reuniões
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#resultados">
+                                    Resultados dos serviços
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#mei">
+                                    Serviços para MEI
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#privacidade">
+                                    Proteção de dados
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#seguranca">
+                                    Segurança
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#atendimento">
+                                    Atendimento
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#legislacao">
+                                    Legislação aplicável
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#controversias">
+                                    Solução de controvérsias
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#vigencia">
+                                    Atualizações e vigência
+                                </a>
+                            </li>
+
+                        </ol>
+
+                    </nav>
+
+                </aside>
+
+
+                <!-- ====================================
+                     DOCUMENTO CONTRATUAL
+                     ==================================== -->
+
+                <article
+                    class="cc-terms-document"
+                    aria-label="Condições gerais de contratação">
+
+
+                    <!-- ================================
+                         01. IDENTIFICACAO
+                         ================================ -->
+
+                    <section
+                        id="identificacao"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            1. Identificação
+
+                        </h2>
+
+                        <p>
+
+                            Nome comercial:
+                            <strong>Casa Contábil.</strong>
+
+                        </p>
+
+                        <p>
+
+                            Localidade:
+                            Ji-Paraná, Rondônia, Brasil.
+
+                        </p>
+
+                        <p>
+
+                            Registro profissional informado:
+
+                            CRC RO-011266/O-5.
+
+                        </p>
+
+                        <p>
+
+                            WhatsApp:
+
+                            <a href="https://wa.me/5569993842735">
+
+                                (69) 99384-2735
+
+                            </a>
+
+                        </p>
+
+                        <p>
+
+                            E-mail:
+
+                            <a href="mailto:diogoreissilva11@gmail.com">
+
+                                diogoreissilva11@gmail.com
+
+                            </a>
+
+                        </p>
+
+                        <div class="cc-terms-highlight">
+
+                            <strong>
+
+                                Identificação jurídica
+
+                            </strong>
+
+                            <p>
+
+                                Antes da disponibilização
+                                de contratações reais,
+                                deverão ser informados
+                                o nome civil ou empresarial
+                                do prestador, CPF ou CNPJ
+                                aplicável, endereço físico
+                                e demais registros profissionais
+                                e empresariais exigíveis.
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ================================
+                         02. OBJETO
+                         ================================ -->
+
+                    <section
+                        id="objeto"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            2. Objeto da plataforma
+
+                        </h2>
+
+                        <p>
+
+                            A plataforma Casa Contábil
+                            destina-se à apresentação,
+                            solicitação e contratação
+                            de serviços contábeis,
+                            fiscais, tributários,
+                            trabalhistas e de orientação
+                            empresarial.
+
+                        </p>
+
+                        <p>
+
+                            A execução de cada serviço
+                            observará a legislação,
+                            as normas profissionais,
+                            a habilitação necessária
+                            e as condições informadas
+                            e acordadas entre as partes.
+
+                        </p>
+
+                        <p>
+
+                            A utilização da plataforma
+                            não constitui, isoladamente,
+                            contratação de todos os serviços
+                            disponibilizados no catálogo.
+
+                        </p>
+
+                        <p>
+
+                            As ofertas e condições comerciais
+                            efetivamente apresentadas ao cliente
+                            deverão ser respeitadas conforme
+                            a legislação aplicável.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         03. CATALOGO
+                         ================================ -->
+
+                    <section
+                        id="catalogo"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            3. Catálogo de serviços
+
+                        </h2>
+
+                        <p>
+
+                            Os serviços poderão ser classificados
+                            de acordo com sua natureza,
+                            complexidade e forma de contratação.
+
+                        </p>
+
+                        <div class="cc-terms-table-wrapper">
+
+                            <table class="cc-terms-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th scope="col">
+
+                                            Modalidade
+
+                                        </th>
+
+                                        <th scope="col">
+
+                                            Condições
+
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Gratuito</td>
+
+                                        <td>
+
+                                            Serviço sem honorários,
+                                            dentro do escopo informado.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Preço fixo</td>
+
+                                        <td>
+
+                                            Serviço padronizado
+                                            com valor previamente
+                                            apresentado.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Preço variável</td>
+
+                                        <td>
+
+                                            Valor dependente
+                                            de análise e proposta.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Consultoria</td>
+
+                                        <td>
+
+                                            Atendimento técnico
+                                            com escopo, duração
+                                            e honorários definidos.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Diagnóstico</td>
+
+                                        <td>
+
+                                            Avaliação técnica inicial,
+                                            sem incluir automaticamente
+                                            a execução das soluções
+                                            identificadas.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Mensalidade</td>
+
+                                        <td>
+
+                                            Serviços recorrentes,
+                                            sujeitos a condições
+                                            contratuais específicas.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Sob orçamento</td>
+
+                                        <td>
+
+                                            Contratação condicionada
+                                            à apresentação e ao
+                                            aceite da proposta.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p>
+
+                            Os entregáveis, limitações,
+                            requisitos, honorários
+                            e prazos deverão ser informados
+                            antes da contratação.
+
+                        </p>
+
+                        <p>
+
+                            Serviços que dependam de
+                            habilitação específica somente
+                            poderão ser executados quando
+                            os requisitos profissionais
+                            forem atendidos.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         04. CARRINHO
+                         ================================ -->
+
+                    <section
+                        id="carrinho"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            4. Carrinho de serviços
+
+                        </h2>
+
+                        <p>
+
+                            O usuário poderá selecionar
+                            mais de um serviço em uma
+                            mesma solicitação.
+
+                        </p>
+
+                        <p>
+
+                            Antes da confirmação,
+                            o usuário poderá:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Adicionar ou remover serviços.
+
+                            </li>
+
+                            <li>
+
+                                Consultar os valores apresentados.
+
+                            </li>
+
+                            <li>
+
+                                Verificar a documentação inicial.
+
+                            </li>
+
+                            <li>
+
+                                Revisar as informações cadastrais.
+
+                            </li>
+
+                            <li>
+
+                                Corrigir erros de preenchimento.
+
+                            </li>
+
+                            <li>
+
+                                Conferir o resumo da solicitação.
+
+                            </li>
+
+                            <li>
+
+                                Consultar as condições
+                                de contratação e cancelamento.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            Os valores armazenados
+                            no navegador não constituem
+                            autorização financeira.
+
+                        </p>
+
+                        <p>
+
+                            O valor efetivamente autorizado
+                            deverá ser validado pelo servidor
+                            e apresentado ao cliente antes
+                            da confirmação do pagamento.
+
+                        </p>
+
+                        <p>
+
+                            Serviços sujeitos a orçamento,
+                            diagnóstico ou análise prévia
+                            não deverão integrar cobranças
+                            antecipadas sem as condições
+                            comerciais correspondentes
+                            devidamente informadas e aceitas.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         05. HONORARIOS
+                         ================================ -->
+
+                    <section
+                        id="honorarios"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            5. Honorários e valores
+
+                        </h2>
+
+                        <p>
+
+                            Os valores exibidos nos simuladores
+                            representam estimativas comerciais
+                            iniciais, salvo quando expressamente
+                            identificados como preço definitivo
+                            de uma oferta.
+
+                        </p>
+
+                        <p>
+
+                            A definição dos honorários
+                            poderá considerar:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Complexidade do serviço.
+
+                            </li>
+
+                            <li>
+
+                                Regime tributário.
+
+                            </li>
+
+                            <li>
+
+                                Faturamento empresarial.
+
+                            </li>
+
+                            <li>
+
+                                Quantidade de vínculos trabalhistas.
+
+                            </li>
+
+                            <li>
+
+                                Volume de documentos.
+
+                            </li>
+
+                            <li>
+
+                                Quantidade de estabelecimentos.
+
+                            </li>
+
+                            <li>
+
+                                Prazo e condições de execução.
+
+                            </li>
+
+                            <li>
+
+                                Responsabilidade profissional.
+
+                            </li>
+
+                            <li>
+
+                                Necessidade de atividades adicionais.
+
+                            </li>
+
+                        </ul>
+
+                        <h3>
+
+                            5.1. Serviços avulsos
+
+                        </h3>
+
+                        <p>
+
+                            Os serviços avulsos terão
+                            seus honorários definidos
+                            de acordo com o escopo
+                            apresentado ao cliente.
+
+                        </p>
+
+                        <h3>
+
+                            5.2. Serviços mensais
+
+                        </h3>
+
+                        <p>
+
+                            Os honorários mensais
+                            dependerão da proposta
+                            e do contrato correspondente.
+
+                            A contratação deverá informar
+                            periodicidade, vencimentos,
+                            serviços incluídos e condições
+                            de reajuste e encerramento.
+
+                        </p>
+
+                        <p>
+
+                            A simulação de mensalidade
+                            não autoriza cobrança recorrente.
+
+                        </p>
+
+                        <h3>
+
+                            5.3. Taxas e despesas adicionais
+
+                        </h3>
+
+                        <p>
+
+                            Taxas públicas, emolumentos,
+                            despesas de terceiros e demais
+                            custos não incluídos deverão
+                            ser identificados previamente.
+
+                        </p>
+
+                        <p>
+
+                            Nenhuma cobrança complementar
+                            será realizada sem informação
+                            prévia e autorização do cliente.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         06. CADASTRO
+                         ================================ -->
+
+                    <section
+                        id="cadastro"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            6. Cadastro do cliente
+
+                        </h2>
+
+                        <p>
+
+                            Para solicitar serviços,
+                            o usuário deverá fornecer
+                            as informações necessárias
+                            à identificação e ao atendimento.
+
+                        </p>
+
+                        <p>
+
+                            Conforme o perfil selecionado,
+                            poderão ser solicitados:
+
+                        </p>
+
+                        <ul>
+
+                            <li>Nome completo.</li>
+
+                            <li>E-mail.</li>
+
+                            <li>Telefone ou WhatsApp.</li>
+
+                            <li>Cidade e unidade federativa.</li>
+
+                            <li>Razão social, quando aplicável.</li>
+
+                            <li>CNPJ, quando existente e necessário.</li>
+
+                            <li>Informações relacionadas ao serviço.</li>
+
+                        </ul>
+
+                        <p>
+
+                            O cliente deverá fornecer
+                            informações verdadeiras,
+                            completas e atualizadas,
+                            comunicando alterações relevantes.
+
+                        </p>
+
+                        <p>
+
+                            O representante de pessoa jurídica
+                            deverá possuir autorização
+                            suficiente para solicitar
+                            ou contratar os serviços
+                            em nome da organização.
+
+                        </p>
+
+                        <p>
+
+                            A Casa Contábil poderá solicitar
+                            comprovação de identidade
+                            ou representação quando necessária
+                            à segurança, à execução do serviço
+                            ou ao cumprimento de obrigações legais.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         07. DOCUMENTACAO
+                         ================================ -->
+
+                    <section
+                        id="documentacao"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            7. Documentação necessária
+
+                        </h2>
+
+                        <p>
+
+                            A plataforma apresenta
+                            uma relação inicial de documentos
+                            conforme os serviços selecionados.
+
+                        </p>
+
+                        <p>
+
+                            Essa relação poderá ser
+                            complementada após análise técnica,
+                            conforme as características
+                            do atendimento.
+
+                        </p>
+
+                        <div class="cc-terms-highlight">
+
+                            <strong>
+
+                                Checklist de documentos
+
+                            </strong>
+
+                            <p>
+
+                                A marcação de documentos
+                                no checklist não representa
+                                envio, recebimento, validação
+                                ou aprovação documental.
+
+                            </p>
+
+                        </div>
+
+                        <p>
+
+                            Documentos confidenciais deverão
+                            ser encaminhados exclusivamente
+                            pelos canais adequados indicados
+                            pela Casa Contábil.
+
+                        </p>
+
+                        <p>
+
+                            Quando necessária a representação
+                            perante órgãos públicos,
+                            deverão ser utilizadas procurações
+                            e autorizações apropriadas.
+
+                        </p>
+
+                        <p>
+
+                            Não deverão ser informadas
+                            senhas bancárias, códigos
+                            de autenticação ou senhas
+                            de acesso a contas pessoais
+                            nos formulários da plataforma.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         08. PAGAMENTO E PIX
+                         ================================ -->
+
+                    <section
+                        id="pagamento"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            8. Pagamento antecipado e Pix
+
+                        </h2>
+
+                        <p>
+
+                            Após a liberação comercial
+                            da plataforma, determinados
+                            serviços poderão ser pagos
+                            antecipadamente, desde que
+                            suas condições sejam informadas
+                            e aceitas pelo cliente.
+
+                        </p>
+
+                        <h3>
+
+                            8.1. Provedor financeiro
+
+                        </h3>
+
+                        <p>
+
+                            A integração financeira prevista
+                            utiliza o Mercado Pago como
+                            provedor de processamento
+                            de pagamentos.
+
+                        </p>
+
+                        <p>
+
+                            O cliente deverá utilizar
+                            exclusivamente o meio de pagamento
+                            autorizado e apresentado
+                            durante a contratação.
+
+                        </p>
+
+                        <h3>
+
+                            8.2. Pagamento via Pix
+
+                        </h3>
+
+                        <p>
+
+                            Quando habilitado, o pagamento
+                            via Pix será realizado mediante
+                            cobrança gerada pelo provedor
+                            financeiro autorizado.
+
+                        </p>
+
+                        <p>
+
+                            Antes de efetuar o pagamento,
+                            o cliente deverá conferir:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Valor da cobrança.
+
+                            </li>
+
+                            <li>
+
+                                Identificação do beneficiário.
+
+                            </li>
+
+                            <li>
+
+                                Referência da contratação.
+
+                            </li>
+
+                            <li>
+
+                                Prazo de validade da cobrança.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            Caso exista divergência,
+                            o cliente deverá interromper
+                            a operação e entrar em contato
+                            pelos canais oficiais.
+
+                        </p>
+
+                        <h3>
+
+                            8.3. Confirmação do pagamento
+
+                        </h3>
+
+                        <p>
+
+                            A confirmação financeira dependerá
+                            da validação da operação junto
+                            ao provedor de pagamento.
+
+                        </p>
+
+                        <p>
+
+                            Capturas de tela, comprovantes
+                            enviados pelo cliente ou mensagens
+                            apresentadas no navegador não
+                            substituem a confirmação financeira
+                            da operação.
+
+                        </p>
+
+                        <p>
+
+                            Eventuais divergências deverão
+                            ser verificadas e solucionadas
+                            pela Casa Contábil.
+
+                        </p>
+
+                        <div class="cc-terms-table-wrapper">
+
+                            <table class="cc-terms-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th scope="col">
+
+                                            Situação
+
+                                        </th>
+
+                                        <th scope="col">
+
+                                            Significado
+
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Em criação</td>
+
+                                        <td>
+
+                                            Cobrança em preparação.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Pendente</td>
+
+                                        <td>
+
+                                            Aguardando confirmação
+                                            financeira.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Confirmado</td>
+
+                                        <td>
+
+                                            Pagamento validado
+                                            pelo provedor.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Recusado</td>
+
+                                        <td>
+
+                                            Operação não aprovada.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Cancelado</td>
+
+                                        <td>
+
+                                            Cobrança ou operação
+                                            cancelada, conforme
+                                            o registro financeiro.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Estornado</td>
+
+                                        <td>
+
+                                            Devolução confirmada,
+                                            conforme o registro
+                                            do provedor.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Em revisão</td>
+
+                                        <td>
+
+                                            Operação sujeita
+                                            a verificação adicional.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <h3>
+
+                            8.4. Cobranças duplicadas
+
+                        </h3>
+
+                        <p>
+
+                            Em caso de pagamento duplicado,
+                            divergência de valor ou falha
+                            no processamento, o cliente
+                            poderá solicitar a verificação
+                            da operação.
+
+                        </p>
+
+                        <p>
+
+                            Valores indevidamente recebidos
+                            deverão ser restituídos conforme
+                            a legislação aplicável,
+                            sem prejuízo dos demais direitos
+                            legalmente assegurados.
+
+                        </p>
+
+                        <h3>
+
+                            8.5. Documentos financeiros
+
+                        </h3>
+
+                        <p>
+
+                            O protocolo de atendimento
+                            identifica a solicitação,
+                            mas não constitui comprovante
+                            de pagamento, recibo ou nota fiscal.
+
+                        </p>
+
+                        <p>
+
+                            Os documentos financeiros e fiscais
+                            serão disponibilizados conforme
+                            a natureza da operação e as
+                            obrigações legais aplicáveis.
+
+                        </p>
+
+                        <h3>
+
+                            8.6. Outros meios de pagamento
+
+                        </h3>
+
+                        <p>
+
+                            Cartão de crédito, boleto bancário
+                            e cobranças recorrentes somente
+                            poderão ser disponibilizados
+                            mediante habilitação específica
+                            e informação prévia ao cliente.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         09. ANALISE TECNICA
+                         ================================ -->
+
+                    <section
+                        id="analise"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            9. Análise técnica do pedido
+
+                        </h2>
+
+                        <p>
+
+                            Os serviços serão avaliados
+                            conforme sua natureza,
+                            documentação, viabilidade
+                            e requisitos profissionais.
+
+                        </p>
+
+                        <p>
+
+                            A análise poderá resultar em:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Aceitação do serviço.
+
+                            </li>
+
+                            <li>
+
+                                Solicitação de documentos adicionais.
+
+                            </li>
+
+                            <li>
+
+                                Apresentação de proposta complementar.
+
+                            </li>
+
+                            <li>
+
+                                Recusa fundamentada,
+                                quando legalmente admissível.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            O prazo de análise deverá ser
+                            informado antes da contratação.
+
+                        </p>
+
+                        <p>
+
+                            Alterações de escopo, honorários
+                            ou condições dependerão
+                            de concordância expressa do cliente.
+
+                        </p>
+
+                        <p>
+
+                            A análise técnica não poderá
+                            ser utilizada para afastar
+                            obrigações decorrentes de ofertas
+                            vinculantes ou restringir
+                            direitos legalmente assegurados.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         10. APROVACAO INDIVIDUAL
+                         ================================ -->
+
+                    <section
+                        id="aprovacao"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            10. Aprovação individual dos serviços
+
+                        </h2>
+
+                        <p>
+
+                            Quando uma solicitação contiver
+                            diversos serviços, a análise
+                            poderá ocorrer individualmente.
+
+                        </p>
+
+                        <p>
+
+                            A Casa Contábil deverá informar
+                            quais serviços foram aceitos,
+                            recusados ou permanecem pendentes.
+
+                        </p>
+
+                        <p>
+
+                            Caso a execução parcial altere
+                            substancialmente a finalidade
+                            da contratação, o cliente deverá
+                            ser informado sobre as alternativas
+                            disponíveis e os direitos aplicáveis.
+
+                        </p>
+
+                        <p>
+
+                            Valores referentes a serviços
+                            recusados deverão ser devolvidos
+                            quando devidos, sem cobrança
+                            de honorários pela parte recusada.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         11. DEVOLUCOES
+                         ================================ -->
+
+                    <section
+                        id="devolucao"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            11. Devolução de pagamentos
+
+                        </h2>
+
+                        <p>
+
+                            A devolução de pagamentos
+                            observará a legislação aplicável,
+                            as condições da contratação
+                            e os direitos do cliente.
+
+                        </p>
+
+                        <h3>
+
+                            11.1. Hipóteses de devolução
+
+                        </h3>
+
+                        <p>
+
+                            Entre as situações que poderão
+                            gerar restituição estão:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Exercício regular do direito
+                                de arrependimento.
+
+                            </li>
+
+                            <li>
+
+                                Recusa de serviço previamente pago.
+
+                            </li>
+
+                            <li>
+
+                                Cobrança ou pagamento indevido.
+
+                            </li>
+
+                            <li>
+
+                                Pagamento duplicado.
+
+                            </li>
+
+                            <li>
+
+                                Impossibilidade de execução
+                                imputável ao prestador.
+
+                            </li>
+
+                            <li>
+
+                                Outras hipóteses previstas
+                                na legislação ou no contrato.
+
+                            </li>
+
+                        </ul>
+
+                        <h3>
+
+                            11.2. Devolução integral ou parcial
+
+                        </h3>
+
+                        <p>
+
+                            A devolução será integral
+                            quando assim determinar
+                            a legislação ou a contratação.
+
+                        </p>
+
+                        <p>
+
+                            A devolução parcial poderá ocorrer
+                            quando juridicamente cabível,
+                            inclusive em relação a serviços
+                            individualmente recusados,
+                            respeitados os direitos do cliente.
+
+                        </p>
+
+                        <p>
+
+                            A ausência de funcionalidade
+                            automatizada para devolução parcial
+                            não afasta a obrigação de restituir
+                            valores quando legalmente devidos.
+
+                        </p>
+
+                        <h3>
+
+                            11.3. Meio de devolução
+
+                        </h3>
+
+                        <p>
+
+                            A devolução será realizada
+                            preferencialmente pelo meio
+                            de pagamento original,
+                            utilizando os recursos
+                            do provedor financeiro.
+
+                        </p>
+
+                        <p>
+
+                            Quando esse procedimento
+                            não for possível, deverá
+                            ser adotado meio alternativo
+                            adequado, seguro e legalmente
+                            admissível, sem impor custos
+                            indevidos ao cliente.
+
+                        </p>
+
+                        <h3>
+
+                            11.4. Acompanhamento da devolução
+
+                        </h3>
+
+                        <div class="cc-terms-table-wrapper">
+
+                            <table class="cc-terms-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th scope="col">
+
+                                            Situação
+
+                                        </th>
+
+                                        <th scope="col">
+
+                                            Significado
+
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Solicitado</td>
+
+                                        <td>
+
+                                            Pedido de devolução recebido.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Em análise</td>
+
+                                        <td>
+
+                                            Verificação das informações
+                                            necessárias à operação.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Aprovado</td>
+
+                                        <td>
+
+                                            Devolução autorizada.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Processando</td>
+
+                                        <td>
+
+                                            Operação financeira
+                                            em processamento.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Concluído</td>
+
+                                        <td>
+
+                                            Devolução efetivamente
+                                            confirmada.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Recusado</td>
+
+                                        <td>
+
+                                            Pedido não acolhido,
+                                            com informação
+                                            dos fundamentos aplicáveis.
+
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>Falha ou revisão</td>
+
+                                        <td>
+
+                                            Operação sujeita
+                                            a regularização
+                                            ou verificação adicional.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p>
+
+                            Os estados operacionais
+                            não alteram os direitos
+                            ou os prazos legais de restituição.
+
+                        </p>
+
+                        <h3>
+
+                            11.5. Prazo de restituição
+
+                        </h3>
+
+                        <p>
+
+                            Nas hipóteses de exercício
+                            do direito de arrependimento
+                            previsto no artigo 49 do CDC,
+                            os valores pagos deverão ser
+                            devolvidos de imediato,
+                            monetariamente atualizados,
+                            conforme a legislação.
+
+                        </p>
+
+                        <p>
+
+                            A Casa Contábil deverá comunicar
+                            imediatamente a instituição
+                            financeira ou administradora
+                            do meio de pagamento,
+                            quando aplicável.
+
+                        </p>
+
+                        <p>
+
+                            O tempo de processamento
+                            do provedor não poderá ser
+                            utilizado para afastar
+                            obrigações legais do prestador.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         12. CANCELAMENTO
+                         ================================ -->
+
+                    <section
+                        id="cancelamento"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            12. Cancelamento e direito de arrependimento
+
+                        </h2>
+
+                        <div class="cc-terms-cancellation">
+
+                            <strong>
+
+                                Direito de arrependimento — 7 dias
+
+                            </strong>
+
+                            <p>
+
+                                Nas relações de consumo
+                                em que se aplica o artigo 49
+                                do Código de Defesa do Consumidor,
+                                o consumidor poderá desistir
+                                da contratação realizada
+                                fora do estabelecimento comercial
+                                no prazo de sete dias,
+                                contado da assinatura
+                                ou do recebimento do produto
+                                ou serviço, conforme
+                                a hipótese legal aplicável.
+
+                            </p>
+
+                            <p>
+
+                                O exercício desse direito
+                                não depende da apresentação
+                                de justificativa.
+
+                            </p>
+
+                        </div>
+
+                        <h3>
+
+                            12.1. Como solicitar o cancelamento
+
+                        </h3>
+
+                        <p>
+
+                            O cliente poderá solicitar
+                            o cancelamento pelos seguintes meios:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Funcionalidade de cancelamento
+                                na plataforma, quando disponível.
+
+                            </li>
+
+                            <li>
+
+                                WhatsApp oficial.
+
+                            </li>
+
+                            <li>
+
+                                E-mail oficial.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            A indisponibilidade da função
+                            automatizada não impede
+                            o exercício dos direitos do cliente.
+
+                        </p>
+
+                        <div class="cc-terms-actions">
+
+                            <a
+                                class="cc-terms-button"
+                                href="https://wa.me/5569993842735?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20o%20cancelamento%20de%20um%20servi%C3%A7o%20contratado.">
+
+                                Solicitar cancelamento pelo WhatsApp
+
+                            </a>
+
+                            <a
+                                class="cc-terms-button cc-terms-button-secondary"
+                                href="mailto:diogoreissilva11@gmail.com?subject=Solicitacao%20de%20cancelamento">
+
+                                Solicitar por e-mail
+
+                            </a>
+
+                        </div>
+
+                        <h3>
+
+                            12.2. Informações para identificação
+
+                        </h3>
+
+                        <p>
+
+                            Para localizar a contratação,
+                            poderão ser solicitados
+                            os dados estritamente necessários,
+                            como:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Nome do contratante.
+
+                            </li>
+
+                            <li>
+
+                                Protocolo da solicitação,
+                                quando disponível.
+
+                            </li>
+
+                            <li>
+
+                                Serviço contratado.
+
+                            </li>
+
+                            <li>
+
+                                Referência do pagamento,
+                                quando existente.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            A ausência do protocolo
+                            não impede a apresentação
+                            do pedido de cancelamento.
+
+                        </p>
+
+                        <p>
+
+                            A identificação complementar
+                            deverá ser conduzida sem criar
+                            obstáculos desproporcionais
+                            ao exercício dos direitos.
+
+                        </p>
+
+                        <h3>
+
+                            12.3. Registro da solicitação
+
+                        </h3>
+
+                        <p>
+
+                            A Casa Contábil deverá confirmar
+                            imediatamente o recebimento
+                            da manifestação de arrependimento,
+                            preservando a data original
+                            da solicitação.
+
+                        </p>
+
+                        <p>
+
+                            O pedido poderá ser registrado
+                            mesmo quando a cobrança estiver
+                            pendente ou quando não houver
+                            pagamento realizado.
+
+                        </p>
+
+                        <p>
+
+                            Quando houver pagamento,
+                            a devolução deverá observar
+                            as condições previstas
+                            neste documento e na legislação.
+
+                        </p>
+
+                        <h3>
+
+                            12.4. Serviços em execução
+
+                        </h3>
+
+                        <p>
+
+                            O início da execução do serviço
+                            não será utilizado como motivo
+                            automático para afastar
+                            o direito de arrependimento.
+
+                        </p>
+
+                        <p>
+
+                            As circunstâncias da contratação
+                            deverão ser avaliadas conforme
+                            a legislação, sem prejuízo
+                            dos direitos irrenunciáveis
+                            do consumidor.
+
+                        </p>
+
+                        <p>
+
+                            Quando cabível, a continuidade
+                            da execução deverá ser interrompida
+                            após o recebimento do cancelamento,
+                            observadas as providências
+                            legalmente necessárias.
+
+                        </p>
+
+                        <h3>
+
+                            12.5. Cancelamento após sete dias
+
+                        </h3>
+
+                        <p>
+
+                            Solicitações apresentadas
+                            após o prazo de arrependimento
+                            continuarão sendo recebidas.
+
+                        </p>
+
+                        <p>
+
+                            Serão avaliadas conforme
+                            a legislação, a natureza
+                            da contratação, as obrigações
+                            assumidas e o estágio
+                            de execução do serviço.
+
+                        </p>
+
+                        <p>
+
+                            O encerramento do prazo
+                            de arrependimento não elimina
+                            outros direitos decorrentes
+                            de descumprimento contratual,
+                            falhas na prestação do serviço
+                            ou demais hipóteses legais.
+
+                        </p>
+
+                        <h3>
+
+                            12.6. Serviços recorrentes
+
+                        </h3>
+
+                        <p>
+
+                            O encerramento dos serviços
+                            contábeis mensais observará
+                            as condições do contrato específico
+                            e as normas legais e profissionais.
+
+                        </p>
+
+                        <p>
+
+                            Deverão ser informadas
+                            as responsabilidades relativas
+                            à transição, entrega documental,
+                            obrigações pendentes e honorários
+                            efetivamente devidos.
+
+                        </p>
+
+                        <h3>
+
+                            12.7. Preservação dos direitos
+
+                        </h3>
+
+                        <p>
+
+                            Nenhuma disposição destes termos
+                            poderá ser interpretada como
+                            renúncia a direitos legalmente
+                            assegurados ao cliente.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         13. FORMALIZACAO CONTRATUAL
+                         ================================ -->
+
+                    <section
+                        id="contrato"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            13. Formalização contratual
+
+                        </h2>
+
+                        <p>
+
+                            A prestação de serviços contábeis
+                            deverá ser formalizada por escrito,
+                            conforme as normas profissionais
+                            e legais aplicáveis.
+
+                        </p>
+
+                        <p>
+
+                            O instrumento contratual
+                            deverá contemplar, conforme
+                            a natureza do serviço:
+
+                        </p>
+
+                        <ul>
+
+                            <li>Identificação das partes.</li>
+
+                            <li>Descrição dos serviços.</li>
+
+                            <li>Escopo e entregáveis.</li>
+
+                            <li>Honorários.</li>
+
+                            <li>Forma e condições de pagamento.</li>
+
+                            <li>Prazos.</li>
+
+                            <li>Responsabilidades das partes.</li>
+
+                            <li>Condições de vigência.</li>
+
+                            <li>Condições de encerramento.</li>
+
+                            <li>Demais cláusulas aplicáveis.</li>
+
+                        </ul>
+
+                        <h3>
+
+                            13.1. Aceite eletrônico
+
+                        </h3>
+
+                        <p>
+
+                            O aceite eletrônico poderá
+                            ser registrado pela plataforma,
+                            associado à solicitação,
+                            à versão das condições aceitas
+                            e às informações necessárias
+                            à comprovação da manifestação
+                            de vontade.
+
+                        </p>
+
+                        <p>
+
+                            O cliente deverá ter acesso
+                            às condições antes do aceite,
+                            podendo revisar as informações
+                            e corrigir eventuais erros.
+
+                        </p>
+
+                        <p>
+
+                            Após a contratação, deverá
+                            ser disponibilizado o instrumento
+                            contratual em formato que permita
+                            sua conservação e reprodução.
+
+                        </p>
+
+                        <h3>
+
+                            13.2. Contrato específico
+
+                        </h3>
+
+                        <p>
+
+                            Estes termos estabelecem
+                            as condições gerais de utilização
+                            e contratação pela plataforma.
+
+                        </p>
+
+                        <p>
+
+                            Não substituem o instrumento
+                            contratual específico exigido
+                            para a prestação dos serviços
+                            contábeis.
+
+                        </p>
+
+                        <p>
+
+                            As condições específicas deverão
+                            respeitar as ofertas apresentadas
+                            e os direitos assegurados
+                            pela legislação.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         14. EXECUCAO
+                         ================================ -->
+
+                    <section
+                        id="execucao"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            14. Execução dos serviços
+
+                        </h2>
+
+                        <p>
+
+                            A execução observará
+                            as condições previamente
+                            informadas e acordadas,
+                            incluindo:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Formalização contratual.
+
+                            </li>
+
+                            <li>
+
+                                Documentação necessária.
+
+                            </li>
+
+                            <li>
+
+                                Autorizações e procurações.
+
+                            </li>
+
+                            <li>
+
+                                Viabilidade técnica.
+
+                            </li>
+
+                            <li>
+
+                                Condições financeiras
+                                contratadas.
+
+                            </li>
+
+                            <li>
+
+                                Prazos legais e operacionais.
+
+                            </li>
+
+                        </ul>
+
+                        <h3>
+
+                            14.1. Prazos
+
+                        </h3>
+
+                        <p>
+
+                            Os prazos de execução
+                            e entrega deverão ser informados
+                            antes da contratação.
+
+                        </p>
+
+                        <p>
+
+                            Quando dependerem do recebimento
+                            de documentos ou autorizações,
+                            essa condição deverá ser
+                            apresentada previamente.
+
+                        </p>
+
+                        <p>
+
+                            Eventuais impedimentos relevantes
+                            deverão ser comunicados ao cliente,
+                            com informação das providências
+                            necessárias e dos impactos
+                            sobre os prazos.
+
+                        </p>
+
+                        <h3>
+
+                            14.2. Entrega
+
+                        </h3>
+
+                        <p>
+
+                            A entrega será realizada
+                            pelos canais acordados,
+                            observadas as características
+                            do serviço e os requisitos
+                            de segurança e confidencialidade.
+
+                        </p>
+
+                        <p>
+
+                            O cliente deverá receber
+                            os documentos e informações
+                            correspondentes ao escopo
+                            efetivamente contratado.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         15. RESPONSABILIDADE DO ESCRITORIO
+                         ================================ -->
+
+                    <section
+                        id="responsabilidade-casa"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            15. Responsabilidades da Casa Contábil
+
+                        </h2>
+
+                        <ul>
+
+                            <li>
+
+                                Atuar com responsabilidade,
+                                diligência e competência profissional.
+
+                            </li>
+
+                            <li>
+
+                                Observar as normas técnicas,
+                                éticas e legais aplicáveis.
+
+                            </li>
+
+                            <li>
+
+                                Informar claramente as condições
+                                dos serviços oferecidos.
+
+                            </li>
+
+                            <li>
+
+                                Respeitar as ofertas
+                                e obrigações assumidas.
+
+                            </li>
+
+                            <li>
+
+                                Preservar o sigilo profissional.
+
+                            </li>
+
+                            <li>
+
+                                Adotar medidas adequadas
+                                de proteção de dados.
+
+                            </li>
+
+                            <li>
+
+                                Comunicar impedimentos relevantes.
+
+                            </li>
+
+                            <li>
+
+                                Executar os serviços conforme
+                                as condições contratadas.
+
+                            </li>
+
+                            <li>
+
+                                Prestar esclarecimentos
+                                relacionados ao atendimento.
+
+                            </li>
+
+                            <li>
+
+                                Tratar solicitações
+                                de cancelamento e devolução.
+
+                            </li>
+
+                            <li>
+
+                                Emitir os documentos
+                                fiscais e financeiros
+                                legalmente exigíveis.
+
+                            </li>
+
+                            <li>
+
+                                Responder por erros,
+                                omissões ou descumprimentos
+                                na forma da legislação aplicável.
+
+                            </li>
+
+                        </ul>
+
+                    </section>
+
+
+                    <!-- ================================
+                         16. RESPONSABILIDADE DO CLIENTE
+                         ================================ -->
+
+                    <section
+                        id="responsabilidade-cliente"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            16. Responsabilidades do cliente
+
+                        </h2>
+
+                        <ul>
+
+                            <li>
+
+                                Fornecer informações verdadeiras.
+
+                            </li>
+
+                            <li>
+
+                                Apresentar documentos
+                                necessários à execução.
+
+                            </li>
+
+                            <li>
+
+                                Comunicar alterações relevantes.
+
+                            </li>
+
+                            <li>
+
+                                Observar os prazos acordados.
+
+                            </li>
+
+                            <li>
+
+                                Efetuar os pagamentos
+                                efetivamente contratados.
+
+                            </li>
+
+                            <li>
+
+                                Conferir os dados apresentados
+                                antes da confirmação do pedido.
+
+                            </li>
+
+                            <li>
+
+                                Utilizar adequadamente
+                                os recursos da plataforma.
+
+                            </li>
+
+                            <li>
+
+                                Não utilizar os serviços
+                                para finalidades ilícitas.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            As responsabilidades do cliente
+                            não afastam os deveres técnicos
+                            e profissionais próprios
+                            da Casa Contábil.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         17. CONSULTORIAS
+                         ================================ -->
+
+                    <section
+                        id="consultorias"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            17. Consultorias e reuniões
+
+                        </h2>
+
+                        <p>
+
+                            As reuniões poderão ser solicitadas
+                            pelos canais disponibilizados
+                            na plataforma.
+
+                        </p>
+
+                        <p>
+
+                            A solicitação de reunião
+                            não representa confirmação
+                            automática de agendamento.
+
+                        </p>
+
+                        <p>
+
+                            Consultorias técnicas poderão
+                            possuir honorários específicos,
+                            previamente informados.
+
+                        </p>
+
+                        <p>
+
+                            Deverão ser esclarecidos
+                            o objeto da consultoria,
+                            sua duração, os documentos
+                            necessários e os entregáveis
+                            eventualmente incluídos.
+
+                        </p>
+
+                        <p>
+
+                            A contratação de diagnóstico
+                            ou consultoria não inclui
+                            automaticamente a execução
+                            das regularizações ou soluções
+                            identificadas, salvo previsão
+                            expressa no escopo contratado.
+
+                        </p>
+
+                        <p>
+
+                            Orientações gerais não substituem
+                            análises técnicas individualizadas.
+
+                        </p>
+
+                        <p>
+
+                            Eventuais gravações de reuniões
+                            deverão observar a legislação
+                            de proteção de dados,
+                            com informação prévia
+                            aos participantes e fundamento
+                            jurídico adequado.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         18. RESULTADOS
+                         ================================ -->
+
+                    <section
+                        id="resultados"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            18. Resultados dos serviços
+
+                        </h2>
+
+                        <p>
+
+                            A Casa Contábil não garante
+                            resultados que dependam
+                            exclusivamente de decisões
+                            de órgãos públicos,
+                            instituições financeiras,
+                            autoridades fiscais
+                            ou outros terceiros.
+
+                        </p>
+
+                        <p>
+
+                            Também não garante automaticamente:
+
+                        </p>
+
+                        <ul>
+
+                            <li>Redução de impostos.</li>
+
+                            <li>Concessão de benefícios fiscais.</li>
+
+                            <li>Aprovação de crédito.</li>
+
+                            <li>Deferimento de processos.</li>
+
+                            <li>Recuperação de créditos tributários.</li>
+
+                            <li>Regularização sem exigências adicionais.</li>
+
+                        </ul>
+
+                        <p>
+
+                            Essa disposição não exclui
+                            a responsabilidade profissional
+                            por erros, omissões,
+                            falhas na prestação dos serviços
+                            ou descumprimento das obrigações
+                            assumidas.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         19. MEI
+                         ================================ -->
+
+                    <section
+                        id="mei"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            19. Serviços relacionados ao MEI
+
+                        </h2>
+
+                        <p>
+
+                            A formalização do Microempreendedor
+                            Individual pelo Portal do Empreendedor
+                            é gratuita.
+
+                        </p>
+
+                        <p>
+
+                            Eventuais honorários cobrados
+                            pela Casa Contábil corresponderão
+                            aos serviços profissionais
+                            efetivamente contratados.
+
+                        </p>
+
+                        <p>
+
+                            Os serviços profissionais
+                            deverão ser diferenciados
+                            das taxas públicas e dos
+                            procedimentos gratuitos
+                            disponibilizados pelo governo.
+
+                        </p>
+
+                        <p>
+
+                            Quando a Casa Contábil oferecer
+                            determinado serviço gratuitamente,
+                            deverão ser respeitados o escopo
+                            e as condições dessa oferta.
+
+                        </p>
+
+                        <p>
+
+                            A contratação de serviços adicionais
+                            dependerá de informação prévia
+                            e autorização do cliente.
+
+                        </p>
+
+                        <p>
+
+                            O cliente poderá consultar
+                            os serviços oficiais do MEI
+                            diretamente no
+
+                            <a
+                                href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor"
+                                target="_blank"
+                                rel="noopener noreferrer">
+
+                                Portal do Empreendedor.
+
+                            </a>
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         20. PROTECAO DE DADOS
+                         ================================ -->
+
+                    <section
+                        id="privacidade"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            20. Privacidade e proteção de dados
+
+                        </h2>
+
+                        <p>
+
+                            O tratamento de dados pessoais
+                            deverá observar a Lei Geral
+                            de Proteção de Dados Pessoais,
+                            Lei nº 13.709/2018.
+
+                        </p>
+
+                        <h3>
+
+                            20.1. Finalidades
+
+                        </h3>
+
+                        <p>
+
+                            Os dados poderão ser tratados
+                            para finalidades relacionadas a:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Identificação e atendimento
+                                do cliente.
+
+                            </li>
+
+                            <li>
+
+                                Elaboração de propostas.
+
+                            </li>
+
+                            <li>
+
+                                Procedimentos preliminares
+                                e execução contratual.
+
+                            </li>
+
+                            <li>
+
+                                Cumprimento de obrigações
+                                legais e regulatórias.
+
+                            </li>
+
+                            <li>
+
+                                Processamento e acompanhamento
+                                de pagamentos.
+
+                            </li>
+
+                            <li>
+
+                                Cancelamentos e devoluções.
+
+                            </li>
+
+                            <li>
+
+                                Segurança e prevenção de fraudes.
+
+                            </li>
+
+                            <li>
+
+                                Exercício regular de direitos.
+
+                            </li>
+
+                        </ul>
+
+                        <h3>
+
+                            20.2. Bases legais
+
+                        </h3>
+
+                        <p>
+
+                            O tratamento deverá possuir
+                            fundamento jurídico adequado
+                            à finalidade correspondente.
+
+                        </p>
+
+                        <p>
+
+                            O aceite destes termos
+                            não representa consentimento
+                            genérico e irrestrito
+                            para qualquer utilização
+                            de dados pessoais.
+
+                        </p>
+
+                        <h3>
+
+                            20.3. Compartilhamento
+
+                        </h3>
+
+                        <p>
+
+                            Quando necessário e juridicamente
+                            autorizado, os dados poderão
+                            ser compartilhados com:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Prestadores de infraestrutura
+                                tecnológica.
+
+                            </li>
+
+                            <li>
+
+                                Provedores de pagamento.
+
+                            </li>
+
+                            <li>
+
+                                Serviços de comunicação.
+
+                            </li>
+
+                            <li>
+
+                                Órgãos públicos competentes.
+
+                            </li>
+
+                            <li>
+
+                                Outros destinatários necessários
+                                à execução contratual
+                                ou ao cumprimento da legislação.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            Eventuais transferências
+                            internacionais de dados
+                            deverão observar os requisitos
+                            legais aplicáveis.
+
+                        </p>
+
+                        <h3>
+
+                            20.4. Retenção de informações
+
+                        </h3>
+
+                        <p>
+
+                            Os dados deverão ser conservados
+                            pelo período necessário
+                            às finalidades legítimas,
+                            observadas as obrigações
+                            legais, profissionais
+                            e regulatórias aplicáveis.
+
+                        </p>
+
+                        <h3>
+
+                            20.5. Direitos dos titulares
+
+                        </h3>
+
+                        <p>
+
+                            Os titulares poderão exercer
+                            os direitos previstos na LGPD,
+                            observadas as condições
+                            e limitações legais.
+
+                        </p>
+
+                        <p>
+
+                            As solicitações relacionadas
+                            à proteção de dados poderão
+                            ser encaminhadas ao e-mail:
+
+                        </p>
+
+                        <p>
+
+                            <a
+                                href="mailto:diogoreissilva11@gmail.com?subject=Solicitacao%20LGPD">
+
+                                diogoreissilva11@gmail.com
+
+                            </a>
+
+                        </p>
+
+                        <h3>
+
+                            20.6. Aviso de privacidade
+
+                        </h3>
+
+                        <p>
+
+                            As informações complementares
+                            sobre tratamento de dados,
+                            armazenamento, fornecedores
+                            tecnológicos e direitos
+                            dos titulares deverão constar
+                            no aviso de privacidade.
+
+                        </p>
+
+                        <p>
+
+                            <a href="./privacidade.html">
+
+                                Consultar aviso de privacidade
+
+                            </a>
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         21. SEGURANCA
+                         ================================ -->
+
+                    <section
+                        id="seguranca"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            21. Segurança e utilização da plataforma
+
+                        </h2>
+
+                        <p>
+
+                            É vedada a utilização
+                            da plataforma para:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                Atividades fraudulentas.
+
+                            </li>
+
+                            <li>
+
+                                Acessos não autorizados.
+
+                            </li>
+
+                            <li>
+
+                                Manipulação indevida de preços.
+
+                            </li>
+
+                            <li>
+
+                                Interferência no processamento
+                                de pagamentos.
+
+                            </li>
+
+                            <li>
+
+                                Obtenção indevida
+                                de informações de terceiros.
+
+                            </li>
+
+                            <li>
+
+                                Utilização de documentos falsos.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            O usuário não deverá compartilhar
+                            senhas, códigos de autenticação
+                            ou credenciais bancárias
+                            pelos formulários de atendimento.
+
+                        </p>
+
+                        <h3>
+
+                            21.1. Armazenamento no navegador
+
+                        </h3>
+
+                        <p>
+
+                            A plataforma poderá utilizar
+                            recursos de armazenamento local
+                            e de sessão para manter
+                            informações necessárias
+                            ao carrinho, à navegação
+                            e ao acompanhamento
+                            das operações autorizadas.
+
+                        </p>
+
+                        <p>
+
+                            Esses recursos deverão observar
+                            as finalidades informadas
+                            no aviso de privacidade.
+
+                        </p>
+
+                        <h3>
+
+                            21.2. Proteção contra abusos
+
+                        </h3>
+
+                        <p>
+
+                            Poderão ser utilizados mecanismos
+                            de verificação de segurança,
+                            autenticação e prevenção
+                            de requisições abusivas.
+
+                        </p>
+
+                        <p>
+
+                            Esses mecanismos não deverão
+                            impedir injustificadamente
+                            o acesso aos canais de atendimento,
+                            cancelamento e exercício de direitos.
+
+                        </p>
+
+                        <h3>
+
+                            21.3. Indisponibilidade
+
+                        </h3>
+
+                        <p>
+
+                            Em caso de indisponibilidade
+                            da plataforma, o cliente poderá
+                            utilizar os canais oficiais
+                            alternativos de atendimento.
+
+                        </p>
+
+                        <p>
+
+                            A indisponibilidade tecnológica
+                            não afasta automaticamente
+                            as obrigações legais
+                            ou contratuais do prestador.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         22. ATENDIMENTO
+                         ================================ -->
+
+                    <section
+                        id="atendimento"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            22. Atendimento e reclamações
+
+                        </h2>
+
+                        <p>
+
+                            Solicitações de informações,
+                            cancelamentos, devoluções,
+                            reclamações e esclarecimentos
+                            poderão ser encaminhadas
+                            pelos canais oficiais.
+
+                        </p>
+
+                        <p>
+
+                            <strong>WhatsApp:</strong>
+
+                            <a href="https://wa.me/5569993842735">
+
+                                (69) 99384-2735
+
+                            </a>
+
+                        </p>
+
+                        <p>
+
+                            <strong>E-mail:</strong>
+
+                            <a href="mailto:diogoreissilva11@gmail.com">
+
+                                diogoreissilva11@gmail.com
+
+                            </a>
+
+                        </p>
+
+                        <p>
+
+                            Nas relações abrangidas
+                            pelo Decreto nº 7.962/2013,
+                            deverá ser confirmada
+                            imediatamente a recepção
+                            das demandas eletrônicas
+                            de atendimento.
+
+                        </p>
+
+                        <p>
+
+                            A manifestação do fornecedor
+                            deverá ser encaminhada
+                            ao consumidor em até cinco dias,
+                            nos termos do referido decreto,
+                            sem prejuízo de obrigações
+                            que exijam providência imediata
+                            ou prazo mais favorável.
+
+                        </p>
+
+                        <div class="cc-terms-actions">
+
+                            <a
+                                href="https://wa.me/5569993842735"
+                                class="cc-terms-button">
+
+                                Falar com a Casa Contábil
+
+                            </a>
+
+                            <a
+                                href="mailto:diogoreissilva11@gmail.com"
+                                class="cc-terms-button cc-terms-button-secondary">
+
+                                Enviar e-mail
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ================================
+                         23. LEGISLACAO
+                         ================================ -->
+
+                    <section
+                        id="legislacao"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            23. Legislação aplicável
+
+                        </h2>
+
+                        <p>
+
+                            As relações estabelecidas
+                            por meio da plataforma
+                            observarão a legislação brasileira
+                            e as normas profissionais aplicáveis.
+
+                        </p>
+
+                        <p>
+
+                            Entre as referências legais
+                            e profissionais estão:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+
+                                <a
+                                    href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Lei nº 8.078/1990
+
+                                </a>
+
+                                — Código de Defesa do Consumidor.
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Lei nº 10.406/2002
+
+                                </a>
+
+                                — Código Civil.
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Lei nº 13.709/2018
+
+                                </a>
+
+                                — Lei Geral de Proteção de Dados.
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Decreto nº 7.962/2013
+
+                                </a>
+
+                                — Comércio eletrônico.
+
+                            </li>
+
+                            <li>
+
+                                NBC PG 01 —
+
+                                Código de Ética Profissional
+                                do Contador.
+
+                            </li>
+
+                            <li>
+
+                                Normas do Conselho Federal
+                                de Contabilidade relativas
+                                à formalização dos contratos
+                                de prestação de serviços contábeis.
+
+                            </li>
+
+                            <li>
+
+                                Demais normas legais,
+                                contábeis, fiscais
+                                e profissionais aplicáveis.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            As normas deverão ser observadas
+                            conforme sua vigência
+                            e aplicabilidade à contratação.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         24. CONTROVERSIAS
+                         ================================ -->
+
+                    <section
+                        id="controversias"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            24. Solução de controvérsias
+
+                        </h2>
+
+                        <p>
+
+                            As partes poderão buscar
+                            a solução consensual
+                            de eventuais divergências
+                            pelos canais de atendimento.
+
+                        </p>
+
+                        <p>
+
+                            Essa tentativa não constitui
+                            requisito obrigatório
+                            para o exercício de direitos
+                            perante órgãos administrativos
+                            ou judiciais.
+
+                        </p>
+
+                        <p>
+
+                            Permanecem assegurados
+                            os direitos de acesso
+                            aos órgãos de defesa
+                            do consumidor, aos conselhos
+                            profissionais competentes
+                            e ao Poder Judiciário.
+
+                        </p>
+
+                        <p>
+
+                            A competência territorial
+                            observará a legislação aplicável,
+                            inclusive as garantias conferidas
+                            ao consumidor.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ================================
+                         25. VIGENCIA
+                         ================================ -->
+
+                    <section
+                        id="vigencia"
+                        class="cc-terms-section">
+
+                        <h2>
+
+                            25. Atualizações e vigência
+
+                        </h2>
+
+                        <p>
+
+                            Este documento poderá
+                            ser atualizado em razão
+                            de alterações legais,
+                            tecnológicas, comerciais
+                            ou operacionais.
+
+                        </p>
+
+                        <p>
+
+                            As alterações posteriores
+                            não poderão modificar
+                            unilateralmente condições
+                            já contratadas em prejuízo
+                            do cliente.
+
+                        </p>
+
+                        <p>
+
+                            A versão aplicável
+                            a cada contratação deverá
+                            ser identificada e preservada
+                            juntamente com o respectivo
+                            registro de aceite.
+
+                        </p>
+
+                        <p>
+
+                            Alterações que dependam
+                            de nova manifestação de vontade
+                            deverão ser submetidas
+                            ao aceite correspondente.
+
+                        </p>
+
+                        <div class="cc-terms-highlight">
+
+                            <strong>
+
+                                Situação desta versão
+
+                            </strong>
+
+                            <p>
+
+                                Documento preliminar
+                                destinado à homologação
+                                da plataforma Casa Contábil.
+
+                            </p>
+
+                            <p>
+
+                                A versão comercial definitiva
+                                deverá ser disponibilizada
+                                antes da ativação
+                                dos pagamentos reais.
+
+                            </p>
+
+                        </div>
+
+                        <div class="cc-terms-actions">
+
+                            <a
+                                href="./atendimento.html"
+                                class="cc-terms-button">
+
+                                Retornar à central de atendimento
+
+                            </a>
+
+                            <a
+                                href="#conteudo-principal"
+                                class="cc-terms-button cc-terms-button-secondary">
+
+                                Voltar ao início dos termos
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================================================
+         RODAPE INSTITUCIONAL
+         ================================================ -->
+
+    <footer class="cc-terms-footer">
+
+        <div class="cc-terms-container cc-terms-footer-inner">
+
+            <div>
+
+                <strong>
+
+                    CASA CONTÁBIL
+
+                </strong>
+
+                <p>
+
+                    Gestão • Contabilidade • Consultoria
+
+                </p>
+
+                <p>
+
+                    CRC RO-011266/O-5
+
+                </p>
+
+                <p>
+
+                    Ji-Paraná — Rondônia — Brasil
+
+                </p>
+
+                <p>
+
+                    Documento V1.1.0 — Homologação
+
+                </p>
+
+            </div>
+
+            <nav
+                class="cc-terms-footer-links"
+                aria-label="Links institucionais">
+
+                <a href="./index.html">
+
+                    Página inicial
+
+                </a>
+
+                <a href="./atendimento.html">
+
+                    Central de atendimento
+
+                </a>
+
+                <a href="./privacidade.html">
+
+                    Aviso de privacidade
+
+                </a>
+
+                <a href="https://wa.me/5569993842735">
+
+                    WhatsApp: (69) 99384-2735
+
+                </a>
+
+                <a href="mailto:diogoreissilva11@gmail.com">
+
+                    diogoreissilva11@gmail.com
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================================================
+         FIM DO TERMOS.HTML
+
+         CASA CONTABIL
+         VERSAO: 1.1.0
+         ETAPA: 13
+
+         SECOES:
+
+         01. Identificacao.
+         02. Objeto da plataforma.
+         03. Catalogo de servicos.
+         04. Carrinho de servicos.
+         05. Honorarios e valores.
+         06. Cadastro do cliente.
+         07. Documentacao.
+         08. Pagamento e Pix.
+         09. Analise tecnica.
+         10. Aprovacao individual.
+         11. Devolucao de pagamentos.
+         12. Cancelamento.
+         13. Formalizacao contratual.
+         14. Execucao dos servicos.
+         15. Responsabilidade do escritorio.
+         16. Responsabilidade do cliente.
+         17. Consultorias.
+         18. Resultados.
+         19. MEI.
+         20. Protecao de dados.
+         21. Seguranca.
+         22. Atendimento.
+         23. Legislacao.
+         24. Controversias.
+         25. Atualizacoes e vigencia.
+
+         CONTROLES:
+
+         - Documento independente de JavaScript.
+         - Navegacao por indice.
+         - Layout responsivo.
+         - Acessibilidade.
+         - Impressao.
+         - Canais de cancelamento.
+         - Aviso de homologacao.
+         - Identidade institucional.
+
+         PENDENCIAS ANTES DA PRODUCAO:
+
+         - Identificacao juridica completa.
+         - Confirmacao dos registros profissionais.
+         - Revisao juridica.
+         - Atualizacao do aviso de privacidade.
+         - Versionamento do aceite eletronico.
+         - Preservacao das versoes contratuais.
+         - Integracao financeira.
+         - Revisao integrada.
+         - Testes.
+         - Liberacao comercial.
+
+         ================================================ -->
 
 </body>
 
