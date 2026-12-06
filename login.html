@@ -1,8 +1,34 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
+<!-- ======================================================
+     CASA CONTABIL
+     ARQUIVO: login.html
+     VERSAO: 1.1.0
+     ETAPA: 10
+
+     OBJETIVOS:
+
+     - Autenticacao administrativa.
+     - Integracao com config.js.
+     - Integracao com login.js.
+     - Identificacao do ambiente.
+     - Controle de credenciais.
+     - Acessibilidade.
+     - Privacidade.
+     - Seguranca preventiva.
+
+     IMPORTANTE:
+
+     O HTML nao concede permissoes administrativas.
+     A autorizacao depende do servidor.
+     ====================================================== -->
+
 <head>
+
+    <!-- ==================================================
+         01. CONFIGURACOES DO DOCUMENTO
+         ================================================== -->
 
     <meta charset="UTF-8">
 
@@ -10,14 +36,28 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="robots"
-          content="noindex, nofollow">
+          content="noindex, nofollow, noarchive, nosnippet">
 
     <meta name="referrer"
           content="no-referrer">
 
-    <title>Login Administrativo | Casa Contábil</title>
+    <meta name="theme-color"
+          content="#0A2540">
 
-    <link rel="stylesheet" href="login.css">
+    <meta name="description"
+          content="Área administrativa de acesso restrito da Casa Contábil.">
+
+    <meta name="color-scheme"
+          content="light">
+
+    <title>
+        Login Administrativo | Casa Contábil
+    </title>
+
+
+    <!-- ==================================================
+         02. TIPOGRAFIA INSTITUCIONAL
+         ================================================== -->
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -26,22 +66,392 @@
           href="https://fonts.gstatic.com"
           crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap"
-          rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- ==================================================
+         03. FOLHA DE ESTILOS
+
+         Preservar o arquivo login.css existente.
+         ================================================== -->
+
+    <link rel="stylesheet"
+          href="./login.css">
+
+
+    <!-- ==================================================
+         04. ESTILOS COMPLEMENTARES
+
+         Complementos de acessibilidade e seguranca visual.
+
+         Nao substituir a identidade visual
+         definida no login.css.
+         ================================================== -->
+
+    <style>
+
+        [hidden] {
+
+            display: none !important;
+
+        }
+
+        .login-container {
+
+            min-width: 0;
+
+            max-width: 100%;
+
+        }
+
+        .login-card {
+
+            min-width: 0;
+
+        }
+
+        .campo input:disabled {
+
+            cursor: not-allowed;
+
+        }
+
+        .botao-entrar:disabled,
+
+        .alternar-senha:disabled {
+
+            cursor: not-allowed;
+
+        }
+
+        .campo input[aria-invalid="true"] {
+
+            border-color: #B91C1C;
+
+        }
+
+        .campo input:focus-visible,
+
+        .botao-entrar:focus-visible,
+
+        .alternar-senha:focus-visible,
+
+        footer a:focus-visible {
+
+            outline: 3px solid #B8935B;
+
+            outline-offset: 3px;
+
+        }
+
+        .login-aviso-ambiente {
+
+            margin: 0 0 20px;
+
+            padding: 12px 14px;
+
+            background: #F1F5F9;
+
+            color: #334155;
+
+            border: 1px solid #CBD5E1;
+
+            border-left: 3px solid #B8935B;
+
+            border-radius: 6px;
+
+            font-size: 0.78rem;
+
+            font-weight: 500;
+
+            line-height: 1.6;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .login-noscript {
+
+            margin: 16px 0;
+
+            padding: 12px;
+
+            background: #FEF2F2;
+
+            color: #991B1B;
+
+            border: 1px solid #FECACA;
+
+            border-radius: 6px;
+
+            font-size: 0.85rem;
+
+            line-height: 1.6;
+
+        }
+
+        .login-orientacao {
+
+            margin-top: 18px;
+
+            color: #64748B;
+
+            font-size: 0.75rem;
+
+            line-height: 1.7;
+
+            text-align: center;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .login-suporte {
+
+            margin-top: 18px;
+
+            padding-top: 16px;
+
+            border-top: 1px solid #E2E8F0;
+
+            text-align: center;
+
+        }
+
+        .login-suporte p {
+
+            margin: 0 0 8px;
+
+            color: #64748B;
+
+            font-size: 0.78rem;
+
+            line-height: 1.6;
+
+        }
+
+        .login-suporte a {
+
+            display: inline-block;
+
+            padding: 8px 4px;
+
+            color: #0A2540;
+
+            font-size: 0.8rem;
+
+            font-weight: 600;
+
+            text-decoration: underline;
+
+            text-underline-offset: 3px;
+
+        }
+
+        .login-suporte a:hover {
+
+            color: #806033;
+
+        }
+
+        .login-footer-localizacao {
+
+            font-size: 0.75rem;
+
+            line-height: 1.6;
+
+        }
+
+        .login-footer-links {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px 16px;
+
+            margin-top: 12px;
+
+        }
+
+        .login-footer-links a {
+
+            padding: 6px 2px;
+
+        }
+
+        #mensagem {
+
+            overflow-wrap: anywhere;
+
+        }
+
+        #mensagem[data-status="info"] {
+
+            color: #334155;
+
+        }
+
+        #mensagem[data-status="aviso"] {
+
+            color: #854D0E;
+
+        }
+
+        #mensagem[data-status="erro"] {
+
+            color: #991B1B;
+
+        }
+
+        #mensagem[data-status="sucesso"] {
+
+            color: #166534;
+
+        }
+
+        @media (max-width: 480px) {
+
+            .login-aviso-ambiente {
+
+                font-size: 0.74rem;
+
+            }
+
+            .login-orientacao {
+
+                font-size: 0.73rem;
+
+            }
+
+            .campo input {
+
+                font-size: 16px;
+
+            }
+
+            .botao-entrar,
+
+            .alternar-senha {
+
+                min-height: 44px;
+
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+
+            *::before,
+
+            *::after {
+
+                animation-duration: 0.01ms !important;
+
+                animation-iteration-count: 1 !important;
+
+                transition-duration: 0.01ms !important;
+
+                scroll-behavior: auto !important;
+
+            }
+
+        }
+
+        @media (forced-colors: active) {
+
+            .login-card,
+
+            .login-aviso-ambiente,
+
+            .campo input,
+
+            .botao-entrar,
+
+            .alternar-senha {
+
+                border: 1px solid CanvasText;
+
+            }
+
+            .botao-entrar:disabled,
+
+            .alternar-senha:disabled {
+
+                color: GrayText;
+
+            }
+
+        }
+
+        @media print {
+
+            .login-card {
+
+                display: none !important;
+
+            }
+
+            .login-footer-links {
+
+                display: none !important;
+
+            }
+
+        }
+
+    </style>
+
+
+    <!-- ==================================================
+         05. CONFIGURACAO CENTRAL
+
+         Carregar antes do login.js.
+
+         Nenhuma chave privada deve ser
+         inserida diretamente neste HTML.
+         ================================================== -->
+
+    <script src="./config.js" defer></script>
 
 </head>
 
+
 <body>
 
-    <main class="login-container">
+    <!-- ==================================================
+         06. CONTAINER PRINCIPAL
+         ================================================== -->
+
+    <main
+        class="login-container"
+        id="conteudo-principal">
+
+
+        <!-- ==============================================
+             07. IDENTIDADE INSTITUCIONAL
+             ============================================== -->
 
         <header class="identidade">
 
-            <div class="marca" aria-hidden="true">
+            <div
+                class="marca"
+                aria-hidden="true">
 
-                <svg viewBox="0 0 80 70"
-                     width="70"
-                     height="62">
+                <svg
+                    viewBox="0 0 80 70"
+                    width="70"
+                    height="62"
+                    focusable="false"
+                    aria-hidden="true">
 
                     <path
                         d="M10 34 L40 8 L70 34
@@ -50,39 +460,125 @@
                         fill="none"
                         stroke="currentColor"
                         stroke-width="3"
-                        stroke-linejoin="round"/>
+                        stroke-linejoin="round"
+                        stroke-linecap="round"/>
 
                 </svg>
 
             </div>
 
-            <h1>CASA CONTÁBIL</h1>
+            <h1>
+
+                CASA CONTÁBIL
+
+            </h1>
 
             <p class="slogan">
+
                 Gestão • Contabilidade • Consultoria
+
             </p>
 
         </header>
 
-        <section class="login-card">
 
-            <h2>Acesso administrativo</h2>
+        <!-- ==============================================
+             08. CARTAO DE AUTENTICACAO
+             ============================================== -->
 
-            <p class="descricao">
+        <section
+            class="login-card"
+            aria-labelledby="titulo-login">
+
+            <h2 id="titulo-login">
+
+                Acesso administrativo
+
+            </h2>
+
+            <p
+                class="descricao"
+                id="descricao-login">
+
                 Entre com suas credenciais para
                 gerenciar seu escritório.
+
             </p>
 
+
+            <!-- ==========================================
+                 09. IDENTIFICACAO DO AMBIENTE
+
+                 O login.js determina o ambiente.
+
+                 Nao manter homologacao fixa no HTML.
+                 ========================================== -->
+
+            <div
+                id="aviso-ambiente"
+                class="login-aviso-ambiente"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                hidden>
+            </div>
+
+
+            <!-- ==========================================
+                 10. JAVASCRIPT INDISPONIVEL
+                 ========================================== -->
+
             <noscript>
-                Ative o JavaScript para acessar o sistema.
+
+                <div
+                    class="login-noscript"
+                    role="alert">
+
+                    O JavaScript está desativado.
+
+                    Ative o JavaScript no navegador
+                    para acessar o sistema administrativo.
+
+                    Nenhuma credencial deve ser enviada
+                    enquanto o sistema estiver indisponível.
+
+                </div>
+
             </noscript>
 
-            <form id="form-login">
+
+            <!-- ==========================================
+                 11. FORMULARIO DE AUTENTICACAO
+
+                 Os campos permanecem desabilitados
+                 ate a inicializacao do login.js.
+
+                 O JavaScript controla a autenticacao.
+
+                 Nenhuma credencial deve ser enviada
+                 por parametros da URL.
+                 ========================================== -->
+
+            <form
+                id="form-login"
+                method="post"
+                action="./login.html"
+                autocomplete="on"
+                aria-labelledby="titulo-login"
+                aria-describedby="descricao-login"
+                aria-busy="false">
+
+
+                <!-- ======================================
+                     11.01. EMAIL ADMINISTRATIVO
+                     ====================================== -->
 
                 <div class="campo">
 
                     <label for="email">
+
                         E-mail
+
                     </label>
 
                     <input
@@ -91,15 +587,26 @@
                         type="email"
                         placeholder="Seu e-mail administrativo"
                         autocomplete="username"
+                        inputmode="email"
+                        autocapitalize="none"
+                        spellcheck="false"
                         maxlength="254"
-                        required>
+                        required
+                        disabled>
 
                 </div>
+
+
+                <!-- ======================================
+                     11.02. SENHA ADMINISTRATIVA
+                     ====================================== -->
 
                 <div class="campo">
 
                     <label for="senha">
+
                         Senha
+
                     </label>
 
                     <div class="campo-senha">
@@ -110,27 +617,63 @@
                             type="password"
                             placeholder="Sua senha"
                             autocomplete="current-password"
-                            required>
+                            autocapitalize="none"
+                            spellcheck="false"
+                            maxlength="4096"
+                            required
+                            disabled>
+
+
+                        <!-- ==============================
+                             11.03. VISIBILIDADE DA SENHA
+                             ============================== -->
 
                         <button
                             type="button"
                             id="alternar-senha"
                             class="alternar-senha"
-                            aria-pressed="false">
+                            aria-controls="senha"
+                            aria-pressed="false"
+                            disabled>
+
                             Mostrar
+
                         </button>
 
                     </div>
 
                 </div>
 
+
+                <!-- ======================================
+                     11.04. MENSAGENS ADMINISTRATIVAS
+
+                     O login.js atualiza o conteudo
+                     utilizando textContent.
+
+                     Nao inserir respostas brutas
+                     do servidor nesta area.
+                     ====================================== -->
+
                 <div
                     id="mensagem"
                     class="mensagem"
                     role="status"
                     aria-live="polite"
-                    hidden>
+                    aria-atomic="true"
+                    data-status="info">
+
+                    Preparando ambiente administrativo...
+
                 </div>
+
+
+                <!-- ======================================
+                     11.05. BOTAO DE AUTENTICACAO
+
+                     Somente habilitado apos
+                     a inicializacao do sistema.
+                     ====================================== -->
 
                 <button
                     id="botao-entrar"
@@ -144,51 +687,259 @@
 
             </form>
 
+
+            <!-- ==========================================
+                 12. IDENTIFICACAO DE ACESSO RESTRITO
+
+                 Nao representar certificacao
+                 absoluta de seguranca.
+                 ========================================== -->
+
             <div class="seguranca">
 
-                <svg viewBox="0 0 24 24"
-                     width="16"
-                     height="16"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.8"
-                     aria-hidden="true">
+                <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    focusable="false"
+                    aria-hidden="true">
 
-                    <path d="M12 2 L21 6 V12
-                             C21 17 16 21 12 22
-                             C8 21 3 17 3 12 V6 Z"/>
+                    <path
+                        d="M12 2 L21 6 V12
+                           C21 17 16 21 12 22
+                           C8 21 3 17 3 12 V6 Z"/>
 
-                    <path d="M8 12 L11 15 L16 9"/>
+                    <path
+                        d="M8 12 L11 15 L16 9"/>
 
                 </svg>
 
-                Ambiente protegido
+                Acesso restrito a administradores
+
+            </div>
+
+
+            <!-- ==========================================
+                 13. ORIENTACOES DE PRIVACIDADE
+                 ========================================== -->
+
+            <p class="login-orientacao">
+
+                Utilize somente suas credenciais
+                autorizadas. Não compartilhe senhas,
+                códigos ou tokens de acesso.
+
+            </p>
+
+
+            <!-- ==========================================
+                 14. SUPORTE ADMINISTRATIVO
+
+                 Canal alternativo de atendimento.
+
+                 Nao representa recuperacao automatica
+                 de senha ou autorizacao administrativa.
+                 ========================================== -->
+
+            <div class="login-suporte">
+
+                <p>
+
+                    Está com dificuldades para acessar?
+
+                </p>
+
+                <a
+                    href="https://wa.me/5569993842735"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Solicitar suporte
+
+                </a>
 
             </div>
 
         </section>
 
+
+        <!-- ==============================================
+             15. RODAPE INSTITUCIONAL
+             ============================================== -->
+
         <footer>
 
             <span class="ambiente">
-                AMBIENTE DE HOMOLOGAÇÃO
+
+                ÁREA ADMINISTRATIVA
+
             </span>
 
             <p>
+
                 Casa Contábil |
                 CRC RO-011266/O-5
+
             </p>
 
-            <a href="./index.html">
-                Voltar ao site
-            </a>
+            <p class="login-footer-localizacao">
+
+                Ji-Paraná — Rondônia
+
+            </p>
+
+
+            <!-- ==========================================
+                 15.01. NAVEGACAO INSTITUCIONAL
+                 ========================================== -->
+
+            <nav
+                class="login-footer-links"
+                aria-label="Links institucionais">
+
+                <a href="./index.html">
+
+                    Voltar ao site
+
+                </a>
+
+                <a href="./termos.html">
+
+                    Termos e privacidade
+
+                </a>
+
+            </nav>
 
         </footer>
 
     </main>
 
-    <script type="module"
-            src="login.js"></script>
+
+    <!-- ==================================================
+         16. BLOQUEIO PREVENTIVO DO FORMULARIO
+
+         Impedir o envio convencional do formulario.
+
+         A autenticacao deve ocorrer exclusivamente
+         por meio do login.js.
+
+         Este bloqueio nao substitui as validacoes
+         de seguranca do servidor.
+         ================================================== -->
+
+    <script>
+
+        (() => {
+
+            "use strict";
+
+            const formulario =
+
+                document.getElementById("form-login");
+
+            if (formulario) {
+
+                formulario.addEventListener(
+
+                    "submit",
+
+                    (event) => {
+
+                        event.preventDefault();
+
+                    }
+
+                );
+
+            }
+
+        })();
+
+    </script>
+
+
+    <!-- ==================================================
+         17. AUTENTICACAO ADMINISTRATIVA
+
+         O config.js deve estar carregado
+         antes da inicializacao do login.js.
+
+         O login.js controla:
+
+         - Validacao da configuracao.
+         - Autenticacao.
+         - Autorizacao administrativa.
+         - Controle de sessao.
+         - Expiracao.
+         - Tratamento de erros.
+         - Redirecionamento.
+         ================================================== -->
+
+    <script
+        type="module"
+        src="./login.js">
+    </script>
+
+
+    <!-- ==================================================
+         FIM DO LOGIN.HTML
+
+         CASA CONTABIL
+         VERSAO: 1.1.0
+         ETAPA: 10
+
+         DEPENDENCIAS:
+
+         config.js V3.4.0
+         login.js V1.1.0
+         login.css
+         admin.html
+         termos.html
+
+         IDENTIFICADORES PRESERVADOS:
+
+         form-login
+         email
+         senha
+         alternar-senha
+         mensagem
+         botao-entrar
+
+         IDENTIFICADOR ADICIONADO:
+
+         aviso-ambiente
+
+         REGRAS:
+
+         - Nenhuma senha armazenada pelo HTML.
+
+         - Nenhuma chave privada.
+
+         - Nenhum token na URL.
+
+         - Nenhuma autorizacao pelo HTML.
+
+         - Nenhuma permissao administrativa ficticia.
+
+         - Nenhuma operacao financeira.
+
+         - Nenhuma alteracao no banco de dados.
+
+         SITUACAO:
+
+         Elaboracao: concluida.
+         Revisao integrada: pendente.
+         Validacao visual: pendente.
+         Testes de autenticacao: pendentes.
+         Testes de seguranca: pendentes.
+         ================================================== -->
 
 </body>
+
 </html>
