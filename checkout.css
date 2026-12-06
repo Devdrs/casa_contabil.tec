@@ -1,24 +1,26 @@
-
 /* ==========================================================
    CASA CONTABIL
    ARQUIVO: checkout.css
-   VERSAO: 3.3.0
+   VERSAO: 3.4.0
 
-   ETAPA SECUNDARIA 05
-   DESBLOQUEIO OPERACIONAL
-
-   CORRECAO 05.01
-   Interface independente do ambiente operacional.
+   ETAPA 06 - INTERFACE COMERCIAL E FINANCEIRA
+   BLOCO 01 DE 03
 
    DEPENDENCIAS:
    style.css
    header.css
    checkout.html
    checkout.js
+   config.js
    cookies.css
 
-   O CSS nao autoriza operacoes financeiras.
-   A disponibilidade depende do servidor.
+   REGRAS:
+   - Identidade visual institucional.
+   - Interface responsiva.
+   - Compatibilidade com teste e producao.
+   - Visibilidade controlada pelo JavaScript.
+   - Autorizacao financeira exclusiva do servidor.
+   - Nenhuma credencial privada neste arquivo.
    ========================================================== */
 
 
@@ -27,6 +29,7 @@
    ========================================================== */
 
 body.cc-checkout {
+
     --co-primary: #0A2540;
     --co-primary-dark: #071B30;
     --co-primary-light: #163A59;
@@ -34,9 +37,10 @@ body.cc-checkout {
     --co-gold: #B8935B;
     --co-gold-hover: #C6A573;
     --co-gold-text: #80602F;
+    --co-gold-light: #F8F3EA;
 
     --co-white: #FFFFFF;
-    --co-background: #FFFFFF;
+    --co-background: #F4F5F7;
     --co-surface: #F5F7FA;
     --co-surface-dark: #E9EEF3;
 
@@ -46,116 +50,263 @@ body.cc-checkout {
 
     --co-success: #187647;
     --co-success-light: #EDF8F1;
+    --co-success-border: #B6DDC5;
 
     --co-warning: #805A16;
     --co-warning-light: #FFF8E9;
+    --co-warning-border: #E7D6AF;
 
     --co-danger: #B42318;
     --co-danger-light: #FFF1F0;
+    --co-danger-border: #E8C5C1;
 
-    --co-radius-sm: 6px;
+    --co-radius-sm: 8px;
     --co-radius: 12px;
     --co-radius-lg: 18px;
 
-    --co-shadow: 0 8px 28px rgba(10, 37, 64, 0.08);
-    --co-shadow-sm: 0 2px 8px rgba(10, 37, 64, 0.05);
+    --co-shadow:
+        0 8px 28px rgba(10, 37, 64, 0.08);
+
+    --co-shadow-sm:
+        0 2px 8px rgba(10, 37, 64, 0.05);
+
+    --co-shadow-hover:
+        0 6px 18px rgba(10, 37, 64, 0.12);
 
     --co-transition: 180ms ease;
+
     --co-max-width: 1320px;
 
-    --co-font-title: "Montserrat", Arial, sans-serif;
-    --co-font-body: "Inter", Arial, sans-serif;
+    --co-font-title:
+        "Montserrat", Arial, sans-serif;
+
+    --co-font-body:
+        "Inter", Arial, sans-serif;
 
     margin: 0;
+
     padding-top: var(--header-h, 80px);
+
+    min-height: 100vh;
+
     background: var(--co-background);
+
     color: var(--co-text);
+
     font-family: var(--co-font-body);
+
+    font-size: 16px;
+
     line-height: 1.6;
+
 }
 
 
 /* ==========================================================
    02. NORMALIZACAO LOCAL
 
-   CORRECAO 05.02
-   A visibilidade depende do atributo hidden.
-   Nenhum bloqueio financeiro por ambiente.
+   Nao modificar globalmente os componentes
+   das demais paginas da Casa Contabil.
    ========================================================== */
 
 .cc-checkout .cc-checkout-main,
 .cc-checkout .cc-checkout-main *,
 .cc-checkout .cc-checkout-main *::before,
 .cc-checkout .cc-checkout-main *::after {
+
     box-sizing: border-box;
+
 }
+
+
+/* ==========================================================
+   02.01. CONTROLE DE VISIBILIDADE
+
+   Preservar os atributos definidos pelo JavaScript.
+
+   O CSS nao deve remover hidden, disabled ou inert.
+   ========================================================== */
 
 body.cc-checkout [hidden] {
+
     display: none !important;
+
 }
 
+
+/* ==========================================================
+   02.02. CONTAINER PRINCIPAL
+   ========================================================== */
+
 .cc-checkout .cc-checkout-main {
+
     width: 100%;
+
     max-width: var(--co-max-width);
+
     min-width: 0;
+
     margin: 0 auto;
+
     padding: 36px 28px 64px;
+
 }
+
+
+/* ==========================================================
+   02.03. TITULOS
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main h1,
 .cc-checkout .cc-checkout-main h2,
 .cc-checkout .cc-checkout-main h3,
 .cc-checkout .cc-checkout-main h4 {
+
     margin: 0;
+
     color: var(--co-primary);
+
     font-family: var(--co-font-title);
+
     line-height: 1.35;
+
     overflow-wrap: anywhere;
+
 }
+
+
+/* ==========================================================
+   02.04. TEXTOS
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main p {
+
     margin: 0;
+
     color: var(--co-muted);
+
     line-height: 1.7;
+
     overflow-wrap: anywhere;
+
 }
 
-.cc-checkout .cc-checkout-main a {
-    color: var(--co-primary);
-    text-underline-offset: 4px;
+.cc-checkout .cc-checkout-main p + p {
+
+    margin-top: 10px;
+
 }
+
+.cc-checkout .cc-checkout-main small {
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   02.05. LINKS
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main a {
+
+    color: var(--co-primary);
+
+    text-underline-offset: 4px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-checkout-main
+a:not(.cc-btn):hover {
+
+    color: var(--co-gold-text);
+
+}
+
+
+/* ==========================================================
+   02.06. CONTROLES
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main button,
 .cc-checkout .cc-checkout-main input,
 .cc-checkout .cc-checkout-main select,
 .cc-checkout .cc-checkout-main textarea {
+
     font-family: var(--co-font-body);
+
 }
 
 .cc-checkout .cc-checkout-main button {
+
     cursor: pointer;
+
 }
 
 .cc-checkout .cc-checkout-main button:disabled {
+
     cursor: not-allowed;
+
 }
 
+
+/* ==========================================================
+   02.07. NAVEGACAO INTERNA
+   ========================================================== */
+
 .cc-checkout .cc-checkout-main section[id] {
-    scroll-margin-top: calc(var(--header-h, 80px) + 24px);
+
+    scroll-margin-top:
+        calc(var(--header-h, 80px) + 24px);
+
 }
+
+
+/* ==========================================================
+   02.08. ELEMENTOS MULTIMIDIA
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main img,
 .cc-checkout .cc-checkout-main svg {
+
     max-width: 100%;
+
 }
+
+.cc-checkout .cc-checkout-main img {
+
+    height: auto;
+
+}
+
+
+/* ==========================================================
+   02.09. LISTAS E AGRUPAMENTOS
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main dl,
 .cc-checkout .cc-checkout-main dd {
+
     margin: 0;
+
 }
 
 .cc-checkout .cc-checkout-main fieldset {
+
     min-width: 0;
+
+}
+
+.cc-checkout .cc-checkout-main legend {
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+
 }
 
 
@@ -164,75 +315,192 @@ body.cc-checkout [hidden] {
    ========================================================== */
 
 .cc-checkout .cc-skip-link {
+
     position: fixed;
+
     top: 12px;
+
     left: 12px;
+
     z-index: 10000;
+
     padding: 12px 20px;
+
     background: var(--co-primary);
+
     color: var(--co-white);
+
     border: 2px solid var(--co-gold);
+
     border-radius: var(--co-radius-sm);
+
     text-decoration: none;
+
     transform: translateY(-200%);
+
 }
 
 .cc-checkout .cc-skip-link:focus {
+
     transform: translateY(0);
+
 }
+
+
+/* ==========================================================
+   03.01. FOCO VISIVEL
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main a:focus-visible,
 .cc-checkout .cc-checkout-main button:focus-visible,
 .cc-checkout .cc-checkout-main input:focus-visible,
 .cc-checkout .cc-checkout-main select:focus-visible,
 .cc-checkout .cc-checkout-main textarea:focus-visible {
+
     outline: 3px solid var(--co-gold-text);
+
     outline-offset: 4px;
+
 }
 
-.cc-checkout .cc-checkout-main h2[tabindex="-1"]:focus {
+.cc-checkout .cc-checkout-main
+h2[tabindex="-1"]:focus {
+
     outline: none;
+
+}
+
+
+/* ==========================================================
+   03.02. TEXTOS PARA LEITORES DE TELA
+   ========================================================== */
+
+.cc-checkout .cc-sr-only,
+.cc-checkout .sr-only,
+.cc-checkout .visually-hidden {
+
+    position: absolute !important;
+
+    width: 1px !important;
+
+    height: 1px !important;
+
+    padding: 0 !important;
+
+    margin: -1px !important;
+
+    overflow: hidden !important;
+
+    clip: rect(0, 0, 0, 0) !important;
+
+    clip-path: inset(50%) !important;
+
+    white-space: nowrap !important;
+
+    border: 0 !important;
+
 }
 
 
 /* ==========================================================
    04. AMBIENTE OPERACIONAL
 
-   CORRECAO 05.02
-   Estilo neutro por padrao.
-   Avisos especificos dependem do JavaScript.
+   Nenhum bloqueio de pagamento por CSS.
+
+   Os estados sao definidos pelo config.js,
+   checkout.js e servidor.
    ========================================================== */
 
-.cc-checkout .cc-environment {
+.cc-checkout .cc-environment,
+.cc-checkout #aviso-ambiente {
+
     width: 100%;
+
     padding: 12px 24px;
+
     background: var(--co-surface);
+
     color: var(--co-primary);
+
     border-bottom: 1px solid var(--co-border);
+
     font-size: 0.8rem;
+
     font-weight: 600;
+
     text-align: center;
+
     overflow-wrap: anywhere;
+
 }
+
+
+/* ==========================================================
+   04.01. AMBIENTE DE TESTE
+   ========================================================== */
 
 .cc-checkout .cc-environment[data-ambiente="teste"],
 .cc-checkout .cc-environment[data-ambiente="homologacao"],
-.cc-checkout .cc-environment[data-status="aviso"] {
+.cc-checkout .cc-environment[data-status="aviso"],
+.cc-checkout #aviso-ambiente[data-ambiente="teste"],
+.cc-checkout #aviso-ambiente[data-status="aviso"] {
+
     background: var(--co-warning-light);
+
     color: var(--co-warning);
-    border-bottom-color: #E7D6AF;
+
+    border-bottom-color: var(--co-warning-border);
+
 }
 
-.cc-checkout .cc-environment[data-status="erro"] {
+
+/* ==========================================================
+   04.02. AMBIENTE DE PRODUCAO
+   ========================================================== */
+
+.cc-checkout .cc-environment[data-ambiente="producao"],
+.cc-checkout #aviso-ambiente[data-ambiente="producao"] {
+
+    background: var(--co-surface);
+
+    color: var(--co-primary);
+
+    border-bottom-color: var(--co-border);
+
+}
+
+
+/* ==========================================================
+   04.03. ERRO OPERACIONAL
+   ========================================================== */
+
+.cc-checkout .cc-environment[data-status="erro"],
+.cc-checkout #aviso-ambiente[data-status="erro"] {
+
     background: var(--co-danger-light);
+
     color: var(--co-danger);
-    border-bottom-color: #E8C5C1;
+
+    border-bottom-color: var(--co-danger-border);
+
 }
 
-.cc-checkout .cc-environment[data-status="sucesso"] {
+
+/* ==========================================================
+   04.04. SUCESSO OPERACIONAL
+
+   Nao representa confirmacao de pagamento.
+   ========================================================== */
+
+.cc-checkout .cc-environment[data-status="sucesso"],
+.cc-checkout #aviso-ambiente[data-status="sucesso"] {
+
     background: var(--co-success-light);
+
     color: var(--co-success);
-    border-bottom-color: #B6DDC5;
+
+    border-bottom-color: var(--co-success-border);
+
 }
 
 
@@ -242,166 +510,342 @@ body.cc-checkout [hidden] {
 
 .cc-checkout .cc-checkout-intro,
 .cc-checkout .cc-page-heading {
+
     position: relative;
+
     margin-bottom: 30px;
+
     padding: 34px 32px;
-    background: var(--co-surface);
+
+    background: var(--co-white);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius-lg);
+
+    box-shadow: var(--co-shadow-sm);
+
     overflow: hidden;
+
 }
 
 .cc-checkout .cc-checkout-intro::before,
 .cc-checkout .cc-page-heading::before {
+
     content: "";
+
     position: absolute;
+
     top: 0;
+
     left: 0;
+
     width: 100%;
+
     height: 4px;
+
     background: var(--co-gold);
+
 }
 
+
+/* ==========================================================
+   05.01. IDENTIFICACAO DAS SECOES
+   ========================================================== */
+
 .cc-checkout .cc-eyebrow {
+
     display: block;
+
     margin-bottom: 10px;
+
     color: var(--co-gold-text);
+
     font-size: 0.72rem;
+
     font-weight: 700;
+
     letter-spacing: 0.08em;
+
     text-transform: uppercase;
+
 }
+
+
+/* ==========================================================
+   05.02. TITULO PRINCIPAL
+   ========================================================== */
 
 .cc-checkout .cc-checkout-intro h1,
 .cc-checkout .cc-page-heading h1 {
+
     margin-bottom: 12px;
+
     font-size: clamp(1.8rem, 4vw, 2.65rem);
+
     font-weight: 800;
+
     letter-spacing: -0.035em;
+
 }
 
 .cc-checkout .cc-checkout-intro p,
 .cc-checkout .cc-page-heading p {
+
     max-width: 780px;
+
     font-size: 0.95rem;
+
 }
 
+
+/* ==========================================================
+   05.03. RETORNO AO CATALOGO
+   ========================================================== */
+
 .cc-checkout .cc-back-link {
-    display: inline-block;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
     margin-top: 16px;
+
     color: var(--co-primary);
+
     font-size: 0.85rem;
+
     font-weight: 600;
+
     text-decoration: underline;
+
 }
 
 .cc-checkout .cc-back-link:hover {
+
     color: var(--co-gold-text);
+
 }
 
 
 /* ==========================================================
    06. PROGRESSO DA CONTRATACAO
 
-   CORRECAO 05.03
-   Compatibilidade com classes e atributos
-   utilizados pelo HTML e JavaScript.
+   ETAPA 01 - Cadastro
+   ETAPA 02 - Revisao
+   ETAPA 03 - Condicoes de pagamento
+   ETAPA 04 - Confirmacao
+
+   A conclusao visual de uma etapa nao representa
+   confirmacao financeira.
    ========================================================== */
 
 .cc-checkout .cc-progress,
 .cc-checkout .cc-checkout-progress {
+
     margin-bottom: 30px;
+
     padding: 22px;
+
     background: var(--co-white);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius);
+
+    box-shadow: var(--co-shadow-sm);
+
 }
 
 .cc-checkout .cc-progress-list,
 .cc-checkout .cc-checkout-progress ol {
+
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
     gap: 12px;
+
     margin: 0;
+
     padding: 0;
+
     list-style: none;
+
 }
 
 .cc-checkout .cc-progress-step,
 .cc-checkout .cc-checkout-progress li {
+
     position: relative;
+
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     gap: 9px;
+
     min-width: 0;
+
     color: var(--co-muted);
+
     font-size: 0.8rem;
+
     font-weight: 600;
+
     text-align: center;
+
     overflow-wrap: anywhere;
+
 }
 
+
+/* ==========================================================
+   06.01. NUMERACAO
+   ========================================================== */
+
 .cc-checkout .cc-step-number {
+
     position: relative;
+
     z-index: 1;
+
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
+
     width: 38px;
+
     height: 38px;
+
+    flex-shrink: 0;
+
     background: var(--co-surface-dark);
+
     color: var(--co-muted);
+
     border: 2px solid var(--co-surface-dark);
+
     border-radius: 50%;
+
     font-size: 0.9rem;
+
     font-weight: 700;
+
+    transition:
+
+        background var(--co-transition),
+
+        border-color var(--co-transition),
+
+        color var(--co-transition);
+
 }
+
+
+/* ==========================================================
+   06.02. LINHA DE PROGRESSO
+   ========================================================== */
 
 .cc-checkout .cc-progress-step:not(:last-child)::after,
 .cc-checkout .cc-checkout-progress li:not(:last-child)::after {
+
     content: "";
+
     position: absolute;
+
     top: 18px;
+
     left: calc(50% + 24px);
+
     width: calc(100% - 36px);
+
     height: 2px;
+
     background: var(--co-border);
+
 }
 
+
+/* ==========================================================
+   06.03. ETAPA ATUAL
+   ========================================================== */
+
 .cc-checkout .cc-progress-step.is-active,
+.cc-checkout .cc-checkout-progress li.is-active,
 .cc-checkout [aria-current="step"],
-.cc-checkout .cc-progress-step[data-state="atual"] {
+.cc-checkout .cc-progress-step[data-state="atual"],
+.cc-checkout .cc-checkout-progress li[data-state="atual"] {
+
     color: var(--co-primary);
+
+    font-weight: 700;
+
 }
 
 .cc-checkout .cc-progress-step.is-active .cc-step-number,
+.cc-checkout .cc-checkout-progress li.is-active .cc-step-number,
 .cc-checkout [aria-current="step"] .cc-step-number,
 .cc-checkout [data-state="atual"] .cc-step-number {
+
     background: var(--co-primary);
+
     color: var(--co-white);
+
     border-color: var(--co-primary);
+
 }
+
+
+/* ==========================================================
+   06.04. ETAPAS CONCLUIDAS
+   ========================================================== */
 
 .cc-checkout .cc-progress-step.is-complete .cc-step-number,
 .cc-checkout .cc-progress-step.is-completed .cc-step-number,
+.cc-checkout .cc-checkout-progress li.is-complete .cc-step-number,
+.cc-checkout .cc-checkout-progress li.is-completed .cc-step-number,
 .cc-checkout [data-state="concluido"] .cc-step-number {
+
     background: var(--co-gold);
+
     color: var(--co-primary-dark);
+
     border-color: var(--co-gold);
+
 }
 
 .cc-checkout .cc-progress-step.is-complete::after,
 .cc-checkout .cc-progress-step.is-completed::after,
+.cc-checkout .cc-checkout-progress li.is-complete::after,
+.cc-checkout .cc-checkout-progress li.is-completed::after,
 .cc-checkout .cc-progress-step[data-state="concluido"]::after,
 .cc-checkout .cc-checkout-progress li[data-state="concluido"]::after {
+
     background: var(--co-gold);
+
 }
 
+
+/* ==========================================================
+   06.05. ETAPAS AGUARDANDO
+   ========================================================== */
+
 .cc-checkout [data-state="aguardando"] .cc-step-number {
+
     background: var(--co-surface-dark);
+
     color: var(--co-muted);
+
     border-color: var(--co-surface-dark);
+
 }
 
 
@@ -413,101 +857,226 @@ body.cc-checkout [hidden] {
 .cc-checkout .cc-checkout-error,
 .cc-checkout .cc-alert,
 .cc-checkout .cc-checkout-loading,
-.cc-checkout .cc-loading {
+.cc-checkout .cc-loading,
+.cc-checkout #checkout-status,
+.cc-checkout #checkout-erro,
+.cc-checkout #checkout-carregamento {
+
     margin-bottom: 24px;
+
     padding: 18px 20px;
+
     background: var(--co-surface);
+
     color: var(--co-primary);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius-sm);
+
     font-size: 0.88rem;
+
     overflow-wrap: anywhere;
+
 }
+
+
+/* ==========================================================
+   07.01. ERROS
+   ========================================================== */
 
 .cc-checkout .cc-checkout-error,
 .cc-checkout .cc-alert-error,
 .cc-checkout .cc-alert[data-status="erro"],
-.cc-checkout #checkout-status[data-status="erro"] {
+.cc-checkout #checkout-status[data-status="erro"],
+.cc-checkout #checkout-erro {
+
     background: var(--co-danger-light);
+
     color: var(--co-danger);
-    border-color: #E8C5C1;
+
+    border-color: var(--co-danger-border);
+
 }
+
+.cc-checkout .cc-checkout-error p,
+.cc-checkout .cc-alert-error p,
+.cc-checkout #checkout-erro p,
+.cc-checkout #checkout-erro-titulo,
+.cc-checkout #checkout-erro-descricao {
+
+    color: var(--co-danger);
+
+}
+
+.cc-checkout #checkout-erro-titulo {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   07.02. SUCESSO
+   ========================================================== */
 
 .cc-checkout .cc-alert-success,
 .cc-checkout .cc-alert[data-status="sucesso"],
 .cc-checkout #checkout-status[data-status="sucesso"] {
+
     background: var(--co-success-light);
+
     color: var(--co-success);
-    border-color: #B6DDC5;
+
+    border-color: var(--co-success-border);
+
 }
 
+
+/* ==========================================================
+   07.03. INFORMACOES
+   ========================================================== */
+
 .cc-checkout .cc-alert-info,
-.cc-checkout .cc-alert[data-status="info"] {
+.cc-checkout .cc-alert[data-status="info"],
+.cc-checkout #checkout-status[data-status="info"] {
+
     background: var(--co-surface);
+
     color: var(--co-primary);
+
+    border-color: var(--co-border);
+
 }
+
+
+/* ==========================================================
+   07.04. AVISOS
+   ========================================================== */
 
 .cc-checkout .cc-alert[data-status="aviso"],
 .cc-checkout #checkout-status[data-status="aviso"] {
+
     background: var(--co-warning-light);
+
     color: var(--co-warning);
-    border-color: #E7D6AF;
+
+    border-color: var(--co-warning-border);
+
 }
 
-.cc-checkout .cc-checkout-error p,
-.cc-checkout .cc-alert-error p {
-    margin-top: 6px;
-    color: var(--co-danger);
-}
+
+/* ==========================================================
+   07.05. CARREGAMENTO
+   ========================================================== */
 
 .cc-checkout .cc-checkout-loading,
-.cc-checkout .cc-loading {
+.cc-checkout .cc-loading,
+.cc-checkout #checkout-carregamento {
+
     display: flex;
+
     align-items: center;
+
     gap: 12px;
+
 }
 
 .cc-checkout .cc-spinner {
+
     display: inline-block;
+
     width: 24px;
+
     height: 24px;
+
     flex: 0 0 24px;
+
     border: 3px solid var(--co-border);
+
     border-top-color: var(--co-primary);
+
     border-radius: 50%;
+
     animation: cc-checkout-spin 0.8s linear infinite;
+
+}
+
+.cc-checkout #checkout-carregamento-texto {
+
+    color: var(--co-primary);
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
 }
 
 @keyframes cc-checkout-spin {
+
     to {
+
         transform: rotate(360deg);
+
     }
+
 }
 
 
 /* ==========================================================
    08. LAYOUT PRINCIPAL
+
+   Coluna principal:
+   Cadastro, revisao, pagamento e confirmacao.
+
+   Coluna lateral:
+   Servicos, valores e suporte.
    ========================================================== */
 
 .cc-checkout .cc-checkout-layout {
+
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+
+    grid-template-columns:
+        minmax(0, 1.65fr)
+        minmax(300px, 1fr);
+
     align-items: start;
+
     gap: 28px;
+
     min-width: 0;
+
 }
 
 .cc-checkout .cc-checkout-content {
+
+    width: 100%;
+
     min-width: 0;
+
 }
 
 .cc-checkout .cc-checkout-sidebar {
+
     position: sticky;
+
     top: calc(var(--header-h, 80px) + 24px);
+
     display: flex;
+
     flex-direction: column;
+
     gap: 20px;
+
     min-width: 0;
+
 }
 
 
@@ -517,77 +1086,161 @@ body.cc-checkout [hidden] {
 
 .cc-checkout .cc-checkout-panel,
 .cc-checkout .cc-checkout-content > .cc-card {
+
+    width: 100%;
+
     min-width: 0;
+
     padding: 30px;
+
     background: var(--co-white);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius-lg);
+
     box-shadow: var(--co-shadow-sm);
+
 }
 
 .cc-checkout .cc-panel-header,
 .cc-checkout .cc-section-heading {
+
     margin-bottom: 26px;
+
 }
 
 .cc-checkout .cc-panel-header h2,
 .cc-checkout .cc-section-heading h2 {
+
     margin-bottom: 10px;
+
     font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+
     font-weight: 750;
+
 }
 
 .cc-checkout .cc-panel-header p,
 .cc-checkout .cc-section-heading p {
+
     font-size: 0.9rem;
+
 }
 
+
+/* ==========================================================
+   09.01. CARRINHO VAZIO
+   ========================================================== */
+
 .cc-checkout #etapa-carrinho-vazio {
+
     text-align: center;
+
 }
 
 .cc-checkout #etapa-carrinho-vazio p {
+
     margin: 16px 0 24px;
+
+}
+
+.cc-checkout #etapa-carrinho-vazio .cc-actions {
+
+    justify-content: center;
+
+}
+
+.cc-checkout .cc-empty-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 72px;
+
+    height: 72px;
+
+    margin: 0 auto 20px;
+
+    background: var(--co-surface);
+
+    color: var(--co-primary);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: 50%;
+
+    font-size: 1.6rem;
+
 }
 
 
 /* ==========================================================
    10. AUTENTICACAO
+
+   Estrutura visual para futura area do cliente.
+
+   O CSS nao realiza autenticacao.
    ========================================================== */
 
 .cc-checkout .cc-auth-panel,
 .cc-checkout .cc-authenticated-user {
+
     margin-bottom: 26px;
+
     padding: 22px;
+
     background: var(--co-surface);
+
     border: 1px solid var(--co-border);
+
     border-left: 4px solid var(--co-gold);
+
     border-radius: var(--co-radius);
+
 }
 
 .cc-checkout .cc-auth-panel h3 {
+
     margin-bottom: 8px;
+
     font-size: 1rem;
+
 }
 
 .cc-checkout .cc-auth-panel p {
+
     margin-bottom: 14px;
+
     font-size: 0.85rem;
+
 }
 
 .cc-checkout .cc-auth-panel .cc-btn {
+
     margin: 4px 6px 4px 0;
+
 }
 
 .cc-checkout .cc-authenticated-user strong {
+
     display: block;
+
     color: var(--co-primary);
+
     overflow-wrap: anywhere;
+
 }
 
 .cc-checkout .cc-authenticated-user p {
+
     margin-top: 6px;
+
     font-size: 0.85rem;
+
 }
 
 
@@ -596,41 +1249,120 @@ body.cc-checkout [hidden] {
    ========================================================== */
 
 .cc-checkout #form-checkout {
+
     display: flex;
+
     flex-direction: column;
+
     gap: 22px;
+
+    min-width: 0;
+
 }
 
 .cc-checkout .cc-form-grid {
+
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
     gap: 20px;
+
 }
 
-.cc-checkout .cc-span-2 {
+.cc-checkout .cc-span-2,
+.cc-checkout .cc-field-full,
+.cc-checkout .cc-form-full {
+
     grid-column: 1 / -1;
+
 }
 
 .cc-checkout .cc-field,
 .cc-checkout .cc-form-group {
+
     display: flex;
+
     flex-direction: column;
+
     gap: 8px;
+
     min-width: 0;
+
 }
+
+
+/* ==========================================================
+   11.01. ROTULOS
+   ========================================================== */
 
 .cc-checkout .cc-field label,
 .cc-checkout .cc-form-group label {
+
     color: var(--co-primary);
+
     font-size: 0.86rem;
+
     font-weight: 600;
+
 }
 
+.cc-checkout .cc-required,
+.cc-checkout .cc-required-mark {
+
+    color: var(--co-danger);
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   11.02. ORIENTACOES DOS CAMPOS
+   ========================================================== */
+
 .cc-checkout .cc-field small,
-.cc-checkout .cc-form-group small {
+.cc-checkout .cc-form-group small,
+.cc-checkout .cc-field-help,
+.cc-checkout .cc-form-help {
+
     color: var(--co-muted);
+
     font-size: 0.75rem;
+
     line-height: 1.6;
+
+}
+
+
+/* ==========================================================
+   11.03. ERROS DE VALIDACAO
+   ========================================================== */
+
+.cc-checkout .cc-field-error,
+.cc-checkout .cc-form-error,
+.cc-checkout .cc-input-error,
+.cc-checkout [data-field-error] {
+
+    color: var(--co-danger);
+
+    font-size: 0.76rem;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-field-error:empty,
+.cc-checkout .cc-form-error:empty,
+.cc-checkout .cc-input-error:empty {
+
+    display: none;
+
 }
 
 
@@ -639,76 +1371,196 @@ body.cc-checkout [hidden] {
    ========================================================== */
 
 .cc-checkout .cc-checkout-main
-input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="button"]):not([type="submit"]),
 .cc-checkout .cc-checkout-main select,
 .cc-checkout .cc-checkout-main textarea {
+
     display: block;
+
     width: 100%;
+
     min-width: 0;
+
     min-height: 48px;
+
     padding: 12px 14px;
+
     background: var(--co-white);
+
     color: var(--co-text);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius-sm);
+
     font-size: 1rem;
+
     line-height: 1.5;
+
     transition:
+
         border-color var(--co-transition),
-        box-shadow var(--co-transition);
+
+        box-shadow var(--co-transition),
+
+        background var(--co-transition);
+
 }
+
+
+/* ==========================================================
+   12.01. PLACEHOLDERS
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main input::placeholder,
 .cc-checkout .cc-checkout-main textarea::placeholder {
+
     color: #64748B;
+
     opacity: 1;
+
 }
+
+
+/* ==========================================================
+   12.02. OBSERVACOES
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main textarea {
+
     min-height: 110px;
+
     resize: vertical;
+
 }
 
-.cc-checkout .cc-checkout-main select {
-    cursor: pointer;
+.cc-checkout #observacoes {
+
+    min-height: 120px;
+
 }
+
+
+/* ==========================================================
+   12.03. CAMPOS DE SELECAO
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main select {
+
+    cursor: pointer;
+
+}
+
+
+/* ==========================================================
+   12.04. FOCO DOS CAMPOS
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main
 input:not([type="checkbox"]):not([type="radio"]):focus,
 .cc-checkout .cc-checkout-main select:focus,
 .cc-checkout .cc-checkout-main textarea:focus {
+
     border-color: var(--co-gold-text);
-    box-shadow: 0 0 0 3px rgba(184, 147, 91, 0.14);
+
+    box-shadow:
+        0 0 0 3px rgba(184, 147, 91, 0.14);
+
 }
+
+
+/* ==========================================================
+   12.05. CAMPOS INVALIDOS
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main input[aria-invalid="true"],
 .cc-checkout .cc-checkout-main select[aria-invalid="true"],
-.cc-checkout .cc-checkout-main textarea[aria-invalid="true"] {
+.cc-checkout .cc-checkout-main textarea[aria-invalid="true"],
+.cc-checkout .cc-checkout-main input.is-invalid,
+.cc-checkout .cc-checkout-main select.is-invalid,
+.cc-checkout .cc-checkout-main textarea.is-invalid {
+
     border-color: var(--co-danger);
-    box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.08);
+
+    box-shadow:
+        0 0 0 2px rgba(180, 35, 24, 0.08);
+
 }
+
+
+/* ==========================================================
+   12.06. CAMPOS DESABILITADOS
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main input:disabled,
 .cc-checkout .cc-checkout-main select:disabled,
 .cc-checkout .cc-checkout-main textarea:disabled {
+
     background: var(--co-surface-dark);
+
     color: var(--co-muted);
+
     cursor: not-allowed;
+
 }
+
+.cc-checkout .cc-checkout-main input[readonly],
+.cc-checkout .cc-checkout-main textarea[readonly] {
+
+    background: var(--co-surface);
+
+}
+
+
+/* ==========================================================
+   12.07. CHECKBOX E RADIO
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main input[type="checkbox"],
 .cc-checkout .cc-checkout-main input[type="radio"] {
+
     width: 18px;
+
     height: 18px;
+
     flex: 0 0 18px;
+
     margin: 3px 0 0;
+
     accent-color: var(--co-primary);
+
     cursor: pointer;
+
 }
 
 .cc-checkout .cc-checkout-main input[type="checkbox"]:disabled,
 .cc-checkout .cc-checkout-main input[type="radio"]:disabled {
+
     cursor: not-allowed;
+
+}
+
+
+/* ==========================================================
+   12.08. IDENTIFICACAO CADASTRAL
+
+   Nao restringir CNPJ exclusivamente a numeros.
+   A validacao pertence ao JavaScript e servidor.
+   ========================================================== */
+
+.cc-checkout #cnpj,
+.cc-checkout #whatsapp {
+
+    font-variant-numeric: tabular-nums;
+
+    letter-spacing: 0.015em;
+
+}
+
+.cc-checkout #cnpj {
+
+    text-transform: uppercase;
+
 }
 
 
@@ -718,124 +1570,333 @@ input:not([type="checkbox"]):not([type="radio"]):focus,
 
 .cc-checkout .cc-company-fields,
 .cc-checkout #dados-empresa {
+
     min-width: 0;
+
     margin: 0;
+
     padding: 22px;
+
     background: var(--co-surface);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius);
+
 }
 
 .cc-checkout .cc-company-fields legend,
 .cc-checkout #dados-empresa legend {
+
     max-width: 100%;
+
     padding: 0 10px;
+
     color: var(--co-primary);
+
     font-family: var(--co-font-title);
+
     font-size: 0.9rem;
+
     font-weight: 700;
+
+}
+
+.cc-checkout #dados-empresa > h3 {
+
+    margin-bottom: 16px;
+
+    font-size: 1rem;
+
+}
+
+.cc-checkout #dados-empresa > p {
+
+    margin-bottom: 16px;
+
+    font-size: 0.82rem;
+
 }
 
 
 /* ==========================================================
    14. BOTOES
 
-   CORRECAO 05.04
-   Botoes habilitados e desabilitados possuem
-   estados visuais independentes do ambiente.
+   Os estados financeiros sao controlados
+   pelo JavaScript e servidor.
+
+   O CSS nao habilita operacoes.
    ========================================================== */
 
 .cc-checkout .cc-checkout-main .cc-btn {
+
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
+
     gap: 8px;
+
     min-height: 46px;
+
     max-width: 100%;
+
     padding: 12px 20px;
+
     border: 1px solid transparent;
+
     border-radius: var(--co-radius-sm);
+
+    font-family: var(--co-font-body);
+
     font-size: 0.88rem;
+
     font-weight: 650;
+
     line-height: 1.5;
+
     text-align: center;
+
     text-decoration: none;
+
     white-space: normal;
+
     overflow-wrap: anywhere;
+
     transition:
+
         background var(--co-transition),
+
         color var(--co-transition),
+
         border-color var(--co-transition),
-        box-shadow var(--co-transition);
+
+        box-shadow var(--co-transition),
+
+        transform var(--co-transition);
+
 }
 
+
+/* ==========================================================
+   14.01. BOTAO PRINCIPAL
+   ========================================================== */
+
 .cc-checkout .cc-checkout-main .cc-btn-primary {
+
     background: var(--co-primary);
+
     color: var(--co-white);
+
     border-color: var(--co-primary);
+
 }
 
 .cc-checkout .cc-checkout-main
 .cc-btn-primary:not(:disabled):not([aria-disabled="true"]):hover {
+
     background: var(--co-primary-light);
+
+    color: var(--co-white);
+
     border-color: var(--co-primary-light);
+
+    box-shadow: var(--co-shadow-hover);
+
 }
 
+
+/* ==========================================================
+   14.02. BOTAO SECUNDARIO
+   ========================================================== */
+
 .cc-checkout .cc-checkout-main .cc-btn-secondary {
+
     background: var(--co-white);
+
     color: var(--co-primary);
+
     border-color: var(--co-border);
+
 }
 
 .cc-checkout .cc-checkout-main
 .cc-btn-secondary:not(:disabled):not([aria-disabled="true"]):hover {
+
     background: var(--co-surface);
+
+    color: var(--co-primary);
+
     border-color: var(--co-primary);
+
 }
+
+
+/* ==========================================================
+   14.03. BOTAO DOURADO
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main .cc-btn-gold {
+
+    background: var(--co-gold);
+
+    color: var(--co-primary-dark);
+
+    border-color: var(--co-gold);
+
+    font-weight: 750;
+
+}
+
+.cc-checkout .cc-checkout-main
+.cc-btn-gold:not(:disabled):not([aria-disabled="true"]):hover {
+
+    background: var(--co-gold-hover);
+
+    color: var(--co-primary-dark);
+
+    border-color: var(--co-gold-hover);
+
+}
+
+
+/* ==========================================================
+   14.04. BOTAO DE CANCELAMENTO
+
+   Disponivel para componentes que necessitem
+   destacar uma acao de cancelamento.
+
+   Nao executa estorno ou cancelamento.
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main .cc-btn-danger {
+
+    background: var(--co-white);
+
+    color: var(--co-danger);
+
+    border-color: var(--co-danger-border);
+
+}
+
+.cc-checkout .cc-checkout-main
+.cc-btn-danger:not(:disabled):not([aria-disabled="true"]):hover {
+
+    background: var(--co-danger-light);
+
+    color: var(--co-danger);
+
+    border-color: var(--co-danger);
+
+}
+
+
+/* ==========================================================
+   14.05. BOTOES DESABILITADOS
+
+   Preservar aparencia desabilitada inclusive
+   quando o usuario posicionar o mouse.
+   ========================================================== */
 
 .cc-checkout .cc-checkout-main button:disabled,
-.cc-checkout .cc-checkout-main .cc-btn[aria-disabled="true"] {
+.cc-checkout .cc-checkout-main button:disabled:hover,
+.cc-checkout .cc-checkout-main .cc-btn[aria-disabled="true"],
+.cc-checkout .cc-checkout-main .cc-btn[aria-disabled="true"]:hover {
+
     background: var(--co-surface-dark);
+
     color: var(--co-muted);
+
     border-color: var(--co-border);
+
     box-shadow: none;
+
     transform: none;
+
     cursor: not-allowed;
+
 }
 
-.cc-checkout .cc-checkout-main .cc-btn[aria-disabled="true"] {
+.cc-checkout .cc-checkout-main
+.cc-btn[aria-disabled="true"] {
+
     pointer-events: none;
+
 }
 
-/* Estado visual durante processamento.
-   O JavaScript controla a operacao efetiva. */
 
-.cc-checkout .cc-checkout-main .cc-btn[aria-busy="true"] {
+/* ==========================================================
+   14.06. BOTOES EM PROCESSAMENTO
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main
+.cc-btn[aria-busy="true"] {
+
     cursor: progress;
+
 }
 
-.cc-checkout .cc-checkout-main .cc-btn[aria-busy="true"]::after {
+.cc-checkout .cc-checkout-main
+.cc-btn[aria-busy="true"]::after {
+
     content: "";
+
     width: 16px;
+
     height: 16px;
+
     flex: 0 0 16px;
+
     border: 2px solid currentColor;
+
     border-right-color: transparent;
+
     border-radius: 50%;
+
     animation: cc-checkout-spin 0.8s linear infinite;
+
 }
+
+
+/* ==========================================================
+   14.07. BOTOES DE NAVEGACAO
+   ========================================================== */
 
 .cc-checkout .cc-actions {
+
     display: flex;
+
     flex-wrap: wrap;
+
     align-items: center;
+
     justify-content: space-between;
+
     gap: 12px;
+
     margin-top: 26px;
+
+}
+
+.cc-checkout .cc-actions > * {
+
+    min-width: 0;
+
 }
 
 .cc-checkout #form-checkout .cc-actions {
+
     margin-top: 0;
+
+}
+
+.cc-checkout #btn-revisar,
+.cc-checkout #btn-pagamento,
+.cc-checkout #btn-confirmar {
+
+    min-height: 48px;
+
 }
 
 
@@ -844,57 +1905,245 @@ input:not([type="checkbox"]):not([type="radio"]):focus,
    ========================================================== */
 
 .cc-checkout .cc-notice {
+
+    min-width: 0;
+
     margin-top: 20px;
+
     padding: 20px;
+
     background: var(--co-surface);
+
     border: 1px solid var(--co-border);
+
     border-left: 4px solid var(--co-gold);
+
     border-radius: var(--co-radius-sm);
+
 }
 
 .cc-checkout #form-checkout .cc-notice {
+
     margin-top: 0;
+
 }
 
 .cc-checkout .cc-notice h2,
 .cc-checkout .cc-notice h3 {
+
     margin-bottom: 8px;
+
     font-size: 0.95rem;
+
 }
 
 .cc-checkout .cc-notice p {
+
     font-size: 0.85rem;
+
 }
 
 .cc-checkout .cc-notice p + p {
+
     margin-top: 8px;
+
 }
 
-.cc-checkout .cc-notice a {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 0.83rem;
+.cc-checkout .cc-notice a:not(.cc-btn) {
+
+    font-size: inherit;
+
     font-weight: 600;
+
+    text-decoration: underline;
+
 }
 
-.cc-checkout .cc-notice-warning {
+.cc-checkout .cc-notice > a {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+}
+
+.cc-checkout .cc-notice .cc-actions {
+
+    margin-top: 16px;
+
+}
+
+
+/* ==========================================================
+   15.01. AVISO DE ATENCAO
+   ========================================================== */
+
+.cc-checkout .cc-notice-warning,
+.cc-checkout .cc-notice[data-status="aviso"] {
+
     background: var(--co-warning-light);
-    border-color: #E7D6AF;
+
+    border-color: var(--co-warning-border);
+
     border-left-color: var(--co-gold-text);
+
+    color: var(--co-warning);
+
 }
 
 .cc-checkout .cc-notice-warning h3,
-.cc-checkout .cc-notice-warning p {
+.cc-checkout .cc-notice-warning p,
+.cc-checkout .cc-notice[data-status="aviso"] h3,
+.cc-checkout .cc-notice[data-status="aviso"] p {
+
     color: var(--co-warning);
+
 }
 
-.cc-checkout .cc-checkout-main .cc-price-note {
-    margin-top: 12px;
-    color: var(--co-muted);
-    font-size: 0.78rem;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
+
+/* ==========================================================
+   15.02. AVISO DE ERRO
+   ========================================================== */
+
+.cc-checkout .cc-notice-error,
+.cc-checkout .cc-notice[data-status="erro"] {
+
+    background: var(--co-danger-light);
+
+    border-color: var(--co-danger-border);
+
+    border-left-color: var(--co-danger);
+
+    color: var(--co-danger);
+
 }
+
+.cc-checkout .cc-notice-error h3,
+.cc-checkout .cc-notice-error p,
+.cc-checkout .cc-notice[data-status="erro"] h3,
+.cc-checkout .cc-notice[data-status="erro"] p {
+
+    color: var(--co-danger);
+
+}
+
+
+/* ==========================================================
+   15.03. AVISO DE SUCESSO
+   ========================================================== */
+
+.cc-checkout .cc-notice-success,
+.cc-checkout .cc-notice[data-status="sucesso"] {
+
+    background: var(--co-success-light);
+
+    border-color: var(--co-success-border);
+
+    border-left-color: var(--co-success);
+
+    color: var(--co-success);
+
+}
+
+.cc-checkout .cc-notice-success h3,
+.cc-checkout .cc-notice-success p,
+.cc-checkout .cc-notice[data-status="sucesso"] h3,
+.cc-checkout .cc-notice[data-status="sucesso"] p {
+
+    color: var(--co-success);
+
+}
+
+
+/* ==========================================================
+   15.04. NOTAS COMERCIAIS
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main .cc-price-note {
+
+    display: block;
+
+    margin-top: 12px;
+
+    color: var(--co-muted);
+
+    font-size: 0.78rem;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   FIM DO BLOCO 01 DE 03
+
+   COMPONENTES CONCLUIDOS:
+
+   01. Identidade visual.
+   02. Normalizacao local.
+   03. Controle de visibilidade.
+   04. Acessibilidade.
+   05. Ambiente operacional.
+   06. Apresentacao do checkout.
+   07. Progresso da contratacao.
+   08. Mensagens do sistema.
+   09. Carregamento.
+   10. Layout principal.
+   11. Paineis de contratacao.
+   12. Carrinho vazio.
+   13. Autenticacao.
+   14. Formularios.
+   15. Validacao visual.
+   16. Dados empresariais.
+   17. Botoes.
+   18. Estados desabilitados.
+   19. Avisos e orientacoes.
+
+   CONTINUACAO:
+
+   BLOCO 02 DE 03
+
+   - Revisao dos dados.
+   - Resumo comercial.
+   - Precificacao.
+   - Contratos.
+   - Aceite dos termos.
+   - Politica de cancelamento.
+   - Estimativa de pagamento.
+   - Autorizacao financeira.
+   - Pagamento via Pix.
+   - Seguranca financeira.
+   - Turnstile.
+   - Confirmacao.
+   - Protocolo.
+   - Acompanhamento.
+   - Estorno.
+
+   ========================================================== */
+/* ==========================================================
+   CASA CONTABIL
+   ARQUIVO: checkout.css
+   VERSAO: 3.4.0
+
+   ETAPA 06 - INTERFACE COMERCIAL E FINANCEIRA
+   BLOCO 02 DE 03
+
+   CONTINUACAO DO BLOCO 01
+
+   OBJETIVOS:
+
+   - Revisao comercial.
+   - Apresentacao dos valores.
+   - Pagamento via Pix.
+   - Autorizacao financeira.
+   - Cancelamento e estorno.
+   - Seguranca.
+   - Confirmacao da solicitacao.
+
+   Nenhuma operacao financeira e executada pelo CSS.
+   ========================================================== */
 
 
 /* ==========================================================
@@ -902,31 +2151,80 @@ input:not([type="checkbox"]):not([type="radio"]):focus,
    ========================================================== */
 
 .cc-checkout .cc-review-card {
+
     min-width: 0;
+
     margin-bottom: 18px;
+
     padding: 22px;
+
     background: var(--co-white);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius);
+
 }
 
 .cc-checkout .cc-review-card h3 {
+
     margin-bottom: 18px;
+
     font-size: 1rem;
+
     font-weight: 700;
+
 }
 
 .cc-checkout .cc-review-card dt {
+
     color: var(--co-muted);
+
     font-size: 0.8rem;
+
 }
 
 .cc-checkout .cc-review-card dd {
+
     margin-bottom: 12px;
+
     color: var(--co-primary);
+
     font-size: 0.88rem;
+
     font-weight: 600;
+
     overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-review-card dd:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* ==========================================================
+   16.01. RESUMOS DINAMICOS
+   ========================================================== */
+
+.cc-checkout #resumo-cliente,
+.cc-checkout #resumo-servicos,
+.cc-checkout #resumo-financeiro {
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+.cc-checkout #resumo-cliente:empty,
+.cc-checkout #resumo-servicos:empty,
+.cc-checkout #resumo-financeiro:empty {
+
+    min-height: 0;
+
 }
 
 
@@ -935,134 +2233,383 @@ input:not([type="checkbox"]):not([type="radio"]):focus,
    ========================================================== */
 
 .cc-checkout .cc-summary-grid {
+
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
     gap: 12px;
+
+    min-width: 0;
+
 }
 
 .cc-checkout .cc-summary-item {
+
     display: flex;
+
     flex-direction: column;
+
     gap: 6px;
+
     min-width: 0;
+
     padding: 14px;
+
     background: var(--co-surface);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius-sm);
+
 }
 
 .cc-checkout .cc-summary-label {
+
     color: var(--co-muted);
+
     font-size: 0.76rem;
+
+    line-height: 1.5;
+
     overflow-wrap: anywhere;
+
 }
 
 .cc-checkout .cc-summary-value {
+
     color: var(--co-primary);
+
     font-size: 0.88rem;
+
     font-weight: 600;
+
     font-variant-numeric: tabular-nums;
+
     overflow-wrap: anywhere;
+
     white-space: pre-wrap;
+
 }
 
+
+/* ==========================================================
+   17.01. ITENS DA SOLICITACAO
+   ========================================================== */
+
 .cc-checkout .cc-order-item {
+
     display: flex;
+
     flex-wrap: wrap;
+
     align-items: flex-start;
+
     justify-content: space-between;
-    gap: 10px;
+
+    gap: 12px;
+
     min-width: 0;
+
     padding: 16px 0;
+
     border-bottom: 1px solid var(--co-border);
+
 }
 
 .cc-checkout .cc-order-item > div {
-    flex: 1;
+
+    flex: 1 1 160px;
+
     min-width: 0;
+
 }
 
+.cc-checkout .cc-order-item:last-child {
+
+    border-bottom: 0;
+
+}
+
+
+/* ==========================================================
+   17.02. IDENTIFICACAO DO SERVICO
+   ========================================================== */
+
 .cc-checkout .cc-order-item-name {
+
     display: block;
+
     color: var(--co-primary);
+
     font-size: 0.88rem;
+
     font-weight: 650;
+
+    line-height: 1.5;
+
     overflow-wrap: anywhere;
+
 }
 
 .cc-checkout .cc-order-item-description {
+
     display: block;
+
     margin-top: 5px;
+
     color: var(--co-muted);
+
     font-size: 0.75rem;
+
     line-height: 1.6;
+
     overflow-wrap: anywhere;
+
 }
 
+
+/* ==========================================================
+   17.03. VALORES DOS SERVICOS
+   ========================================================== */
+
 .cc-checkout .cc-order-item-value {
+
+    flex-shrink: 0;
+
+    max-width: 100%;
+
     color: var(--co-primary);
+
     font-size: 0.88rem;
+
     font-weight: 700;
+
     text-align: right;
+
     font-variant-numeric: tabular-nums;
+
     overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-order-item-quantity {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--co-muted);
+
+    font-size: 0.72rem;
+
 }
 
 
 /* ==========================================================
    18. PRECIFICACAO E CONTROLADORIA
+
+   Os valores exibidos no navegador possuem
+   natureza informativa ate validacao do servidor.
+
+   O CSS nao calcula precos ou descontos.
    ========================================================== */
 
 .cc-checkout #revisao-tabela-precos {
+
     border-left: 4px solid var(--co-gold);
+
 }
 
 .cc-checkout #checkout-versao-precos {
+
     font-weight: 700;
+
 }
 
 .cc-checkout #checkout-vigencia-precos {
+
     font-variant-numeric: tabular-nums;
+
 }
 
 .cc-checkout #revisao-descontos {
+
     background: var(--co-success-light);
-    border-color: #B6DDC5;
+
+    border-color: var(--co-success-border);
+
 }
 
 .cc-checkout #checkout-descontos {
+
     color: var(--co-success);
+
     font-size: 0.88rem;
+
 }
 
 .cc-checkout #linha-desconto dd {
+
     color: #BDE7CA;
+
 }
 
 .cc-checkout #aviso-alteracao-precos {
+
     margin-bottom: 20px;
+
+}
+
+
+/* ==========================================================
+   18.01. VALORES FINANCEIROS
+
+   Padronizacao visual de valores monetarios.
+   ========================================================== */
+
+.cc-checkout #total-avulso,
+.cc-checkout #total-diagnostico,
+.cc-checkout #total-sob-analise,
+.cc-checkout #total-mensal,
+.cc-checkout #total-pix-estimado,
+.cc-checkout #total-pagavel,
+.cc-checkout #valor-pagamento,
+.cc-checkout #valor-pagamento-estimado,
+.cc-checkout #confirmacao-valor,
+.cc-checkout #confirmacao-valor-avulso,
+.cc-checkout #confirmacao-valor-mensal {
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   18.02. ESTIMATIVA COMERCIAL
+
+   Estimativa nao representa cobranca autorizada.
+   ========================================================== */
+
+.cc-checkout .cc-estimated-value,
+.cc-checkout .cc-payment-estimate {
+
+    min-width: 0;
+
+    margin-top: 16px;
+
+    padding: 18px;
+
+    background: var(--co-surface);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
+}
+
+.cc-checkout .cc-estimated-value strong,
+.cc-checkout .cc-payment-estimate strong {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--co-primary);
+
+    font-size: 1.15rem;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.cc-checkout .cc-estimated-value small,
+.cc-checkout .cc-payment-estimate small {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--co-muted);
+
+    font-size: 0.76rem;
+
 }
 
 
 /* ==========================================================
    19. DOCUMENTACAO
 
-   Checklist interno mantido fora da interface.
-   Nao constitui bloqueio financeiro.
+   A disponibilidade dos documentos depende
+   da regra comercial e do JavaScript.
+
+   Nao utilizar CSS como controle de acesso.
    ========================================================== */
 
 .cc-checkout #resumo-documentos {
-    display: none !important;
+
+    min-width: 0;
+
+    margin-top: 16px;
+
 }
 
 .cc-checkout .cc-document-group {
+
     min-width: 0;
+
     margin-bottom: 16px;
+
+    padding: 16px;
+
+    background: var(--co-surface);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
+}
+
+.cc-checkout .cc-document-group:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.cc-checkout .cc-document-group h3,
+.cc-checkout .cc-document-group h4 {
+
+    margin-bottom: 10px;
+
+    font-size: 0.9rem;
+
 }
 
 .cc-checkout .cc-document-list {
+
     margin: 10px 0;
+
     padding-left: 20px;
+
+    color: var(--co-muted);
+
+    font-size: 0.82rem;
+
+    line-height: 1.7;
+
+}
+
+.cc-checkout .cc-document-list li {
+
+    margin-bottom: 6px;
+
+    overflow-wrap: anywhere;
+
 }
 
 
@@ -1071,231 +2618,853 @@ input:not([type="checkbox"]):not([type="radio"]):focus,
    ========================================================== */
 
 .cc-checkout .cc-terms {
+
+    min-width: 0;
+
     margin-top: 24px;
+
     padding: 22px;
+
     background: var(--co-surface);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius);
+
 }
 
 .cc-checkout .cc-terms h3 {
+
     margin-bottom: 8px;
+
     font-size: 1rem;
+
 }
 
 .cc-checkout .cc-terms p {
+
     margin-bottom: 16px;
+
     font-size: 0.85rem;
+
 }
 
+
+/* ==========================================================
+   20.01. ACEITE ELETRONICO
+   ========================================================== */
+
 .cc-checkout .cc-checkbox {
+
     display: flex;
+
     align-items: flex-start;
+
     gap: 12px;
+
     min-width: 0;
+
     color: var(--co-text);
+
     font-size: 0.85rem;
+
     line-height: 1.7;
+
     cursor: pointer;
+
 }
 
 .cc-checkout .cc-checkbox span {
+
     min-width: 0;
+
     overflow-wrap: anywhere;
+
 }
 
 .cc-checkout .cc-checkbox a {
+
     font-weight: 600;
+
     text-decoration: underline;
+
 }
 
+.cc-checkout .cc-checkbox:has(input:disabled) {
+
+    cursor: not-allowed;
+
+}
+
+.cc-checkout #aceite-termos {
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================================
+   20.02. CONTRATO ELETRONICO
+   ========================================================== */
+
 .cc-checkout #checkout-contrato {
+
     margin-top: 24px;
+
 }
 
 .cc-checkout #checkout-contrato-resumo {
+
     margin-bottom: 18px;
+
 }
 
 .cc-checkout #checkout-visualizar-contrato {
+
     margin-bottom: 18px;
+
+}
+
+
+/* ==========================================================
+   20.03. POLITICA DE CANCELAMENTO
+
+   Direito de arrependimento quando aplicavel.
+
+   O prazo e a elegibilidade devem ser
+   determinados pelas regras legais e servidor.
+
+   O CSS nao calcula prazos.
+   ========================================================== */
+
+.cc-checkout .cc-politica-cancelamento,
+.cc-checkout .cc-cancellation-policy,
+.cc-checkout #politica-cancelamento {
+
+    min-width: 0;
+
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: var(--co-gold-light);
+
+    color: var(--co-text);
+
+    border: 1px solid #E5D8C2;
+
+    border-left: 4px solid var(--co-gold);
+
+    border-radius: var(--co-radius-sm);
+
+    font-size: 0.82rem;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-politica-cancelamento h3,
+.cc-checkout .cc-cancellation-policy h3,
+.cc-checkout #politica-cancelamento h3 {
+
+    margin-bottom: 10px;
+
+    color: var(--co-primary);
+
+    font-size: 0.95rem;
+
+    font-weight: 700;
+
+}
+
+.cc-checkout .cc-politica-cancelamento p,
+.cc-checkout .cc-cancellation-policy p,
+.cc-checkout #politica-cancelamento p {
+
+    color: var(--co-text);
+
+    font-size: 0.82rem;
+
+    line-height: 1.7;
+
+}
+
+.cc-checkout .cc-politica-cancelamento p + p,
+.cc-checkout .cc-cancellation-policy p + p,
+.cc-checkout #politica-cancelamento p + p {
+
+    margin-top: 10px;
+
+}
+
+.cc-checkout .cc-politica-cancelamento a,
+.cc-checkout .cc-cancellation-policy a,
+.cc-checkout #politica-cancelamento a {
+
+    color: var(--co-primary);
+
+    font-weight: 650;
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+}
+
+.cc-checkout .cc-politica-cancelamento a:hover,
+.cc-checkout .cc-cancellation-policy a:hover,
+.cc-checkout #politica-cancelamento a:hover {
+
+    color: var(--co-gold-text);
+
+}
+
+
+/* ==========================================================
+   20.04. PRAZO DE CANCELAMENTO
+   ========================================================== */
+
+.cc-checkout .cc-cancellation-deadline {
+
+    display: block;
+
+    margin-top: 12px;
+
+    padding: 12px;
+
+    background: var(--co-white);
+
+    color: var(--co-primary);
+
+    border: 1px solid #E5D8C2;
+
+    border-radius: var(--co-radius-sm);
+
+    font-size: 0.82rem;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
 }
 
 
 /* ==========================================================
    21. VALOR AUTORIZADO PARA PAGAMENTO
 
-   CORRECAO 05.06
-   Valores financeiros independentes do ambiente.
+   Separar:
+
+   - Estimativa comercial.
+   - Valor autorizado.
+   - Pagamento confirmado.
+
+   Nenhuma dessas condicoes e determinada pelo CSS.
    ========================================================== */
 
 .cc-checkout .cc-payment-total {
+
     display: flex;
+
     flex-direction: column;
+
     gap: 12px;
+
     min-width: 0;
+
     padding: 26px;
+
     background: var(--co-primary);
+
     color: var(--co-white);
+
+    border: 1px solid var(--co-primary);
+
     border-radius: var(--co-radius);
+
 }
 
 .cc-checkout .cc-payment-total > span {
+
     color: #D5DFE9;
+
     font-size: 0.8rem;
+
     font-weight: 600;
+
 }
+
+.cc-checkout .cc-payment-total h2,
+.cc-checkout .cc-payment-total h3 {
+
+    color: var(--co-white);
+
+}
+
+.cc-checkout .cc-payment-total p,
+.cc-checkout .cc-payment-total small {
+
+    color: #D5DFE9;
+
+    font-size: 0.78rem;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================================
+   21.01. VALOR PRINCIPAL
+   ========================================================== */
 
 .cc-checkout #valor-pagamento {
-    color: #E3C28F;
+
+    color: var(--co-primary);
+
     font-family: var(--co-font-title);
+
     font-size: clamp(1.6rem, 4vw, 2.2rem);
+
     font-weight: 750;
+
     font-variant-numeric: tabular-nums;
+
     overflow-wrap: anywhere;
+
 }
 
-.cc-checkout #total-pagavel,
-.cc-checkout #confirmacao-valor,
-.cc-checkout #confirmacao-cobranca-id,
-.cc-checkout #confirmacao-data-pagamento {
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
+.cc-checkout .cc-payment-total #valor-pagamento {
+
+    color: #E3C28F;
+
 }
+
+
+/* ==========================================================
+   21.02. ESTIMATIVA PIX
+   ========================================================== */
+
+.cc-checkout #valor-pagamento-estimado {
+
+    color: var(--co-primary);
+
+    font-size: 1.05rem;
+
+    font-weight: 650;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.cc-checkout .cc-payment-total
+#valor-pagamento-estimado {
+
+    color: #D5DFE9;
+
+}
+
+
+/* ==========================================================
+   21.03. MENSAGENS DE PAGAMENTO
+   ========================================================== */
 
 .cc-checkout #mensagem-pagamento {
+
+    min-width: 0;
+
+    margin-top: 16px;
+
+    padding: 16px;
+
+    background: var(--co-surface);
+
+    color: var(--co-primary);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
     font-size: 0.88rem;
+
     line-height: 1.7;
+
     overflow-wrap: anywhere;
+
+}
+
+.cc-checkout #mensagem-pagamento[data-status="info"] {
+
+    background: var(--co-surface);
+
+    color: var(--co-primary);
+
+    border-color: var(--co-border);
+
 }
 
 .cc-checkout #mensagem-pagamento[data-status="sucesso"] {
+
     background: var(--co-success-light);
+
     color: var(--co-success);
-    border-color: #B6DDC5;
+
+    border-color: var(--co-success-border);
+
 }
 
 .cc-checkout #mensagem-pagamento[data-status="aviso"] {
+
     background: var(--co-warning-light);
+
     color: var(--co-warning);
-    border-color: #E7D6AF;
+
+    border-color: var(--co-warning-border);
+
 }
 
 .cc-checkout #mensagem-pagamento[data-status="erro"] {
+
     background: var(--co-danger-light);
+
     color: var(--co-danger);
-    border-color: #E8C5C1;
+
+    border-color: var(--co-danger-border);
+
+}
+
+.cc-checkout #mensagem-pagamento p {
+
+    color: inherit;
+
+}
+
+
+/* ==========================================================
+   21.04. ANALISE PREVIA
+   ========================================================== */
+
+.cc-checkout #aviso-analise-previa {
+
+    min-width: 0;
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    background: var(--co-warning-light);
+
+    color: var(--co-warning);
+
+    border: 1px solid var(--co-warning-border);
+
+    border-left: 4px solid var(--co-gold-text);
+
+    border-radius: var(--co-radius-sm);
+
+    font-size: 0.85rem;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout #aviso-analise-previa h3,
+.cc-checkout #aviso-analise-previa p {
+
+    color: var(--co-warning);
+
 }
 
 
 /* ==========================================================
    22. METODOS DE PAGAMENTO
 
-   CORRECAO 05.05
-   Compatibilidade com Mercado Pago Checkout Pro.
-   O CSS nao determina quais metodos estao ativos.
+   Prioridade comercial:
+   Pix.
+
+   A disponibilidade depende do config.js,
+   checkout.js e servidor.
+
+   Nenhum metodo e habilitado pelo CSS.
    ========================================================== */
 
-.cc-checkout .cc-payment-methods {
+.cc-checkout .cc-payment-methods,
+.cc-checkout #metodos-pagamento {
+
     min-width: 0;
+
     margin: 24px 0 0;
+
     padding: 20px;
+
     background: var(--co-white);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius);
+
 }
 
-.cc-checkout .cc-payment-methods legend {
+.cc-checkout .cc-payment-methods legend,
+.cc-checkout #metodos-pagamento legend {
+
+    max-width: 100%;
+
     padding: 0 10px;
+
     color: var(--co-primary);
+
     font-family: var(--co-font-title);
+
     font-size: 0.95rem;
+
     font-weight: 700;
+
 }
 
-.cc-checkout .cc-payment-methods > p {
+.cc-checkout .cc-payment-methods > p,
+.cc-checkout #metodos-pagamento > p {
+
     margin-bottom: 18px;
+
     font-size: 0.82rem;
+
 }
+
+
+/* ==========================================================
+   22.01. OPCOES DE PAGAMENTO
+   ========================================================== */
 
 .cc-checkout .cc-payment-option {
+
     display: flex;
+
     align-items: flex-start;
+
     gap: 14px;
+
     min-width: 0;
+
     margin-bottom: 12px;
+
     padding: 18px;
+
     background: var(--co-white);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius-sm);
+
     cursor: pointer;
+
+    transition:
+
+        background var(--co-transition),
+
+        border-color var(--co-transition),
+
+        box-shadow var(--co-transition);
+
 }
 
 .cc-checkout .cc-payment-option:last-child {
+
     margin-bottom: 0;
+
 }
 
-.cc-checkout .cc-payment-option > span {
+.cc-checkout .cc-payment-option > span,
+.cc-checkout .cc-payment-option-content {
+
     display: flex;
+
     flex-direction: column;
+
     gap: 5px;
+
     min-width: 0;
+
 }
 
 .cc-checkout .cc-payment-option strong {
+
     color: var(--co-primary);
+
     font-size: 0.9rem;
+
 }
 
 .cc-checkout .cc-payment-option small {
+
     color: var(--co-muted);
+
     font-size: 0.78rem;
+
+    line-height: 1.6;
+
 }
 
 .cc-checkout .cc-payment-option:has(input:checked) {
-    background: var(--co-surface);
+
+    background: var(--co-gold-light);
+
     border-color: var(--co-gold-text);
+
 }
+
+.cc-checkout .cc-payment-option:has(input:focus-visible) {
+
+    outline: 2px solid var(--co-gold-text);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================================
+   22.02. METODOS INDISPONIVEIS
+   ========================================================== */
 
 .cc-checkout .cc-payment-option:has(input:disabled),
-.cc-checkout .cc-payment-methods:disabled .cc-payment-option {
+.cc-checkout .cc-payment-methods:disabled .cc-payment-option,
+.cc-checkout #metodos-pagamento:disabled .cc-payment-option,
+.cc-checkout .cc-payment-option[aria-disabled="true"] {
+
     background: var(--co-surface);
+
+    border-color: var(--co-border);
+
+    box-shadow: none;
+
     cursor: not-allowed;
+
 }
 
-/* Informacoes do provedor no novo checkout.html */
+.cc-checkout .cc-payment-option:has(input:disabled) strong,
+.cc-checkout #metodos-pagamento:disabled .cc-payment-option strong {
 
-.cc-checkout #informacao-provedor-pagamento {
-    margin-top: 20px;
-    border-left-color: var(--co-gold);
+    color: var(--co-muted);
+
 }
 
-.cc-checkout #informacao-provedor-pagamento h3 {
+
+/* ==========================================================
+   22.03. IDENTIFICACAO DO PIX
+
+   Elementos visuais opcionais.
+   Nenhum QR Code ou chave Pix e criado pelo CSS.
+   ========================================================== */
+
+.cc-checkout .cc-pix-icon,
+.cc-checkout .cc-payment-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    padding: 8px;
+
+    background: var(--co-surface);
+
     color: var(--co-primary);
-    font-size: 0.95rem;
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
 }
 
-.cc-checkout #informacao-provedor-pagamento p {
+.cc-checkout .cc-pix-icon svg,
+.cc-checkout .cc-payment-icon svg {
+
+    width: 24px;
+
+    height: 24px;
+
+}
+
+.cc-checkout .cc-pix-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    width: fit-content;
+
+    padding: 4px 9px;
+
+    background: var(--co-surface);
+
+    color: var(--co-primary);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
+    font-size: 0.72rem;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   22.04. METODO SELECIONADO
+   ========================================================== */
+
+.cc-checkout #metodo-pagamento-selecionado {
+
+    color: var(--co-primary);
+
+    font-size: 0.88rem;
+
+    font-weight: 650;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-payment-total
+#metodo-pagamento-selecionado {
+
+    color: var(--co-white);
+
+}
+
+
+/* ==========================================================
+   22.05. PROVEDOR FINANCEIRO
+
+   Mercado Pago Checkout Pro.
+
+   O cliente deve ser encaminhado somente
+   para uma URL validada pelo JavaScript
+   e autorizada pelo servidor.
+   ========================================================== */
+
+.cc-checkout #informacao-provedor-pagamento,
+.cc-checkout .cc-payment-provider {
+
+    min-width: 0;
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    background: var(--co-surface);
+
+    border: 1px solid var(--co-border);
+
+    border-left: 4px solid var(--co-gold);
+
+    border-radius: var(--co-radius-sm);
+
+}
+
+.cc-checkout #informacao-provedor-pagamento h3,
+.cc-checkout .cc-payment-provider h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--co-primary);
+
+    font-size: 0.95rem;
+
+}
+
+.cc-checkout #informacao-provedor-pagamento p,
+.cc-checkout .cc-payment-provider p {
+
     font-size: 0.85rem;
+
     line-height: 1.7;
+
 }
 
 
 /* ==========================================================
    23. HONORARIOS RECORRENTES
+
+   Separar honorarios mensais de servicos avulsos.
+
+   Nenhuma assinatura automatica e criada pelo CSS.
    ========================================================== */
 
 .cc-checkout #checkout-recorrencia {
+
     margin-top: 24px;
+
 }
 
 .cc-checkout #checkout-recorrencia-resumo {
+
     margin-top: 14px;
+
 }
 
 .cc-checkout #checkout-recorrencia-resumo strong {
+
     color: var(--co-primary);
+
     font-variant-numeric: tabular-nums;
+
+}
+
+.cc-checkout .cc-recurring-summary {
+
+    min-width: 0;
+
+    margin-top: 18px;
+
+    padding: 18px;
+
+    background: var(--co-surface);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
+}
+
+.cc-checkout .cc-recurring-summary h3 {
+
+    margin-bottom: 10px;
+
+    font-size: 0.95rem;
+
+}
+
+.cc-checkout .cc-recurring-summary p {
+
+    font-size: 0.82rem;
+
+}
+
+.cc-checkout .cc-recurring-value {
+
+    display: block;
+
+    margin: 10px 0;
+
+    color: var(--co-primary);
+
+    font-size: 1.2rem;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
 }
 
 
@@ -1305,1086 +3474,4057 @@ input:not([type="checkbox"]):not([type="radio"]):focus,
 
 .cc-checkout .cc-payment-security,
 .cc-checkout .cc-security-card {
+
+    min-width: 0;
+
     margin-top: 20px;
+
     padding: 22px;
+
     background: var(--co-surface);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius);
+
 }
 
 .cc-checkout .cc-payment-security h3,
 .cc-checkout .cc-security-card h3 {
+
     margin-bottom: 10px;
+
     font-size: 0.95rem;
+
 }
 
 .cc-checkout .cc-payment-security p,
 .cc-checkout .cc-security-card p {
+
     font-size: 0.82rem;
+
 }
 
 .cc-checkout .cc-payment-security p + p,
 .cc-checkout .cc-security-card p + p {
+
     margin-top: 10px;
+
+}
+
+
+/* ==========================================================
+   24.01. LISTA DE ORIENTACOES DE SEGURANCA
+   ========================================================== */
+
+.cc-checkout .cc-security-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 14px 0 0;
+
+    padding: 0;
+
+    list-style: none;
+
+}
+
+.cc-checkout .cc-security-list li {
+
+    position: relative;
+
+    padding-left: 18px;
+
+    color: var(--co-muted);
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-security-list li::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 8px;
+
+    left: 0;
+
+    width: 6px;
+
+    height: 6px;
+
+    background: var(--co-gold);
+
+    border-radius: 50%;
+
 }
 
 
 /* ==========================================================
    25. CLOUDFLARE TURNSTILE
 
-   Nao modificar o iframe.
+   Nao modificar o iframe do provedor.
+
    Nao ocultar verificacoes obrigatorias.
+
+   O CSS nao valida tokens.
    ========================================================== */
 
 .cc-checkout .cc-turnstile,
 .cc-checkout #area-turnstile {
+
     min-width: 0;
+
     margin-top: 24px;
+
     padding: 20px;
+
     background: var(--co-surface);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius);
+
 }
 
 .cc-checkout #area-turnstile h3 {
+
     margin-bottom: 8px;
+
     font-size: 0.95rem;
+
 }
 
 .cc-checkout #area-turnstile p {
+
     font-size: 0.82rem;
+
 }
+
+
+/* ==========================================================
+   25.01. CONTAINER DO CAPTCHA
+
+   Preservar a interface original do Cloudflare.
+
+   Caso o widget exceda o espaco disponivel,
+   permitir rolagem sem cortar seus controles.
+   ========================================================== */
 
 .cc-checkout #turnstile-widget {
+
     display: block;
+
     width: 100%;
+
     min-width: 0;
+
+    max-width: 100%;
+
     margin: 16px 0;
+
+    overflow-x: auto;
+
 }
 
+
+/* ==========================================================
+   25.02. ESTADO DA VERIFICACAO
+   ========================================================== */
+
 .cc-checkout #turnstile-status {
+
     margin-top: 10px;
+
     color: var(--co-muted);
+
     font-size: 0.78rem;
+
+    line-height: 1.6;
+
     overflow-wrap: anywhere;
+
 }
 
 .cc-checkout #turnstile-status[data-status="sucesso"] {
+
     color: var(--co-success);
+
 }
 
 .cc-checkout #turnstile-status[data-status="erro"] {
+
     color: var(--co-danger);
+
 }
 
+.cc-checkout #turnstile-status[data-status="aviso"] {
+
+    color: var(--co-warning);
+
+}
+
+.cc-checkout #area-turnstile[data-state="erro"] {
+
+    border-color: var(--co-danger-border);
+
+}
+
+.cc-checkout #area-turnstile[data-state="validado"] {
+
+    border-color: var(--co-success-border);
+
+}
+
+.cc-checkout #area-turnstile[data-state="expirado"] {
+
+    border-color: var(--co-warning-border);
+
+}
+
+
+/* ==========================================================
+   25.03. RENOVACAO DO CAPTCHA
+   ========================================================== */
+
 .cc-checkout #btn-renovar-captcha {
+
     margin-top: 14px;
+
+    min-height: 44px;
+
 }
 
 
 /* ==========================================================
    26. CONFIRMACAO DA SOLICITACAO
+
+   Solicitacao registrada nao significa:
+
+   - Pagamento confirmado.
+   - Servico contratado definitivamente.
+   - Nota fiscal emitida.
+   - Estorno concluido.
    ========================================================== */
 
-.cc-checkout .cc-confirmation-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 20px;
-    background: var(--co-success-light);
-    color: var(--co-success);
-    border: 1px solid #B6DDC5;
-    border-radius: 50%;
-    font-size: 1.8rem;
-    font-weight: 700;
+.cc-checkout #etapa-confirmacao {
+
+    min-width: 0;
+
 }
 
+.cc-checkout .cc-confirmation-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 64px;
+
+    height: 64px;
+
+    margin: 0 auto 20px;
+
+    background: var(--co-success-light);
+
+    color: var(--co-success);
+
+    border: 1px solid var(--co-success-border);
+
+    border-radius: 50%;
+
+    font-size: 1.8rem;
+
+    font-weight: 700;
+
+}
+
+.cc-checkout .cc-confirmation-icon svg {
+
+    width: 30px;
+
+    height: 30px;
+
+}
+
+
+/* ==========================================================
+   26.01. TITULO DA CONFIRMACAO
+   ========================================================== */
+
 .cc-checkout #confirmacao-titulo {
+
     margin-bottom: 14px;
+
+    color: var(--co-primary);
+
     font-size: clamp(1.4rem, 3vw, 1.9rem);
+
+    font-weight: 750;
+
     text-align: center;
+
+    overflow-wrap: anywhere;
+
 }
 
 .cc-checkout #confirmacao-mensagem {
+
     margin-bottom: 24px;
+
+    color: var(--co-muted);
+
     font-size: 0.9rem;
+
+    line-height: 1.7;
+
     text-align: center;
+
+    overflow-wrap: anywhere;
+
 }
 
-.cc-checkout .cc-protocol {
+
+/* ==========================================================
+   26.02. PROTOCOLO DA SOLICITACAO
+   ========================================================== */
+
+.cc-checkout .cc-protocol,
+.cc-checkout .cc-protocol-card,
+.cc-checkout .cc-confirmation-protocol {
+
     display: flex;
+
     flex-direction: column;
+
     gap: 10px;
+
+    min-width: 0;
+
     margin-bottom: 24px;
+
     padding: 24px;
+
     background: var(--co-primary);
+
     color: var(--co-white);
+
+    border: 1px solid var(--co-primary);
+
     border-radius: var(--co-radius);
+
     text-align: center;
+
 }
 
-.cc-checkout .cc-protocol > span {
+.cc-checkout .cc-protocol > span,
+.cc-checkout .cc-protocol-card > span,
+.cc-checkout .cc-confirmation-protocol > span {
+
     color: #D5DFE9;
+
     font-size: 0.8rem;
+
 }
+
+.cc-checkout .cc-protocol h3,
+.cc-checkout .cc-protocol-card h3,
+.cc-checkout .cc-confirmation-protocol h3 {
+
+    color: var(--co-white);
+
+    font-size: 0.9rem;
+
+}
+
+
+/* ==========================================================
+   26.03. NUMERO DO PROTOCOLO
+   ========================================================== */
 
 .cc-checkout #confirmacao-protocolo {
-    color: #E3C28F;
+
+    display: block;
+
+    max-width: 100%;
+
+    color: var(--co-primary);
+
     font-family: var(--co-font-body);
+
     font-size: clamp(0.8rem, 2vw, 1rem);
+
     font-weight: 700;
+
     letter-spacing: 0.025em;
+
     overflow-wrap: anywhere;
+
     user-select: all;
+
 }
 
+.cc-checkout .cc-protocol #confirmacao-protocolo,
+.cc-checkout .cc-protocol-card #confirmacao-protocolo,
+.cc-checkout .cc-confirmation-protocol #confirmacao-protocolo {
+
+    color: #E3C28F;
+
+}
+
+
+/* ==========================================================
+   26.04. COPIAR PROTOCOLO
+   ========================================================== */
+
+.cc-checkout #btn-copiar-protocolo {
+
+    min-height: 44px;
+
+}
+
+.cc-checkout .cc-protocol #btn-copiar-protocolo,
+.cc-checkout .cc-protocol-card #btn-copiar-protocolo,
+.cc-checkout .cc-confirmation-protocol #btn-copiar-protocolo {
+
+    align-self: center;
+
+}
+
+.cc-checkout .cc-checkout-main
+.cc-protocol #btn-copiar-protocolo:not(:disabled):not([aria-disabled="true"]),
+.cc-checkout .cc-checkout-main
+.cc-protocol-card #btn-copiar-protocolo:not(:disabled):not([aria-disabled="true"]),
+.cc-checkout .cc-checkout-main
+.cc-confirmation-protocol #btn-copiar-protocolo:not(:disabled):not([aria-disabled="true"]) {
+
+    background: transparent;
+
+    color: var(--co-white);
+
+    border-color: rgba(255, 255, 255, 0.45);
+
+}
+
+.cc-checkout .cc-checkout-main
+.cc-protocol #btn-copiar-protocolo:not(:disabled):not([aria-disabled="true"]):hover,
+.cc-checkout .cc-checkout-main
+.cc-protocol-card #btn-copiar-protocolo:not(:disabled):not([aria-disabled="true"]):hover,
+.cc-checkout .cc-checkout-main
+.cc-confirmation-protocol #btn-copiar-protocolo:not(:disabled):not([aria-disabled="true"]):hover {
+
+    background: rgba(255, 255, 255, 0.1);
+
+    border-color: var(--co-white);
+
+}
+
+
+/* ==========================================================
+   26.05. DETALHES DA CONFIRMACAO
+   ========================================================== */
+
 .cc-checkout .cc-confirmation-details {
+
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
     gap: 14px;
+
+    min-width: 0;
+
 }
 
 .cc-checkout .cc-confirmation-details > div {
+
     min-width: 0;
+
     padding: 18px;
+
     background: var(--co-surface);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius-sm);
+
 }
 
 .cc-checkout .cc-confirmation-details dt {
+
     margin-bottom: 8px;
+
     color: var(--co-muted);
+
     font-size: 0.78rem;
+
 }
 
 .cc-checkout .cc-confirmation-details dd {
+
     color: var(--co-primary);
+
     font-size: 0.9rem;
+
     font-weight: 650;
+
+    line-height: 1.6;
+
     overflow-wrap: anywhere;
+
 }
 
-.cc-checkout #confirmacao-feedback {
-    margin-top: 14px;
-    font-size: 0.8rem;
+
+/* ==========================================================
+   26.06. STATUS DA SOLICITACAO
+   ========================================================== */
+
+.cc-checkout #confirmacao-status {
+
+    color: var(--co-primary);
+
+    font-size: 0.9rem;
+
+    font-weight: 650;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout #confirmacao-financeiro {
+
+    color: var(--co-primary);
+
+    font-size: 0.88rem;
+
+    font-weight: 650;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   26.07. VALORES DA CONFIRMACAO
+   ========================================================== */
+
+.cc-checkout #confirmacao-valor-avulso,
+.cc-checkout #confirmacao-valor-mensal {
+
+    color: var(--co-primary);
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
 }
 
 .cc-checkout #confirmacao-detalhes-pagamento {
+
+    min-width: 0;
+
     margin-top: 24px;
+
+}
+
+.cc-checkout #confirmacao-cobranca-id,
+.cc-checkout #confirmacao-data-pagamento {
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   26.08. RETORNO DAS ACOES
+   ========================================================== */
+
+.cc-checkout #confirmacao-feedback {
+
+    min-width: 0;
+
+    margin-top: 14px;
+
+    color: var(--co-muted);
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout #confirmacao-feedback:empty {
+
+    margin-top: 0;
+
+}
+
+.cc-checkout #confirmacao-feedback[data-status="sucesso"] {
+
+    color: var(--co-success);
+
+}
+
+.cc-checkout #confirmacao-feedback[data-status="erro"] {
+
+    color: var(--co-danger);
+
+}
+
+.cc-checkout #confirmacao-feedback[data-status="aviso"] {
+
+    color: var(--co-warning);
+
 }
 
 
 /* ==========================================================
    27. BOTOES FINANCEIROS
 
-   CORRECAO 05.04 E 05.07
+   Os botoes recebem destaque apenas quando
+   estiverem visiveis e habilitados.
 
-   Nenhuma restricao por ambiente.
-   O botao recebe destaque quando estiver
-   visivel e efetivamente habilitado.
-
-   O CSS nao remove disabled ou hidden.
+   Nenhum bloqueio e removido pelo CSS.
    ========================================================== */
 
 .cc-checkout .cc-checkout-main
 #btn-ir-pagamento:not([hidden]):not(:disabled):not([aria-disabled="true"]) {
+
     display: inline-flex;
-    background: var(--co-gold);
-    color: var(--co-primary-dark);
-    border-color: var(--co-gold);
-    font-weight: 750;
+
     min-height: 48px;
+
+    background: var(--co-gold);
+
+    color: var(--co-primary-dark);
+
+    border-color: var(--co-gold);
+
+    font-weight: 750;
+
 }
 
 .cc-checkout .cc-checkout-main
 #btn-ir-pagamento:not([hidden]):not(:disabled):not([aria-disabled="true"]):hover {
+
     background: var(--co-gold-hover);
+
     color: var(--co-primary-dark);
+
     border-color: var(--co-gold-hover);
-    box-shadow: 0 4px 12px rgba(184, 147, 91, 0.2);
-}
 
-.cc-checkout .cc-checkout-main #btn-ir-pagamento:disabled,
-.cc-checkout .cc-checkout-main #btn-ir-pagamento[aria-disabled="true"] {
-    background: var(--co-surface-dark);
-    color: var(--co-muted);
-    border-color: var(--co-border);
-    box-shadow: none;
-    cursor: not-allowed;
-}
+    box-shadow:
+        0 4px 12px rgba(184, 147, 91, 0.2);
 
-.cc-checkout .cc-checkout-main
-#btn-acompanhar-pagamento:not([hidden]):not([aria-disabled="true"]) {
-    display: inline-flex;
-    background: var(--co-white);
-    color: var(--co-primary);
-    border-color: var(--co-primary);
-}
-
-.cc-checkout .cc-checkout-main
-#btn-acompanhar-pagamento:not([hidden]):not([aria-disabled="true"]):hover {
-    background: var(--co-surface);
-}
-
-.cc-checkout #status-autorizacao-financeira {
-    margin-top: 14px;
-    font-size: 0.8rem;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.cc-checkout #status-autorizacao-financeira[data-status="sucesso"] {
-    color: var(--co-success);
-}
-
-.cc-checkout #status-autorizacao-financeira[data-status="erro"] {
-    color: var(--co-danger);
-}
-
-.cc-checkout #status-autorizacao-financeira[data-status="aviso"] {
-    color: var(--co-warning);
 }
 
 
 /* ==========================================================
-   27.1. ESTADOS FINANCEIROS
+   27.01. PAGAMENTO DESABILITADO
+   ========================================================== */
 
-   CORRECAO 05.06
+.cc-checkout .cc-checkout-main #btn-ir-pagamento:disabled,
+.cc-checkout .cc-checkout-main #btn-ir-pagamento[aria-disabled="true"],
+.cc-checkout .cc-checkout-main #btn-acompanhar-pagamento:disabled,
+.cc-checkout .cc-checkout-main #btn-acompanhar-pagamento[aria-disabled="true"] {
 
-   Estilos disponiveis para estados recebidos
-   do servidor. Nao alteram o status real.
+    background: var(--co-surface-dark);
+
+    color: var(--co-muted);
+
+    border-color: var(--co-border);
+
+    box-shadow: none;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==========================================================
+   27.02. ACOMPANHAMENTO DO PAGAMENTO
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main
+#btn-acompanhar-pagamento:not([hidden]):not(:disabled):not([aria-disabled="true"]) {
+
+    display: inline-flex;
+
+    min-height: 48px;
+
+    background: var(--co-white);
+
+    color: var(--co-primary);
+
+    border-color: var(--co-primary);
+
+}
+
+.cc-checkout .cc-checkout-main
+#btn-acompanhar-pagamento:not([hidden]):not(:disabled):not([aria-disabled="true"]):hover {
+
+    background: var(--co-surface);
+
+    color: var(--co-primary);
+
+    border-color: var(--co-primary-light);
+
+}
+
+
+/* ==========================================================
+   27.03. AUTORIZACAO FINANCEIRA
+   ========================================================== */
+
+.cc-checkout #status-autorizacao-financeira {
+
+    min-width: 0;
+
+    margin-top: 14px;
+
+    padding: 12px;
+
+    background: var(--co-surface);
+
+    color: var(--co-primary);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
+    font-size: 0.8rem;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout #status-autorizacao-financeira[data-status="sucesso"] {
+
+    background: var(--co-success-light);
+
+    color: var(--co-success);
+
+    border-color: var(--co-success-border);
+
+}
+
+.cc-checkout #status-autorizacao-financeira[data-status="erro"] {
+
+    background: var(--co-danger-light);
+
+    color: var(--co-danger);
+
+    border-color: var(--co-danger-border);
+
+}
+
+.cc-checkout #status-autorizacao-financeira[data-status="aviso"] {
+
+    background: var(--co-warning-light);
+
+    color: var(--co-warning);
+
+    border-color: var(--co-warning-border);
+
+}
+
+
+/* ==========================================================
+   27.04. ESTADOS FINANCEIROS
+
+   Os atributos representam estados informados
+   pelo JavaScript.
+
+   A cor nao comprova a existencia de pagamento.
    ========================================================== */
 
 .cc-checkout .cc-financial-status {
+
     display: inline-flex;
+
     align-items: center;
+
     max-width: 100%;
+
     padding: 6px 12px;
-    border: 1px solid var(--co-border);
-    border-radius: var(--co-radius-sm);
+
     background: var(--co-surface);
+
     color: var(--co-primary);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
     font-size: 0.8rem;
+
     font-weight: 650;
+
+    line-height: 1.6;
+
     overflow-wrap: anywhere;
+
 }
+
+
+/* ==========================================================
+   27.05. PAGAMENTO CONFIRMADO
+   ========================================================== */
 
 .cc-checkout .cc-financial-status[data-financeiro="confirmado"],
 .cc-checkout #confirmacao-financeiro[data-financeiro="confirmado"] {
+
     color: var(--co-success);
+
 }
 
 .cc-checkout .cc-financial-status[data-financeiro="confirmado"] {
+
     background: var(--co-success-light);
-    border-color: #B6DDC5;
+
+    border-color: var(--co-success-border);
+
 }
 
+
+/* ==========================================================
+   27.06. PAGAMENTO AUTORIZADO
+
+   Autorizado nao significa pago.
+   ========================================================== */
+
+.cc-checkout .cc-financial-status[data-financeiro="autorizado"],
+.cc-checkout #confirmacao-financeiro[data-financeiro="autorizado"] {
+
+    color: var(--co-primary);
+
+}
+
+.cc-checkout .cc-financial-status[data-financeiro="autorizado"] {
+
+    background: var(--co-gold-light);
+
+    border-color: #E5D8C2;
+
+}
+
+
+/* ==========================================================
+   27.07. PAGAMENTO PENDENTE OU EM REVISAO
+   ========================================================== */
+
+.cc-checkout .cc-financial-status[data-financeiro="criando"],
 .cc-checkout .cc-financial-status[data-financeiro="pendente"],
 .cc-checkout .cc-financial-status[data-financeiro="revisao"],
+.cc-checkout #confirmacao-financeiro[data-financeiro="criando"],
 .cc-checkout #confirmacao-financeiro[data-financeiro="pendente"],
 .cc-checkout #confirmacao-financeiro[data-financeiro="revisao"] {
+
     color: var(--co-warning);
+
 }
 
+.cc-checkout .cc-financial-status[data-financeiro="criando"],
 .cc-checkout .cc-financial-status[data-financeiro="pendente"],
 .cc-checkout .cc-financial-status[data-financeiro="revisao"] {
+
     background: var(--co-warning-light);
-    border-color: #E7D6AF;
+
+    border-color: var(--co-warning-border);
+
 }
+
+
+/* ==========================================================
+   27.08. PAGAMENTO RECUSADO OU CANCELADO
+   ========================================================== */
 
 .cc-checkout .cc-financial-status[data-financeiro="recusado"],
 .cc-checkout .cc-financial-status[data-financeiro="cancelado"],
 .cc-checkout #confirmacao-financeiro[data-financeiro="recusado"],
 .cc-checkout #confirmacao-financeiro[data-financeiro="cancelado"] {
+
     color: var(--co-danger);
+
 }
 
 .cc-checkout .cc-financial-status[data-financeiro="recusado"],
 .cc-checkout .cc-financial-status[data-financeiro="cancelado"] {
+
     background: var(--co-danger-light);
-    border-color: #E8C5C1;
+
+    border-color: var(--co-danger-border);
+
 }
+
+
+/* ==========================================================
+   27.09. PAGAMENTO NAO AUTORIZADO
+   ========================================================== */
+
+.cc-checkout .cc-financial-status[data-financeiro="nao_autorizado"],
+.cc-checkout .cc-financial-status[data-financeiro="nao_aplicavel"],
+.cc-checkout #confirmacao-financeiro[data-financeiro="nao_autorizado"],
+.cc-checkout #confirmacao-financeiro[data-financeiro="nao_aplicavel"] {
+
+    color: var(--co-muted);
+
+}
+
+.cc-checkout .cc-financial-status[data-financeiro="nao_autorizado"],
+.cc-checkout .cc-financial-status[data-financeiro="nao_aplicavel"] {
+
+    background: var(--co-surface);
+
+    border-color: var(--co-border);
+
+}
+
+
+/* ==========================================================
+   27.10. PAGAMENTO ESTORNADO
+   ========================================================== */
 
 .cc-checkout .cc-financial-status[data-financeiro="estornado"],
 .cc-checkout #confirmacao-financeiro[data-financeiro="estornado"] {
+
     color: var(--co-muted);
+
+}
+
+.cc-checkout .cc-financial-status[data-financeiro="estornado"] {
+
+    background: var(--co-surface-dark);
+
+    border-color: var(--co-border);
+
 }
 
 
 /* ==========================================================
-   28. AREA DO CLIENTE
+   28. CANCELAMENTO E ESTORNO
+
+   A interface deve oferecer orientacao e acesso
+   ao atendimento.
+
+   O processamento efetivo do estorno depende
+   de validacao, autorizacao e conciliacao.
+
+   O CSS nao solicita ou executa devolucoes.
+   ========================================================== */
+
+.cc-checkout .cc-cancellation-card,
+.cc-checkout .cc-refund-card {
+
+    min-width: 0;
+
+    margin-top: 24px;
+
+    padding: 22px;
+
+    background: var(--co-white);
+
+    border: 1px solid var(--co-border);
+
+    border-left: 4px solid var(--co-gold);
+
+    border-radius: var(--co-radius);
+
+}
+
+.cc-checkout .cc-cancellation-card h3,
+.cc-checkout .cc-refund-card h3 {
+
+    margin-bottom: 10px;
+
+    color: var(--co-primary);
+
+    font-size: 1rem;
+
+}
+
+.cc-checkout .cc-cancellation-card p,
+.cc-checkout .cc-refund-card p {
+
+    font-size: 0.82rem;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================================
+   28.01. CANAL DE CANCELAMENTO
+   ========================================================== */
+
+.cc-checkout #link-cancelamento-confirmacao {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    max-width: 100%;
+
+    margin-top: 16px;
+
+    padding: 10px 16px;
+
+    background: var(--co-white);
+
+    color: var(--co-primary);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
+    font-size: 0.82rem;
+
+    font-weight: 650;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+    text-decoration: underline;
+
+    overflow-wrap: anywhere;
+
+    transition:
+
+        background var(--co-transition),
+
+        border-color var(--co-transition);
+
+}
+
+.cc-checkout #link-cancelamento-confirmacao:not([aria-disabled="true"]):hover {
+
+    background: var(--co-gold-light);
+
+    color: var(--co-primary);
+
+    border-color: var(--co-gold);
+
+}
+
+.cc-checkout #link-cancelamento-confirmacao[aria-disabled="true"] {
+
+    background: var(--co-surface-dark);
+
+    color: var(--co-muted);
+
+    border-color: var(--co-border);
+
+    pointer-events: none;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==========================================================
+   28.02. ESTADOS DE ESTORNO
+
+   Classes opcionais para componentes financeiros.
+
+   Nenhum estado e criado automaticamente.
+   ========================================================== */
+
+.cc-checkout .cc-refund-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    max-width: 100%;
+
+    padding: 8px 12px;
+
+    background: var(--co-surface);
+
+    color: var(--co-primary);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
+    font-size: 0.8rem;
+
+    font-weight: 650;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-refund-status[data-status="solicitado"],
+.cc-checkout .cc-refund-status[data-status="em_analise"],
+.cc-checkout .cc-refund-status[data-status="aprovado"],
+.cc-checkout .cc-refund-status[data-status="processando"],
+.cc-checkout .cc-refund-status[data-status="revisao"] {
+
+    background: var(--co-warning-light);
+
+    color: var(--co-warning);
+
+    border-color: var(--co-warning-border);
+
+}
+
+.cc-checkout .cc-refund-status[data-status="concluido"] {
+
+    background: var(--co-success-light);
+
+    color: var(--co-success);
+
+    border-color: var(--co-success-border);
+
+}
+
+.cc-checkout .cc-refund-status[data-status="recusado"],
+.cc-checkout .cc-refund-status[data-status="falha"] {
+
+    background: var(--co-danger-light);
+
+    color: var(--co-danger);
+
+    border-color: var(--co-danger-border);
+
+}
+
+
+/* ==========================================================
+   29. AREA DO CLIENTE
    ========================================================== */
 
 .cc-checkout .cc-client-access {
+
+    min-width: 0;
+
     margin-top: 24px;
+
     padding: 24px;
+
     background: var(--co-surface);
+
     border: 1px solid var(--co-border);
+
     border-left: 4px solid var(--co-gold);
+
     border-radius: var(--co-radius);
+
 }
 
 .cc-checkout .cc-client-access h3 {
+
     margin-bottom: 10px;
+
     font-size: 1.05rem;
+
 }
 
 .cc-checkout .cc-client-access p {
+
     margin-bottom: 18px;
+
     font-size: 0.85rem;
+
 }
 
 .cc-checkout .cc-client-access .cc-btn {
+
     width: 100%;
+
 }
 
 
 /* ==========================================================
-   29. DOCUMENTOS FINANCEIROS
+   30. DOCUMENTOS FINANCEIROS
+
+   A disponibilidade depende de autorizacao
+   e emissao efetiva do documento.
+
+   Nenhum documento fiscal e criado pelo CSS.
    ========================================================== */
 
 .cc-checkout #confirmacao-documentos {
+
+    min-width: 0;
+
     margin-top: 24px;
+
 }
 
 .cc-checkout .cc-document-row {
+
     display: flex;
+
     flex-wrap: wrap;
+
     align-items: center;
+
     justify-content: space-between;
+
     gap: 10px;
+
+    min-width: 0;
+
     padding: 16px 0;
+
     border-bottom: 1px solid var(--co-border);
+
+}
+
+.cc-checkout .cc-document-row:last-child {
+
+    border-bottom: 0;
+
 }
 
 .cc-checkout .cc-document-row strong {
+
     color: var(--co-primary);
+
     font-size: 0.86rem;
+
     font-weight: 650;
+
+    overflow-wrap: anywhere;
+
 }
 
 .cc-checkout .cc-document-row span {
+
     color: var(--co-muted);
+
     font-size: 0.76rem;
+
     overflow-wrap: anywhere;
+
 }
 
 .cc-checkout #btn-documentos-financeiros {
+
     width: 100%;
+
     margin-top: 20px;
+
 }
 
 
 /* ==========================================================
-   30. RESUMO LATERAL DO PEDIDO
+   30.01. ATENDIMENTO APOS A SOLICITACAO
+   ========================================================== */
+
+.cc-checkout #link-whatsapp-confirmacao {
+
+    min-height: 46px;
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-confirmation-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 24px;
+
+}
+
+.cc-checkout .cc-confirmation-actions > * {
+
+    flex: 1 1 180px;
+
+    min-width: 0;
+
+}
+
+
+/* ==========================================================
+   FIM DO BLOCO 02 DE 03
+
+   COMPONENTES ELABORADOS:
+
+   16. Revisao dos dados e servicos.
+   17. Elementos dinamicos.
+   18. Precificacao e controladoria.
+   19. Documentacao.
+   20. Contratos e aceites.
+   21. Valores financeiros.
+   22. Metodos de pagamento.
+   23. Honorarios recorrentes.
+   24. Seguranca financeira.
+   25. Cloudflare Turnstile.
+   26. Confirmacao da solicitacao.
+   27. Botoes e estados financeiros.
+   28. Cancelamento e estorno.
+   29. Area do cliente.
+   30. Documentos financeiros.
+
+   CONTINUACAO:
+
+   BLOCO 03 DE 03
+
+   - Resumo lateral.
+   - Totais financeiros.
+   - Suporte comercial.
+   - Rodape.
+   - Responsividade.
+   - Acessibilidade.
+   - Impressao.
+   - Regras finais de integracao.
+
+   ========================================================== */
+/* ==========================================================
+   CASA CONTABIL
+   ARQUIVO: checkout.css
+   VERSAO: 3.4.0
+
+   ETAPA 06 - INTERFACE COMERCIAL E FINANCEIRA
+   BLOCO 03 DE 03
+
+   CONTINUACAO DOS BLOCOS 01 E 02
+
+   OBJETIVOS:
+
+   - Resumo lateral.
+   - Controladoria comercial.
+   - Totais financeiros.
+   - Suporte ao cliente.
+   - Rodape institucional.
+   - Responsividade.
+   - Acessibilidade.
+   - Impressao.
+   - Compatibilidade visual.
+   ========================================================== */
+
+
+/* ==========================================================
+   31. RESUMO LATERAL DA CONTRATACAO
    ========================================================== */
 
 .cc-checkout .cc-order-summary {
+
+    width: 100%;
+
     min-width: 0;
+
     padding: 26px;
+
     background: var(--co-primary);
+
     color: var(--co-white);
+
     border: 1px solid var(--co-primary);
+
     border-radius: var(--co-radius-lg);
+
     box-shadow: var(--co-shadow);
+
+}
+
+.cc-checkout .cc-summary-header {
+
+    margin-bottom: 20px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+
+}
+
+.cc-checkout .cc-order-summary h2 {
+
+    margin-bottom: 10px;
+
+    color: var(--co-white);
+
+    font-size: 1.25rem;
+
+    font-weight: 750;
+
 }
 
 .cc-checkout .cc-order-summary .cc-eyebrow {
+
     color: #E3C28F;
-}
 
-.cc-checkout .cc-order-summary h2,
-.cc-checkout .cc-order-summary h3 {
-    color: var(--co-white);
-}
-
-.cc-checkout .cc-order-summary .cc-panel-header {
-    margin-bottom: 14px;
-}
-
-.cc-checkout .cc-order-summary .cc-panel-header h2 {
-    font-size: 1.25rem;
 }
 
 .cc-checkout .cc-order-summary p {
+
     color: #D5DFE9;
+
+    font-size: 0.82rem;
+
+    line-height: 1.7;
+
 }
 
-.cc-checkout .cc-order-items {
-    min-width: 0;
-    margin-bottom: 20px;
-}
+.cc-checkout .cc-order-summary h3 {
 
-.cc-checkout .cc-order-summary .cc-order-item {
-    border-color: rgba(255, 255, 255, 0.16);
-}
-
-.cc-checkout .cc-order-summary .cc-order-item-name,
-.cc-checkout .cc-order-summary .cc-order-item-value {
     color: var(--co-white);
-}
 
-.cc-checkout .cc-order-summary .cc-order-item-description {
-    color: #D5DFE9;
+    font-size: 0.95rem;
+
 }
 
 
 /* ==========================================================
-   31. TOTAIS FINANCEIROS
+   31.01. SERVICOS SELECIONADOS
+   ========================================================== */
+
+.cc-checkout #checkout-itens {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    margin-bottom: 20px;
+
+}
+
+.cc-checkout .cc-order-summary .cc-order-item {
+
+    min-width: 0;
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+}
+
+.cc-checkout .cc-order-summary .cc-order-item:first-child {
+
+    padding-top: 0;
+
+}
+
+.cc-checkout .cc-order-summary .cc-order-item:last-child {
+
+    border-bottom: 0;
+
+}
+
+.cc-checkout .cc-order-summary .cc-order-item-name {
+
+    color: var(--co-white);
+
+    font-size: 0.86rem;
+
+    font-weight: 650;
+
+}
+
+.cc-checkout .cc-order-summary .cc-order-item-description {
+
+    color: #C4D0DC;
+
+    font-size: 0.75rem;
+
+}
+
+.cc-checkout .cc-order-summary .cc-order-item-value {
+
+    color: #E3C28F;
+
+    font-size: 0.88rem;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.cc-checkout .cc-order-summary .cc-order-item-quantity {
+
+    color: #C4D0DC;
+
+}
+
+
+/* ==========================================================
+   31.02. CARRINHO SEM SERVICOS
+   ========================================================== */
+
+.cc-checkout .cc-order-empty {
+
+    padding: 18px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    color: #D5DFE9;
+
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+
+    border-radius: var(--co-radius-sm);
+
+    font-size: 0.82rem;
+
+    text-align: center;
+
+}
+
+
+/* ==========================================================
+   32. TOTAIS FINANCEIROS
+
+   Os valores sao fornecidos pelo checkout.js.
+
+   Nao realizar calculos por CSS.
+
+   Nao duplicar valores de diagnostico
+   ou servicos sob analise no total avulso.
    ========================================================== */
 
 .cc-checkout .cc-order-totals {
+
     display: flex;
+
     flex-direction: column;
-    gap: 12px;
+
+    gap: 14px;
+
     min-width: 0;
+
+    margin-top: 20px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+
 }
 
 .cc-checkout .cc-total-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-    min-width: 0;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
 
-.cc-checkout .cc-total-row dt {
-    flex: 1;
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1fr)
+        minmax(0, auto);
+
+    align-items: start;
+
+    gap: 12px;
+
     min-width: 0;
-    color: #D5DFE9;
-    font-size: 0.8rem;
+
+    font-size: 0.82rem;
+
     line-height: 1.6;
-    overflow-wrap: anywhere;
+
 }
 
-.cc-checkout .cc-total-row dd {
-    max-width: 50%;
+.cc-checkout .cc-total-row > span,
+.cc-checkout .cc-total-row > dt {
+
+    min-width: 0;
+
+    color: #D5DFE9;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-total-row > strong,
+.cc-checkout .cc-total-row > dd {
+
+    min-width: 0;
+
+    margin: 0;
+
     color: var(--co-white);
+
     font-size: 0.88rem;
+
     font-weight: 650;
+
     text-align: right;
+
     font-variant-numeric: tabular-nums;
+
     overflow-wrap: anywhere;
+
 }
 
-.cc-checkout .cc-total-final {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 8px;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: var(--co-radius);
+
+/* ==========================================================
+   32.01. SERVICOS AVULSOS
+   ========================================================== */
+
+.cc-checkout .cc-order-summary #total-avulso {
+
+    color: var(--co-white);
+
+    font-weight: 700;
+
 }
 
-.cc-checkout .cc-total-final dt {
+
+/* ==========================================================
+   32.02. DIAGNOSTICOS
+
+   Valor informativo incluido no total avulso,
+   quando aplicavel.
+   ========================================================== */
+
+.cc-checkout .cc-order-summary #total-diagnostico {
+
     color: #D5DFE9;
+
+    font-size: 0.82rem;
+
     font-weight: 600;
+
 }
 
-.cc-checkout .cc-total-final dd {
-    max-width: 100%;
+
+/* ==========================================================
+   32.03. SERVICOS SOB ANALISE
+   ========================================================== */
+
+.cc-checkout .cc-order-summary #total-sob-analise {
+
     color: #E3C28F;
-    font-family: var(--co-font-title);
-    font-size: clamp(1.3rem, 3vw, 1.75rem);
-    font-weight: 750;
-    text-align: left;
+
+    font-size: 0.82rem;
+
+    font-weight: 650;
+
 }
 
-.cc-checkout .cc-order-summary .cc-order-note {
-    margin-top: 18px;
+
+/* ==========================================================
+   32.04. HONORARIOS MENSAIS
+
+   Nao representam cobranca recorrente autorizada.
+   ========================================================== */
+
+.cc-checkout .cc-order-summary #total-mensal {
+
+    color: var(--co-white);
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   32.05. DESCONTOS
+
+   Somente apresentar descontos quando
+   reconhecidos pelas regras comerciais.
+   ========================================================== */
+
+.cc-checkout .cc-order-summary #linha-desconto {
+
+    padding: 10px 12px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border-radius: var(--co-radius-sm);
+
+}
+
+.cc-checkout .cc-order-summary #total-desconto {
+
+    color: #BDE7CA;
+
+    font-weight: 650;
+
+}
+
+
+/* ==========================================================
+   32.06. ESTIMATIVA PIX
+
+   Compatibilidade visual com os identificadores
+   utilizados durante a montagem do frontend.
+
+   O JavaScript devera utilizar um identificador
+   definitivo na revisao integrada.
+
+   Estimativa nao significa autorizacao.
+   ========================================================== */
+
+.cc-checkout #resumo-estimativa-pix,
+.cc-checkout .cc-pix-estimate-row {
+
+    padding: 14px;
+
+    background: rgba(184, 147, 91, 0.10);
+
+    border: 1px solid rgba(184, 147, 91, 0.35);
+
+    border-radius: var(--co-radius-sm);
+
+}
+
+.cc-checkout .cc-order-summary #total-pix-estimado,
+.cc-checkout .cc-order-summary #total-estimado-pix {
+
+    color: #E3C28F;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* ==========================================================
+   32.07. VALOR AUTORIZADO PARA PAGAMENTO
+
+   O valor inicial permanece zerado enquanto
+   nao existir autorizacao valida do servidor.
+   ========================================================== */
+
+.cc-checkout .cc-total-final,
+.cc-checkout .cc-total-payable {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    margin-top: 8px;
+
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(184, 147, 91, 0.45);
+
+    border-radius: var(--co-radius);
+
+}
+
+.cc-checkout .cc-total-final > span,
+.cc-checkout .cc-total-final > dt,
+.cc-checkout .cc-total-payable > span,
+.cc-checkout #rotulo-total-pagavel {
+
     color: #D5DFE9;
-    font-size: 0.76rem;
-    line-height: 1.7;
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    line-height: 1.6;
+
 }
 
-/* CORRECAO 05.07
-   Prioridade dos seletores do resumo lateral. */
+.cc-checkout .cc-order-summary #total-pagavel {
+
+    display: block;
+
+    max-width: 100%;
+
+    color: #E3C28F;
+
+    font-family: var(--co-font-title);
+
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+
+    font-weight: 750;
+
+    text-align: left;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   32.08. NOTAS FINANCEIRAS
+   ========================================================== */
+
+.cc-checkout .cc-order-summary .cc-price-note {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #C4D0DC;
+
+    font-size: 0.74rem;
+
+    font-weight: 400;
+
+    line-height: 1.7;
+
+}
+
+.cc-checkout .cc-order-totals .cc-price-note {
+
+    margin-top: 0;
+
+}
+
+
+/* ==========================================================
+   33. INFORMACOES COMERCIAIS DO RESUMO
+   ========================================================== */
+
+.cc-checkout .cc-summary-notice {
+
+    min-width: 0;
+
+    margin-top: 24px;
+
+    padding: 18px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: var(--co-radius-sm);
+
+}
+
+.cc-checkout .cc-summary-notice h3 {
+
+    margin-bottom: 12px;
+
+    color: var(--co-white);
+
+    font-size: 0.88rem;
+
+}
+
+.cc-checkout .cc-summary-notice p {
+
+    color: #D5DFE9;
+
+    font-size: 0.78rem;
+
+    line-height: 1.7;
+
+}
+
+.cc-checkout .cc-summary-notice p + p {
+
+    margin-top: 10px;
+
+}
+
+
+/* ==========================================================
+   33.01. POLITICA DE CANCELAMENTO NO RESUMO
+   ========================================================== */
+
+.cc-checkout .cc-order-summary #politica-cancelamento,
+.cc-checkout .cc-order-summary .cc-politica-cancelamento {
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    background: rgba(184, 147, 91, 0.10);
+
+    color: #D5DFE9;
+
+    border: 1px solid rgba(184, 147, 91, 0.40);
+
+    border-left: 3px solid var(--co-gold);
+
+    border-radius: var(--co-radius-sm);
+
+    font-size: 0.78rem;
+
+    line-height: 1.7;
+
+}
+
+.cc-checkout .cc-order-summary #politica-cancelamento h3,
+.cc-checkout .cc-order-summary .cc-politica-cancelamento h3 {
+
+    color: #E3C28F;
+
+}
+
+.cc-checkout .cc-order-summary #politica-cancelamento p,
+.cc-checkout .cc-order-summary .cc-politica-cancelamento p {
+
+    color: #D5DFE9;
+
+}
+
+.cc-checkout .cc-order-summary #politica-cancelamento a,
+.cc-checkout .cc-order-summary .cc-politica-cancelamento a {
+
+    color: #E3C28F;
+
+    text-decoration: underline;
+
+}
+
+
+/* ==========================================================
+   33.02. LINKS DO RESUMO LATERAL
+   ========================================================== */
+
+.cc-checkout .cc-order-summary a:not(.cc-btn) {
+
+    color: #E3C28F;
+
+    font-size: 0.8rem;
+
+    text-decoration: underline;
+
+}
+
+.cc-checkout .cc-order-summary a:not(.cc-btn):hover {
+
+    color: var(--co-white);
+
+}
+
+.cc-checkout .cc-order-summary a:focus-visible,
+.cc-checkout .cc-order-summary button:focus-visible {
+
+    outline-color: #E3C28F;
+
+}
+
+
+/* ==========================================================
+   33.03. ALTERACAO DOS SERVICOS
+   ========================================================== */
+
+.cc-checkout .cc-order-summary .cc-actions {
+
+    margin-top: 22px;
+
+}
 
 .cc-checkout .cc-checkout-main
-.cc-order-summary .cc-btn-secondary {
+.cc-order-summary .cc-btn-secondary:not(:disabled):not([aria-disabled="true"]) {
+
     width: 100%;
-    margin-top: 20px;
+
     background: transparent;
+
     color: var(--co-white);
-    border-color: rgba(255, 255, 255, 0.45);
+
+    border-color: rgba(255, 255, 255, 0.35);
+
 }
 
 .cc-checkout .cc-checkout-main
 .cc-order-summary .cc-btn-secondary:not(:disabled):not([aria-disabled="true"]):hover {
-    background: rgba(255, 255, 255, 0.1);
+
+    background: rgba(255, 255, 255, 0.10);
+
     color: var(--co-white);
-    border-color: var(--co-white);
-}
 
-.cc-checkout .cc-checkout-main
-.cc-order-summary .cc-btn-secondary[aria-disabled="true"],
-.cc-checkout .cc-checkout-main
-.cc-order-summary .cc-btn-secondary:disabled {
-    background: var(--co-surface-dark);
-    color: var(--co-muted);
-    border-color: var(--co-border);
-}
+    border-color: var(--co-gold);
 
-.cc-checkout .cc-checkout-main .cc-order-summary :focus-visible {
-    outline-color: var(--co-white);
 }
 
 
 /* ==========================================================
-   32. SUPORTE COMERCIAL
+   34. SUPORTE AO CLIENTE
    ========================================================== */
 
 .cc-checkout .cc-support-card {
+
+    width: 100%;
+
     min-width: 0;
+
     padding: 22px;
+
     background: var(--co-white);
+
     border: 1px solid var(--co-border);
+
     border-radius: var(--co-radius);
+
+    box-shadow: var(--co-shadow-sm);
+
 }
 
 .cc-checkout .cc-support-card h3 {
+
     margin-bottom: 10px;
+
+    color: var(--co-primary);
+
     font-size: 1rem;
+
+    font-weight: 700;
+
 }
 
 .cc-checkout .cc-support-card p {
-    margin-bottom: 16px;
-    font-size: 0.83rem;
+
+    color: var(--co-muted);
+
+    font-size: 0.82rem;
+
+    line-height: 1.7;
+
 }
 
-.cc-checkout .cc-support-card .cc-btn {
-    width: 100%;
+.cc-checkout .cc-support-card p + p {
+
+    margin-top: 10px;
+
 }
 
 .cc-checkout .cc-support-card > a:not(.cc-btn) {
-    display: block;
-    margin-top: 14px;
-    font-size: 0.83rem;
-    text-align: center;
+
+    display: inline-block;
+
+    margin-top: 12px;
+
+    font-size: 0.82rem;
+
+    font-weight: 600;
+
+    text-decoration: underline;
+
 }
 
-.cc-checkout .cc-checkout-sidebar .cc-security-card {
-    margin-top: 0;
+.cc-checkout .cc-support-card .cc-btn {
+
+    width: 100%;
+
+    margin-top: 16px;
+
 }
 
 
 /* ==========================================================
-   33. RODAPE
+   34.01. ATENDIMENTO PELO WHATSAPP
+
+   O endereco deve ser fornecido pelo HTML
+   ou JavaScript.
+
+   O CSS nao gera mensagens ou links.
    ========================================================== */
 
-.cc-checkout .cc-checkout-footer {
-    padding: 36px 28px 20px;
-    background: var(--co-primary);
-    color: var(--co-white);
-}
+.cc-checkout #link-whatsapp,
+.cc-checkout #whatsapp-ajuda,
+.cc-checkout #link-whatsapp-confirmacao {
 
-.cc-checkout .cc-checkout-footer .cc-footer-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 30px;
-    max-width: var(--co-max-width);
-    margin: 0 auto;
-}
+    max-width: 100%;
 
-.cc-checkout .cc-footer-brand,
-.cc-checkout .cc-footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    min-width: 0;
-}
+    min-height: 44px;
 
-.cc-checkout .cc-checkout-footer .brand {
-    color: var(--co-white);
-}
-
-.cc-checkout .cc-checkout-footer .brand-mark {
-    background: var(--co-gold);
-    color: var(--co-primary);
-}
-
-.cc-checkout .cc-checkout-footer .brand-name {
-    color: var(--co-white);
-}
-
-.cc-checkout .cc-checkout-footer p,
-.cc-checkout .cc-checkout-footer a {
-    margin: 0;
-    color: #D5DFE9;
-    font-size: 0.82rem;
-    line-height: 1.7;
-    text-decoration: none;
     overflow-wrap: anywhere;
+
 }
 
-.cc-checkout .cc-checkout-footer a:hover {
-    color: #E3C28F;
+.cc-checkout .cc-checkout-main
+#link-whatsapp.cc-btn:not([aria-disabled="true"]) {
+
+    background: var(--co-primary);
+
+    color: var(--co-white);
+
+    border-color: var(--co-primary);
+
 }
 
-.cc-checkout .cc-checkout-footer a:focus-visible {
-    outline: 2px solid var(--co-gold);
-    outline-offset: 4px;
-}
+.cc-checkout .cc-checkout-main
+#link-whatsapp.cc-btn:not([aria-disabled="true"]):hover {
 
-.cc-checkout .cc-footer-bottom {
-    max-width: var(--co-max-width);
-    margin: 28px auto 0;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
+    background: var(--co-primary-light);
 
-.cc-checkout .cc-footer-bottom p {
-    font-size: 0.75rem;
+    border-color: var(--co-primary-light);
+
 }
 
 
 /* ==========================================================
-   34. RESPONSIVIDADE - DESKTOP REDUZIDO
+   35. PROXIMAS ETAPAS DO ATENDIMENTO
+
+   A numeracao representa orientacao comercial.
+
+   Nao comprova que uma etapa foi executada.
+   ========================================================== */
+
+.cc-checkout .cc-next-steps {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+    margin: 0;
+
+    padding-left: 24px;
+
+}
+
+.cc-checkout .cc-next-steps li {
+
+    padding-left: 6px;
+
+    color: var(--co-primary);
+
+    line-height: 1.6;
+
+}
+
+.cc-checkout .cc-next-steps li::marker {
+
+    color: var(--co-gold-text);
+
+    font-weight: 700;
+
+}
+
+.cc-checkout .cc-next-steps li strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--co-primary);
+
+    font-size: 0.88rem;
+
+    font-weight: 650;
+
+}
+
+.cc-checkout .cc-next-steps li p {
+
+    color: var(--co-muted);
+
+    font-size: 0.8rem;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================================
+   35.01. CARTAO DE PROTOCOLO
+
+   Complemento de contraste do bloco 02.
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main .cc-protocol-card p,
+.cc-checkout .cc-checkout-main .cc-protocol p,
+.cc-checkout .cc-checkout-main .cc-confirmation-protocol p {
+
+    color: #D5DFE9;
+
+    font-size: 0.82rem;
+
+    line-height: 1.7;
+
+}
+
+.cc-checkout .cc-protocol-card .cc-eyebrow {
+
+    color: #E3C28F;
+
+}
+
+.cc-checkout .cc-protocol-card button:focus-visible {
+
+    outline-color: #E3C28F;
+
+}
+
+
+/* ==========================================================
+   35.02. COMPROVANTES FINANCEIROS
+
+   Estruturas reservadas.
+
+   A exibicao depende da disponibilidade real
+   dos documentos e da autorizacao do servidor.
+   ========================================================== */
+
+.cc-checkout #checkout-comprovante {
+
+    min-width: 0;
+
+    margin-top: 20px;
+
+}
+
+.cc-checkout #checkout-comprovante-status {
+
+    color: var(--co-muted);
+
+    font-size: 0.82rem;
+
+}
+
+.cc-checkout #checkout-comprovante-dados {
+
+    min-width: 0;
+
+    margin-top: 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout #btn-baixar-comprovante {
+
+    margin-top: 16px;
+
+}
+
+
+/* ==========================================================
+   36. IDENTIFICACAO INSTITUCIONAL
+   ========================================================== */
+
+.cc-checkout .cc-checkout-institutional {
+
+    margin-top: 36px;
+
+    padding: 28px;
+
+    background: var(--co-white);
+
+    border: 1px solid var(--co-border);
+
+    border-top: 3px solid var(--co-gold);
+
+    border-radius: var(--co-radius);
+
+    text-align: center;
+
+}
+
+.cc-checkout .cc-checkout-institutional h2 {
+
+    margin-bottom: 10px;
+
+    font-size: 1.25rem;
+
+    font-weight: 750;
+
+}
+
+.cc-checkout .cc-checkout-institutional p {
+
+    font-size: 0.82rem;
+
+    line-height: 1.7;
+
+}
+
+.cc-checkout .cc-checkout-institutional p + p {
+
+    margin-top: 5px;
+
+}
+
+
+/* ==========================================================
+   37. RODAPE INSTITUCIONAL
+
+   Estilos limitados a pagina de checkout.
+
+   Preservar a identidade das demais paginas.
+   ========================================================== */
+
+body.cc-checkout .site-footer {
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 44px 28px 0;
+
+    background: var(--co-primary-dark);
+
+    color: #D5DFE9;
+
+    border-top: 3px solid var(--co-gold);
+
+}
+
+.cc-checkout .site-footer *,
+.cc-checkout .site-footer *::before,
+.cc-checkout .site-footer *::after {
+
+    box-sizing: border-box;
+
+}
+
+.cc-checkout .site-footer .footer-inner {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1.3fr)
+        repeat(3, minmax(0, 1fr));
+
+    gap: 32px;
+
+    width: 100%;
+
+    max-width: var(--co-max-width);
+
+    margin: 0 auto;
+
+    padding: 0 0 32px;
+
+}
+
+
+/* ==========================================================
+   37.01. IDENTIDADE DO RODAPE
+   ========================================================== */
+
+.cc-checkout .site-footer .footer-brand {
+
+    min-width: 0;
+
+}
+
+.cc-checkout .site-footer .brand {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    max-width: 100%;
+
+    margin-bottom: 18px;
+
+    color: var(--co-white);
+
+    text-decoration: none;
+
+}
+
+.cc-checkout .site-footer .brand-mark {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    background: var(--co-gold);
+
+    color: var(--co-primary-dark);
+
+    border-radius: var(--co-radius-sm);
+
+    font-family: var(--co-font-title);
+
+    font-size: 1rem;
+
+    font-weight: 800;
+
+}
+
+.cc-checkout .site-footer .brand-name {
+
+    color: var(--co-white);
+
+    font-family: var(--co-font-title);
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   37.02. TITULOS E TEXTOS
+   ========================================================== */
+
+.cc-checkout .site-footer h3 {
+
+    margin: 0 0 16px;
+
+    color: var(--co-white);
+
+    font-family: var(--co-font-title);
+
+    font-size: 0.9rem;
+
+    font-weight: 700;
+
+}
+
+.cc-checkout .site-footer p {
+
+    margin: 0 0 8px;
+
+    color: #C4D0DC;
+
+    font-size: 0.8rem;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   37.03. LINKS INSTITUCIONAIS
+   ========================================================== */
+
+.cc-checkout .site-footer .footer-links,
+.cc-checkout .site-footer .footer-contact,
+.cc-checkout .site-footer .footer-legal {
+
+    min-width: 0;
+
+}
+
+.cc-checkout .site-footer nav {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+}
+
+.cc-checkout .site-footer a:not(.brand) {
+
+    display: inline-block;
+
+    max-width: 100%;
+
+    color: #D5DFE9;
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transition: color var(--co-transition);
+
+}
+
+.cc-checkout .site-footer a:not(.brand):hover {
+
+    color: #E3C28F;
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+}
+
+.cc-checkout .site-footer a:focus-visible {
+
+    outline: 2px solid #E3C28F;
+
+    outline-offset: 4px;
+
+}
+
+.cc-checkout .site-footer .footer-contact > a {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* ==========================================================
+   37.04. DIREITOS RESERVADOS
+   ========================================================== */
+
+.cc-checkout .site-footer .footer-bottom {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+    width: 100%;
+
+    max-width: var(--co-max-width);
+
+    margin: 0 auto;
+
+    padding: 20px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+}
+
+.cc-checkout .site-footer .footer-bottom p {
+
+    margin: 0;
+
+    font-size: 0.75rem;
+
+}
+
+.cc-checkout .site-footer .footer-back-top {
+
+    font-size: 0.75rem;
+
+    font-weight: 600;
+
+}
+
+
+/* ==========================================================
+   38. PREFERENCIAS DE PRIVACIDADE
+
+   O cookies.css permanece responsavel pelo
+   componente principal de consentimento.
+
+   Estas regras sao apenas complementares.
+
+   Nenhuma tecnologia opcional e ativada pelo CSS.
+   ========================================================== */
+
+.cc-checkout #cookie-banner {
+
+    box-sizing: border-box;
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout #cookie-banner .cookie-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.cc-checkout #cookie-banner button {
+
+    min-height: 44px;
+
+}
+
+.cc-checkout #cookie-preferences {
+
+    box-sizing: border-box;
+
+    width: min(520px, calc(100% - 32px));
+
+    max-height: calc(100dvh - 32px);
+
+    padding: 26px;
+
+    background: var(--co-white);
+
+    color: var(--co-text);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-lg);
+
+    box-shadow: var(--co-shadow);
+
+    overflow-y: auto;
+
+}
+
+.cc-checkout #cookie-preferences::backdrop {
+
+    background: rgba(7, 27, 48, 0.65);
+
+}
+
+.cc-checkout #cookie-preferences h2 {
+
+    margin: 0 0 12px;
+
+    color: var(--co-primary);
+
+    font-family: var(--co-font-title);
+
+    font-size: 1.2rem;
+
+}
+
+.cc-checkout #cookie-preferences p {
+
+    color: var(--co-muted);
+
+    font-size: 0.82rem;
+
+    line-height: 1.7;
+
+}
+
+.cc-checkout #cookie-preferences .cookie-preference-item {
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid var(--co-border);
+
+}
+
+.cc-checkout #cookie-preferences label {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: var(--co-primary);
+
+    font-size: 0.86rem;
+
+    font-weight: 600;
+
+}
+
+.cc-checkout #cookie-preferences input[type="checkbox"] {
+
+    width: 18px;
+
+    height: 18px;
+
+    accent-color: var(--co-primary);
+
+}
+
+.cc-checkout #cookie-preferences .cookie-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+}
+
+.cc-checkout #cookie-preferences button {
+
+    min-height: 44px;
+
+}
+
+
+/* ==========================================================
+   39. ESTABILIDADE DO LAYOUT
+
+   Evitar que textos, valores ou protocolos
+   ultrapassem os limites dos componentes.
+   ========================================================== */
+
+.cc-checkout .cc-checkout-content,
+.cc-checkout .cc-checkout-sidebar,
+.cc-checkout .cc-review-card,
+.cc-checkout .cc-summary-item,
+.cc-checkout .cc-order-summary,
+.cc-checkout .cc-support-card,
+.cc-checkout .cc-payment-card {
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-checkout-main pre {
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+}
+
+.cc-checkout .cc-checkout-main .cc-table-wrapper {
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+}
+
+.cc-checkout .cc-checkout-main table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+.cc-checkout .cc-checkout-main th,
+.cc-checkout .cc-checkout-main td {
+
+    padding: 12px;
+
+    border-bottom: 1px solid var(--co-border);
+
+    font-size: 0.82rem;
+
+    text-align: left;
+
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cc-checkout .cc-checkout-main th {
+
+    background: var(--co-surface);
+
+    color: var(--co-primary);
+
+    font-weight: 650;
+
+}
+
+
+/* ==========================================================
+   40. RESPONSIVIDADE
+
+   Estrategia:
+
+   Desktop:
+   Duas colunas.
+
+   Tablet:
+   Uma coluna quando necessario.
+
+   Celular:
+   Componentes empilhados e botoes amplos.
+   ========================================================== */
+
+
+/* ==========================================================
+   40.01. MONITORES AMPLOS
+   ========================================================== */
+
+@media (min-width: 1440px) {
+
+    .cc-checkout .cc-checkout-main {
+
+        padding-top: 44px;
+
+        padding-bottom: 72px;
+
+    }
+
+    .cc-checkout .cc-checkout-layout {
+
+        gap: 32px;
+
+    }
+
+    .cc-checkout .cc-checkout-panel {
+
+        padding: 36px;
+
+    }
+
+    .cc-checkout .cc-order-summary {
+
+        padding: 30px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   40.02. NOTEBOOKS
    ========================================================== */
 
 @media (max-width: 1200px) {
 
     .cc-checkout .cc-checkout-main {
-        padding: 30px 24px 52px;
+
+        padding-right: 24px;
+
+        padding-left: 24px;
+
     }
 
     .cc-checkout .cc-checkout-layout {
-        grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
-        gap: 20px;
+
+        grid-template-columns:
+
+            minmax(0, 1.5fr)
+            minmax(280px, 1fr);
+
+        gap: 22px;
+
     }
 
     .cc-checkout .cc-checkout-panel {
-        padding: 24px;
+
+        padding: 26px;
+
     }
 
     .cc-checkout .cc-order-summary {
+
         padding: 22px;
+
+    }
+
+    .cc-checkout .site-footer .footer-inner {
+
+        gap: 24px;
+
     }
 
 }
 
 
 /* ==========================================================
-   35. RESPONSIVIDADE - TABLETS
+   40.03. TABLETS E TELAS INTERMEDIARIAS
+
+   Remover o comportamento sticky quando
+   nao houver espaco suficiente.
    ========================================================== */
 
-@media (max-width: 960px) {
+@media (max-width: 980px) {
 
     .cc-checkout .cc-checkout-layout {
+
         grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+
     }
 
     .cc-checkout .cc-checkout-sidebar {
+
         position: static;
+
         top: auto;
-    }
 
-    .cc-checkout .cc-checkout-intro {
-        padding: 28px;
-    }
+        width: 100%;
 
-    .cc-checkout .cc-checkout-panel {
-        padding: 28px;
     }
 
     .cc-checkout .cc-order-summary {
-        padding: 28px;
+
+        padding: 26px;
+
+    }
+
+    .cc-checkout .site-footer .footer-inner {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 28px;
+
     }
 
 }
 
 
 /* ==========================================================
-   36. RESPONSIVIDADE - CELULARES
-
-   CORRECAO 05.08
-   Controles financeiros adaptados a telas menores.
+   40.04. TABLETS MENORES
    ========================================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
     .cc-checkout .cc-checkout-main {
-        padding: 20px 16px 40px;
-    }
 
-    .cc-checkout .cc-environment {
-        padding: 10px 16px;
-        font-size: 0.72rem;
+        padding: 24px 18px 40px;
+
     }
 
     .cc-checkout .cc-checkout-intro,
     .cc-checkout .cc-page-heading {
-        margin-bottom: 20px;
-        padding: 24px 20px;
-    }
 
-    .cc-checkout .cc-checkout-intro h1,
-    .cc-checkout .cc-page-heading h1 {
-        font-size: 1.65rem;
-    }
+        margin-bottom: 22px;
 
-    .cc-checkout .cc-checkout-intro p {
-        font-size: 0.85rem;
-    }
+        padding: 26px 22px;
 
-    .cc-checkout .cc-eyebrow {
-        font-size: 0.65rem;
     }
 
     .cc-checkout .cc-progress,
     .cc-checkout .cc-checkout-progress {
-        margin-bottom: 20px;
-        padding: 16px 8px;
+
+        margin-bottom: 22px;
+
+        padding: 18px 14px;
+
     }
 
     .cc-checkout .cc-progress-list,
     .cc-checkout .cc-checkout-progress ol {
-        gap: 5px;
+
+        gap: 8px;
+
     }
 
     .cc-checkout .cc-progress-step,
     .cc-checkout .cc-checkout-progress li {
-        gap: 8px;
-        font-size: 0.65rem;
+
+        font-size: 0.74rem;
+
     }
 
     .cc-checkout .cc-step-number {
-        width: 30px;
-        height: 30px;
-        font-size: 0.75rem;
+
+        width: 34px;
+
+        height: 34px;
+
+        font-size: 0.8rem;
+
     }
 
     .cc-checkout .cc-progress-step:not(:last-child)::after,
     .cc-checkout .cc-checkout-progress li:not(:last-child)::after {
-        top: 14px;
-        left: calc(50% + 19px);
-        width: calc(100% - 33px);
+
+        top: 16px;
+
+        left: calc(50% + 21px);
+
+        width: calc(100% - 34px);
+
     }
 
-    .cc-checkout .cc-checkout-panel {
+    .cc-checkout .cc-checkout-panel,
+    .cc-checkout .cc-checkout-content > .cc-card {
+
+        padding: 24px;
+
+    }
+
+    .cc-checkout .cc-form-grid {
+
+        gap: 16px;
+
+    }
+
+    .cc-checkout .cc-review-card {
+
+        padding: 18px;
+
+    }
+
+    .cc-checkout .cc-support-card {
+
         padding: 20px;
+
     }
 
-    .cc-checkout .cc-panel-header {
-        margin-bottom: 22px;
+    .cc-checkout .cc-checkout-institutional {
+
+        margin-top: 24px;
+
+        padding: 22px;
+
     }
 
-    .cc-checkout .cc-panel-header h2 {
-        font-size: 1.3rem;
+}
+
+
+/* ==========================================================
+   40.05. CELULARES
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    body.cc-checkout {
+
+        font-size: 15px;
+
+    }
+
+    .cc-checkout .cc-checkout-main {
+
+        padding: 18px 12px 32px;
+
+    }
+
+    .cc-checkout .cc-environment,
+    .cc-checkout #aviso-ambiente {
+
+        padding: 10px 14px;
+
+        font-size: 0.74rem;
+
+    }
+
+    .cc-checkout .cc-checkout-intro,
+    .cc-checkout .cc-page-heading {
+
+        padding: 22px 18px;
+
+        border-radius: var(--co-radius);
+
+    }
+
+    .cc-checkout .cc-checkout-intro h1,
+    .cc-checkout .cc-page-heading h1 {
+
+        font-size: 1.65rem;
+
+    }
+
+    .cc-checkout .cc-checkout-intro p,
+    .cc-checkout .cc-page-heading p {
+
+        font-size: 0.85rem;
+
+    }
+
+    .cc-checkout .cc-progress,
+    .cc-checkout .cc-checkout-progress {
+
+        padding: 16px 8px;
+
+    }
+
+    .cc-checkout .cc-progress-step,
+    .cc-checkout .cc-checkout-progress li {
+
+        gap: 7px;
+
+        font-size: 0.68rem;
+
+        line-height: 1.4;
+
+    }
+
+    .cc-checkout .cc-step-number {
+
+        width: 30px;
+
+        height: 30px;
+
+        font-size: 0.75rem;
+
+    }
+
+    .cc-checkout .cc-progress-step:not(:last-child)::after,
+    .cc-checkout .cc-checkout-progress li:not(:last-child)::after {
+
+        top: 14px;
+
+        left: calc(50% + 18px);
+
+        width: calc(100% - 28px);
+
+    }
+
+    .cc-checkout .cc-checkout-panel,
+    .cc-checkout .cc-checkout-content > .cc-card {
+
+        padding: 18px;
+
+        border-radius: var(--co-radius);
+
+    }
+
+    .cc-checkout .cc-panel-header,
+    .cc-checkout .cc-section-heading {
+
+        margin-bottom: 20px;
+
+    }
+
+    .cc-checkout .cc-panel-header h2,
+    .cc-checkout .cc-section-heading h2 {
+
+        font-size: 1.25rem;
+
     }
 
     .cc-checkout .cc-form-grid,
     .cc-checkout .cc-summary-grid,
     .cc-checkout .cc-confirmation-details {
+
         grid-template-columns: minmax(0, 1fr);
+
     }
 
     .cc-checkout #form-checkout {
+
         gap: 18px;
+
     }
 
-    .cc-checkout .cc-form-grid {
-        gap: 18px;
-    }
-
-    .cc-checkout .cc-company-fields,
     .cc-checkout #dados-empresa {
+
         padding: 16px;
+
     }
 
-    .cc-checkout .cc-review-card,
-    .cc-checkout .cc-terms,
-    .cc-checkout .cc-notice,
-    .cc-checkout .cc-payment-security,
-    .cc-checkout .cc-client-access {
-        padding: 18px;
+    .cc-checkout .cc-field label,
+    .cc-checkout .cc-form-group label {
+
+        font-size: 0.82rem;
+
     }
 
-    .cc-checkout .cc-actions {
+    .cc-checkout .cc-checkout-main input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .cc-checkout .cc-checkout-main select,
+    .cc-checkout .cc-checkout-main textarea {
+
+        font-size: 16px;
+
+    }
+
+    .cc-checkout .cc-actions,
+    .cc-checkout .cc-confirmation-actions {
+
         flex-direction: column;
+
         align-items: stretch;
+
+        gap: 10px;
+
+        margin-top: 20px;
+
     }
 
-    .cc-checkout .cc-actions > * {
+    .cc-checkout .cc-actions > *,
+    .cc-checkout .cc-confirmation-actions > * {
+
+        flex: 0 1 auto;
+
         width: 100%;
+
     }
 
-    .cc-checkout .cc-auth-panel .cc-btn {
-        width: 100%;
-        margin: 6px 0;
+    .cc-checkout .cc-checkout-main .cc-btn {
+
+        min-height: 48px;
+
+        padding: 12px 14px;
+
+        font-size: 0.84rem;
+
+    }
+
+    .cc-checkout .cc-notice,
+    .cc-checkout .cc-terms,
+    .cc-checkout .cc-review-card {
+
+        padding: 16px;
+
     }
 
     .cc-checkout .cc-payment-total {
-        padding: 22px;
+
+        padding: 20px;
+
     }
 
-    .cc-checkout .cc-payment-methods {
+    .cc-checkout #valor-pagamento {
+
+        font-size: 1.75rem;
+
+    }
+
+    .cc-checkout #metodos-pagamento {
+
         padding: 14px;
+
     }
 
     .cc-checkout .cc-payment-option {
+
         padding: 14px;
+
+        gap: 10px;
+
+    }
+
+    .cc-checkout .cc-payment-provider,
+    .cc-checkout #informacao-provedor-pagamento {
+
+        padding: 16px;
+
+    }
+
+    .cc-checkout .cc-politica-cancelamento,
+    .cc-checkout #politica-cancelamento {
+
+        padding: 16px;
+
     }
 
     .cc-checkout #area-turnstile {
-        padding: 12px;
+
+        padding: 14px;
+
+    }
+
+    .cc-checkout #btn-renovar-captcha {
+
+        width: 100%;
+
+    }
+
+    .cc-checkout .cc-protocol,
+    .cc-checkout .cc-protocol-card,
+    .cc-checkout .cc-confirmation-protocol {
+
+        padding: 20px 14px;
+
+    }
+
+    .cc-checkout #confirmacao-protocolo {
+
+        font-size: 0.85rem;
+
+        letter-spacing: 0;
+
+    }
+
+    .cc-checkout #btn-copiar-protocolo {
+
+        width: 100%;
+
+    }
+
+    .cc-checkout #link-cancelamento-confirmacao {
+
+        width: 100%;
+
+        margin-top: 0;
+
     }
 
     .cc-checkout .cc-order-summary {
-        padding: 22px;
+
+        padding: 22px 18px;
+
+        border-radius: var(--co-radius);
+
     }
 
-    .cc-checkout .cc-protocol {
+    .cc-checkout .cc-order-summary h2 {
+
+        font-size: 1.15rem;
+
+    }
+
+    .cc-checkout .cc-total-row {
+
+        gap: 8px;
+
+        font-size: 0.8rem;
+
+    }
+
+    .cc-checkout .cc-total-final {
+
+        padding: 16px;
+
+    }
+
+    .cc-checkout .cc-order-summary #total-pagavel {
+
+        font-size: 1.75rem;
+
+    }
+
+    .cc-checkout .cc-support-card {
+
         padding: 18px;
+
     }
 
-    .cc-checkout .cc-document-row {
-        flex-direction: column;
-        align-items: flex-start;
+    body.cc-checkout .site-footer {
+
+        padding: 30px 18px 0;
+
     }
 
-    .cc-checkout #btn-ir-pagamento,
-    .cc-checkout #btn-acompanhar-pagamento {
-        width: 100%;
-        min-height: 48px;
-    }
+    .cc-checkout .site-footer .footer-inner {
 
-    .cc-checkout .cc-checkout-footer {
-        padding: 28px 20px 20px;
-    }
-
-    .cc-checkout .cc-checkout-footer .cc-footer-inner {
         grid-template-columns: minmax(0, 1fr);
+
         gap: 24px;
+
+    }
+
+    .cc-checkout .site-footer .footer-bottom {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .cc-checkout #cookie-banner .cookie-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    .cc-checkout #cookie-banner .cookie-actions button {
+
+        width: 100%;
+
+    }
+
+    .cc-checkout #cookie-preferences {
+
+        padding: 20px;
+
     }
 
 }
 
 
 /* ==========================================================
-   37. TELAS ESTREITAS
+   40.06. CELULARES COM TELAS ESTREITAS
    ========================================================== */
 
 @media (max-width: 360px) {
 
     .cc-checkout .cc-checkout-main {
-        padding-left: 10px;
-        padding-right: 10px;
+
+        padding-right: 8px;
+
+        padding-left: 8px;
+
     }
 
     .cc-checkout .cc-checkout-panel {
-        padding: 14px;
-    }
 
-    .cc-checkout .cc-checkout-intro,
-    .cc-checkout .cc-order-summary {
-        padding: 16px;
+        padding: 14px;
+
     }
 
     .cc-checkout .cc-progress-step,
     .cc-checkout .cc-checkout-progress li {
-        font-size: 0.6rem;
+
+        font-size: 0.64rem;
+
     }
 
-    .cc-checkout .cc-total-row:not(.cc-total-final) {
-        flex-direction: column;
-        gap: 5px;
+    .cc-checkout .cc-progress-step::after,
+    .cc-checkout .cc-checkout-progress li::after {
+
+        display: none;
+
     }
 
-    .cc-checkout .cc-total-row dd {
-        max-width: 100%;
+    .cc-checkout .cc-review-card {
+
+        padding: 12px;
+
+    }
+
+    .cc-checkout .cc-order-summary {
+
+        padding: 16px;
+
+    }
+
+    .cc-checkout .cc-total-row {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 4px;
+
+    }
+
+    .cc-checkout .cc-total-row > strong,
+    .cc-checkout .cc-total-row > dd {
+
         text-align: left;
+
     }
 
     .cc-checkout #area-turnstile {
-        padding: 8px;
-    }
 
-    .cc-checkout .cc-payment-total,
-    .cc-checkout .cc-total-final {
-        padding: 16px;
+        padding: 10px;
+
     }
 
 }
 
 
 /* ==========================================================
-   38. PREFERENCIAS DE ACESSIBILIDADE
+   40.07. TELAS COM ALTURA REDUZIDA
+
+   Evitar que o resumo lateral fique preso
+   em uma posicao de dificil navegacao.
+   ========================================================== */
+
+@media (min-width: 981px) and (max-height: 850px) {
+
+    .cc-checkout .cc-checkout-sidebar {
+
+        position: static;
+
+        top: auto;
+
+    }
+
+}
+
+
+/* ==========================================================
+   41. ACESSIBILIDADE COMPLEMENTAR
+   ========================================================== */
+
+
+/* ==========================================================
+   41.01. REDUCAO DE MOVIMENTOS
    ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
     .cc-checkout .cc-checkout-main *,
     .cc-checkout .cc-checkout-main *::before,
-    .cc-checkout .cc-checkout-main *::after {
-        animation: none !important;
-        transition: none !important;
+    .cc-checkout .cc-checkout-main *::after,
+    .cc-checkout .site-footer * {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
         scroll-behavior: auto !important;
+
+    }
+
+    .cc-checkout .cc-spinner {
+
+        animation: none !important;
+
     }
 
 }
 
 
 /* ==========================================================
-   39. IMPRESSAO
+   41.02. PREFERENCIA POR CONTRASTE ELEVADO
+   ========================================================== */
 
-   Registro informativo da solicitacao.
-   Nao constitui recibo ou documento fiscal.
+@media (prefers-contrast: more) {
+
+    body.cc-checkout {
+
+        --co-border: #788797;
+
+        --co-muted: #374151;
+
+        --co-gold-text: #694B20;
+
+    }
+
+    .cc-checkout .cc-checkout-main .cc-btn {
+
+        border-width: 2px;
+
+    }
+
+    .cc-checkout .cc-order-summary .cc-total-row {
+
+        color: var(--co-white);
+
+    }
+
+    .cc-checkout .cc-order-summary .cc-price-note {
+
+        color: var(--co-white);
+
+    }
+
+}
+
+
+/* ==========================================================
+   41.03. CORES FORCADAS PELO SISTEMA
+   ========================================================== */
+
+@media (forced-colors: active) {
+
+    .cc-checkout .cc-checkout-panel,
+    .cc-checkout .cc-review-card,
+    .cc-checkout .cc-order-summary,
+    .cc-checkout .cc-support-card,
+    .cc-checkout .cc-summary-item,
+    .cc-checkout .cc-payment-option,
+    .cc-checkout .cc-btn {
+
+        border: 1px solid CanvasText;
+
+        box-shadow: none;
+
+    }
+
+    .cc-checkout .cc-checkout-main button:disabled {
+
+        color: GrayText;
+
+        border-color: GrayText;
+
+    }
+
+    .cc-checkout .cc-checkout-main a:focus-visible,
+    .cc-checkout .cc-checkout-main button:focus-visible {
+
+        outline: 2px solid Highlight;
+
+    }
+
+}
+
+
+/* ==========================================================
+   42. IMPRESSAO DO CHECKOUT
+
+   A impressao possui natureza informativa.
+
+   Nao substitui:
+
+   - Nota fiscal.
+   - Recibo financeiro.
+   - Comprovante bancario.
+   - Contrato definitivo.
+   - Confirmacao de estorno.
+
+   Evitar impressao dos campos cadastrais
+   e controles de seguranca.
    ========================================================== */
 
 @media print {
 
+    @page {
+
+        margin: 16mm;
+
+    }
+
     body.cc-checkout {
+
         margin: 0 !important;
+
         padding: 0 !important;
+
         background: #FFFFFF !important;
+
         color: #000000 !important;
+
+        font-size: 10pt;
+
     }
 
     .cc-checkout .site-header,
-    .cc-checkout .cc-checkout-footer,
+    .cc-checkout .site-footer,
     .cc-checkout .cc-skip-link,
-    .cc-checkout .cc-environment,
-    .cc-checkout .cc-checkout-intro,
     .cc-checkout .cc-progress,
     .cc-checkout .cc-checkout-progress,
     .cc-checkout .cc-checkout-sidebar,
+    .cc-checkout .cc-checkout-institutional,
     .cc-checkout .cc-actions,
-    .cc-checkout .cc-back-link,
-    .cc-checkout .cc-confirmation-icon,
-    .cc-checkout .cc-client-access,
-    .cc-checkout #checkout-status,
-    .cc-checkout #checkout-erro,
+    .cc-checkout .cc-confirmation-actions,
+    .cc-checkout .cc-btn,
+    .cc-checkout button,
+    .cc-checkout #cookie-banner,
+    .cc-checkout #cookie-preferences,
+    .cc-checkout #area-turnstile,
     .cc-checkout #checkout-carregamento,
     .cc-checkout #etapa-cadastro,
     .cc-checkout #etapa-revisao,
     .cc-checkout #etapa-pagamento,
-    .cc-checkout #etapa-carrinho-vazio,
-    .cc-checkout #confirmacao-documentos,
-    .cc-checkout #confirmacao-feedback,
-    .cc-checkout #status-autorizacao-financeira {
+    .cc-checkout #confirmacao-area-cliente,
+    .cc-checkout #confirmacao-feedback {
+
         display: none !important;
+
     }
 
     .cc-checkout .cc-checkout-main {
+
+        width: 100%;
+
         max-width: none;
+
         margin: 0;
+
         padding: 0;
+
     }
 
     .cc-checkout .cc-checkout-layout {
+
         display: block;
+
     }
 
-    .cc-checkout #etapa-confirmacao:not([hidden]) {
-        padding: 18px;
-        border: 1px solid #BBBBBB;
-        box-shadow: none;
+    .cc-checkout .cc-checkout-content {
+
+        width: 100%;
+
     }
 
-    .cc-checkout #etapa-confirmacao:not([hidden])::before {
-        content: "CASA CONTABIL - REGISTRO DE SOLICITACAO";
+    .cc-checkout .cc-checkout-intro,
+    .cc-checkout .cc-page-heading,
+    .cc-checkout .cc-checkout-panel,
+    .cc-checkout .cc-review-card,
+    .cc-checkout .cc-summary-item,
+    .cc-checkout .cc-protocol-card,
+    .cc-checkout .cc-protocol,
+    .cc-checkout .cc-confirmation-protocol {
+
+        background: #FFFFFF !important;
+
+        color: #000000 !important;
+
+        border-color: #BBBBBB !important;
+
+        box-shadow: none !important;
+
+    }
+
+    .cc-checkout .cc-checkout-intro,
+    .cc-checkout .cc-page-heading {
+
+        padding: 12px;
+
+        margin-bottom: 16px;
+
+    }
+
+    .cc-checkout .cc-checkout-panel {
+
+        padding: 0;
+
+        border: 0;
+
+    }
+
+    .cc-checkout .cc-review-card,
+    .cc-checkout .cc-protocol-card {
+
+        padding: 12px;
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+    .cc-checkout .cc-checkout-main h1,
+    .cc-checkout .cc-checkout-main h2,
+    .cc-checkout .cc-checkout-main h3,
+    .cc-checkout .cc-checkout-main p,
+    .cc-checkout .cc-checkout-main strong,
+    .cc-checkout .cc-checkout-main span,
+    .cc-checkout .cc-checkout-main small,
+    .cc-checkout .cc-checkout-main dd,
+    .cc-checkout .cc-checkout-main dt {
+
+        color: #000000 !important;
+
+    }
+
+    .cc-checkout #confirmacao-protocolo {
+
+        color: #000000 !important;
+
+        font-size: 11pt;
+
+        overflow-wrap: anywhere;
+
+    }
+
+    .cc-checkout #aviso-ambiente:not([hidden]) {
+
         display: block;
-        margin-bottom: 24px;
-        color: #000000;
-        font-size: 16pt;
-        font-weight: 700;
+
+        margin-bottom: 12px;
+
+        padding: 10px;
+
+        background: #FFFFFF !important;
+
+        color: #000000 !important;
+
+        border: 1px solid #888888;
+
     }
 
     .cc-checkout #etapa-confirmacao:not([hidden])::after {
-        content: "Documento informativo. Nao substitui contrato, recibo, comprovante de pagamento ou nota fiscal.";
+
+        content:
+            "Registro informativo de atendimento. Este documento nao substitui comprovante de pagamento, recibo ou nota fiscal.";
+
         display: block;
-        margin-top: 24px;
+
+        margin-top: 20px;
+
+        padding-top: 12px;
+
         color: #333333;
+
+        border-top: 1px solid #BBBBBB;
+
         font-size: 9pt;
+
+        line-height: 1.5;
+
     }
 
-    .cc-checkout .cc-protocol,
-    .cc-checkout .cc-confirmation-details > div {
-        background: #FFFFFF !important;
-        border: 1px solid #BBBBBB;
-        break-inside: avoid;
-    }
+    .cc-checkout [hidden] {
 
-    .cc-checkout #etapa-confirmacao * {
-        color: #000000 !important;
-        box-shadow: none !important;
+        display: none !important;
+
     }
 
 }
 
 
 /* ==========================================================
-   40. REGRAS DE INTEGRACAO
+   43. COMPATIBILIDADE FINAL
 
-   PRECIFICACAO:
+   Complementos para os componentes utilizados
+   nas diferentes etapas de montagem do HTML.
 
-   - Tabelas comerciais versionadas.
-   - Vigencia definida pelo servidor.
-   - Promocoes autorizadas.
-   - Cupons validados.
-   - Preservacao dos precos contratados.
-   - Custos internos nao expostos ao cliente.
+   Estas regras nao substituem a revisao dos IDs
+   e eventos do checkout.js.
+   ========================================================== */
 
-   FINANCEIRO:
 
-   - Valores em centavos.
-   - Autorizacao exclusivamente pelo servidor.
-   - Confirmacao por conciliacao.
-   - Protecao contra cobrancas duplicadas.
-   - Registro de estornos.
-   - Honorarios recorrentes mediante contrato.
+/* ==========================================================
+   43.01. ESTIMATIVA DE PAGAMENTO
+   ========================================================== */
 
-   DOCUMENTOS:
+.cc-checkout #area-estimativa-pagamento {
 
-   - Recibos vinculados a pagamentos.
-   - NFS-e vinculada a emissao fiscal.
-   - Contratos com controle de versao.
-   - Downloads protegidos por autorizacao.
+    min-width: 0;
 
-   SEGURANCA:
+    margin-top: 16px;
 
-   - CSS nao concede permissoes.
-   - CSS nao autentica usuarios.
-   - CSS nao valida descontos.
-   - CSS nao confirma pagamentos.
-   - Elementos ocultos nao substituem
-     controles de seguranca no servidor.
+    padding: 16px;
 
-   ==========================================================
-   ETAPA SECUNDARIA 05
-   DESBLOQUEIO OPERACIONAL
+    background: var(--co-surface);
 
-   CORRECOES REALIZADAS:
+    border: 1px solid var(--co-border);
 
-   05.01 - Atualizacao da versao.
-   05.02 - Ambiente operacional dinamico.
-   05.03 - Compatibilidade do progresso.
-   05.04 - Estados dos botoes financeiros.
-   05.05 - Informacoes do provedor.
-   05.06 - Estados e valores financeiros.
-   05.07 - Prioridade dos seletores.
-   05.08 - Responsividade e acessibilidade.
+    border-radius: var(--co-radius-sm);
+
+}
+
+.cc-checkout #area-estimativa-pagamento strong {
+
+    color: var(--co-primary);
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.cc-checkout .cc-payment-total #area-estimativa-pagamento {
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-color: rgba(255, 255, 255, 0.20);
+
+}
+
+.cc-checkout .cc-payment-total
+#area-estimativa-pagamento strong {
+
+    color: #E3C28F;
+
+}
+
+
+/* ==========================================================
+   43.02. INSTRUCOES DE PAGAMENTO PIX
+   ========================================================== */
+
+.cc-checkout #area-instrucoes-pix {
+
+    min-width: 0;
+
+    margin-top: 18px;
+
+    padding: 18px;
+
+    background: var(--co-surface);
+
+    border: 1px solid var(--co-border);
+
+    border-radius: var(--co-radius-sm);
+
+}
+
+.cc-checkout #area-instrucoes-pix h3 {
+
+    margin-bottom: 10px;
+
+    font-size: 0.95rem;
+
+}
+
+.cc-checkout #area-instrucoes-pix p {
+
+    font-size: 0.82rem;
+
+}
+
+
+/* ==========================================================
+   43.03. MENSAGENS DO AMBIENTE
+   ========================================================== */
+
+.cc-checkout #aviso-ambiente-titulo {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-weight: 700;
+
+}
+
+.cc-checkout #aviso-ambiente-descricao {
+
+    display: block;
+
+    font-size: 0.78rem;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================================
+   43.04. CONTROLE DE LINKS INDISPONIVEIS
+
+   Complemento visual.
+
+   A navegacao por teclado e os eventos devem
+   ser controlados pelo JavaScript.
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main a[aria-disabled="true"] {
+
+    color: var(--co-muted);
+
+    cursor: not-allowed;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================================
+   43.05. LINKS FINANCEIROS SEM DESTINO
+
+   Evitar apresentar links sem href como
+   acoes disponiveis ao cliente.
+   ========================================================== */
+
+.cc-checkout a#link-whatsapp:not([href]),
+.cc-checkout a#link-whatsapp-confirmacao:not([href]),
+.cc-checkout a#link-cancelamento-confirmacao:not([href]) {
+
+    display: none !important;
+
+}
+
+
+/* ==========================================================
+   43.06. PROTECAO VISUAL DOS CAMPOS INATIVOS
+   ========================================================== */
+
+.cc-checkout fieldset:disabled input,
+.cc-checkout fieldset:disabled select,
+.cc-checkout fieldset:disabled textarea {
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==========================================================
+   43.07. CONTRASTE DE FOCO EM FUNDOS ESCUROS
+   ========================================================== */
+
+.cc-checkout .cc-checkout-main .cc-order-summary a:focus-visible,
+.cc-checkout .cc-checkout-main .cc-order-summary button:focus-visible,
+.cc-checkout .cc-checkout-main .cc-protocol-card button:focus-visible {
+
+    outline: 3px solid #E3C28F;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================================
+   44. REGRA FINAL DE VISIBILIDADE
+
+   Preservar o atributo hidden em todos
+   os componentes da pagina.
+
+   O CSS nao deve liberar etapas, pagamentos,
+   documentos ou operacoes financeiras.
+   ========================================================== */
+
+body.cc-checkout [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==========================================================
+   FIM DO BLOCO 03 DE 03
+
+   CASA CONTABIL
+   ARQUIVO: checkout.css
+   VERSAO: 3.4.0
+
+   COMPONENTES ELABORADOS:
+
+   01. Identidade visual.
+   02. Normalizacao local.
+   03. Acessibilidade.
+   04. Ambiente operacional.
+   05. Apresentacao do checkout.
+   06. Progresso da contratacao.
+   07. Mensagens do sistema.
+   08. Layout principal.
+   09. Paineis de contratacao.
+   10. Autenticacao.
+   11. Formularios.
+   12. Campos de entrada.
+   13. Dados empresariais.
+   14. Botoes.
+   15. Avisos.
+   16. Revisao comercial.
+   17. Elementos dinamicos.
+   18. Precificacao.
+   19. Documentacao.
+   20. Contratos e aceites.
+   21. Valores financeiros.
+   22. Metodos de pagamento.
+   23. Honorarios recorrentes.
+   24. Seguranca financeira.
+   25. Cloudflare Turnstile.
+   26. Confirmacao da solicitacao.
+   27. Estados financeiros.
+   28. Cancelamento e estorno.
+   29. Area do cliente.
+   30. Documentos financeiros.
+   31. Resumo lateral.
+   32. Totais financeiros.
+   33. Informacoes comerciais.
+   34. Suporte ao cliente.
+   35. Proximas etapas.
+   36. Identificacao institucional.
+   37. Rodape.
+   38. Preferencias de privacidade.
+   39. Estabilidade do layout.
+   40. Responsividade.
+   41. Acessibilidade complementar.
+   42. Impressao.
+   43. Compatibilidade final.
+   44. Controle de visibilidade.
 
    REGRAS OPERACIONAIS:
 
-   - Nenhum bloqueio CSS por ambiente.
-   - Suporte visual a teste e producao.
-   - Visibilidade controlada pelo JavaScript.
-   - Autorizacao financeira pelo servidor.
-   - Identidade visual preservada.
-   - Turnstile preservado.
+   - Nenhuma cobranca executada pelo CSS.
+   - Nenhum estorno executado pelo CSS.
    - Nenhuma credencial privada.
+   - Nenhuma autorizacao financeira local.
+   - Nenhuma confirmacao ficticia.
+   - Nenhum desbloqueio artificial de controles.
+   - Nenhuma alteracao no banco de dados.
 
-   FIM DO ARQUIVO
-   checkout.css
-   VERSAO: 3.3.0
+   REVISAO INTEGRADA PENDENTE.
+
+   FIM DO ARQUIVO CHECKOUT.CSS
    ========================================================== */
