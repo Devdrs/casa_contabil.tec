@@ -1,1930 +1,2358 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
 
-    <!-- ==================================================
-         CASA CONTABIL
-         ARQUIVO: atendimento.html
-         VERSAO: 3.1.0
+    <!--
+        CASA CONTABIL
+        ARQUIVO: admin.html
+        VERSAO: 1.1.0
+        ETAPA: 12
 
-         CENTRAL DE SERVICOS
-         AUTOATENDIMENTO
-         HONORARIOS
-         CARRINHO COMERCIAL
+        PAINEL ADMINISTRATIVO
 
-         PLANEJAMENTO OBRIGATORIO:
-
-         PARTE 02:
-         Preparar o banco de dados para precificacao,
-         versionamento de tabelas, centros de custos,
-         promocoes e historico comercial.
-
-         PARTE 06:
-         Implementar o painel administrativo de
-         Precificacao e Controladoria.
-
-         O administrador devera conseguir:
-
-         - Cadastrar e editar servicos.
-         - Ativar e inativar servicos.
-         - Alterar precos.
-         - Criar tabelas anuais de honorarios.
-         - Programar reajustes.
-         - Gerenciar descontos e promocoes.
-         - Controlar custos e margens.
-         - Consultar historico de alteracoes.
-         - Publicar novas tabelas comerciais.
-
-         O Supabase sera a fonte oficial dos precos.
-
-         Alteracoes comerciais nao poderao modificar
-         retroativamente contratos ou cobrancas existentes.
-
-         Nenhum pagamento sera autorizado pelo HTML.
-         ================================================== -->
+        Ambiente de homologacao.
+        Consultas administrativas.
+        Nenhuma movimentacao financeira real.
+    -->
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="description"
-        content="Conheça os serviços da Casa Contábil, simule honorários e prepare sua contratação online."
-    >
+    <meta name="robots"
+          content="noindex, nofollow, noarchive, nosnippet">
 
-    <meta
-        name="robots"
-        content="noindex, nofollow"
-    >
+    <meta name="referrer"
+          content="no-referrer">
 
-    <meta
-        name="theme-color"
-        content="#0A2540"
-    >
+    <meta name="theme-color"
+          content="#0A2540">
 
-    <meta
-        name="referrer"
-        content="strict-origin-when-cross-origin"
-    >
+    <title>Painel Administrativo | Casa Contábil</title>
 
-    <title>
-        Central de Serviços | Casa Contábil
-    </title>
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-    <!-- ==================================================
-         FONTES
-         ================================================== -->
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
     <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
+    <link rel="stylesheet"
+          href="admin.css">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    <!-- Protecoes complementares da interface -->
 
-    <!-- ==================================================
-         ESTILOS
-         ================================================== -->
+    <style>
 
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
+        [hidden] {
+            display: none !important;
+        }
 
-    <link
-        rel="stylesheet"
-        href="comercial.css"
-    >
+        .admin-skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            padding: 12px 20px;
+            background: #0A2540;
+            color: #FFFFFF;
+            z-index: 9999;
+        }
 
-    <link
-        rel="stylesheet"
-        href="header.css"
-    >
+        .admin-skip-link:focus {
+            top: 12px;
+        }
 
-    <link
-        rel="stylesheet"
-        href="cookies.css"
-    >
+        @media print {
 
-    <!-- ==================================================
-         JAVASCRIPT
+            body > * {
+                display: none !important;
+            }
 
-         A ordem dos arquivos deve ser preservada.
-         ================================================== -->
+            body::after {
+                display: block;
+                padding: 24px;
+                color: #000000;
+                content: "Impressão administrativa indisponível.";
+            }
 
-    <script defer src="config.js"></script>
+        }
 
-    <script defer src="precos.js"></script>
+    </style>
 
-    <script defer src="header.js"></script>
+    <!-- Configuracao central -->
 
-    <script defer src="atendimento.js"></script>
+    <script src="config.js" defer></script>
 
-    <script defer src="cookies.js"></script>
+    <!-- Aplicacao administrativa -->
+
+    <script type="module"
+            src="admin.js"></script>
 
 </head>
 
-<body class="cc-atendimento">
+<body class="admin-body">
 
-    <!-- ==================================================
+    <!-- ================================================
          01. ACESSIBILIDADE
-         ================================================== -->
+         ================================================ -->
 
-    <a
-        class="cc-skip-link"
-        href="#conteudo-principal"
-    >
+    <a href="#conteudo-principal"
+       class="admin-skip-link">
 
         Ir para o conteúdo principal
 
     </a>
 
-    <!-- ==================================================
-         02. CABECALHO INSTITUCIONAL
-         ================================================== -->
 
-    <header
-        class="site-header"
-        id="topo"
-    >
+    <!-- ================================================
+         02. JAVASCRIPT INDISPONIVEL
+         ================================================ -->
 
-        <div class="header-inner">
+    <noscript>
 
-            <a
-                href="index.html"
-                class="brand"
-                aria-label="Casa Contábil — Página inicial"
-            >
+        <section class="admin-noscript">
 
-                <span
-                    class="brand-mark"
-                    aria-hidden="true"
-                >
+            <h1>JavaScript necessário</h1>
 
-                    CC
+            <p>
+                O painel administrativo necessita de
+                JavaScript para validar sua sessão
+                e consultar os registros do escritório.
+            </p>
 
-                </span>
-
-                <span class="brand-name">
-
-                    Casa Contábil
-
-                </span>
-
+            <a href="./login.html">
+                Retornar ao login
             </a>
 
-            <nav
-                class="main-nav"
-                id="main-nav"
-                aria-label="Navegação principal"
-            >
+        </section>
 
-                <a href="index.html#hero">
+    </noscript>
 
-                    Início
 
-                </a>
+    <!-- ================================================
+         03. TELA DE VALIDACAO
 
-                <a href="index.html#servicos">
+         Nenhum dado administrativo deve aparecer
+         antes da autorizacao do servidor.
+         ================================================ -->
 
-                    Serviços
+    <section
+        id="tela-validacao"
+        class="tela-validacao"
+        aria-labelledby="titulo-validacao">
 
-                </a>
+        <div class="validacao-card">
 
-                <a href="index.html#segmentos">
+            <div class="validacao-marca"
+                 aria-hidden="true">
 
-                    Segmentos
+                <svg
+                    viewBox="0 0 80 70"
+                    width="72"
+                    height="63"
+                    fill="none">
 
-                </a>
+                    <path
+                        d="M10 34 L40 8 L70 34
+                           M18 29 V62 H62 V29
+                           M32 62 V40 H48 V62"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"/>
 
-                <a href="#honorarios">
+                </svg>
 
-                    Honorários
+            </div>
 
-                </a>
+            <h1 id="titulo-validacao">
 
-                <a href="index.html#sobre">
-
-                    Sobre
-
-                </a>
-
-                <a href="index.html#contato">
-
-                    Contato
-
-                </a>
-
-                <a
-                    href="atendimento.html"
-                    aria-current="page"
-                >
-
-                    Autoatendimento
-
-                </a>
-
-                <a
-                    href="login.html"
-                    class="nav-user-link"
-                    aria-label="Acessar minha conta"
-                >
-
-                    Área do cliente
-
-                </a>
-
-                <a
-                    href="#meu-carrinho"
-                    class="nav-cart-link"
-                >
-
-                    Meu carrinho
-
-                    <span
-                        id="quantidade-carrinho"
-                        class="nav-cart-count"
-                        data-cart-count
-                        aria-live="polite"
-                        aria-atomic="true"
-                        hidden
-                    >
-
-                        0
-
-                    </span>
-
-                </a>
-
-            </nav>
-
-            <a
-                href="#finalizacao"
-                class="btn btn-gold header-cta"
-            >
-
-                Contratar serviços
-
-            </a>
-
-            <button
-                type="button"
-                class="nav-toggle"
-                id="navToggle"
-                aria-label="Abrir menu de navegação"
-                aria-controls="main-nav"
-                aria-expanded="false"
-            >
-
-                <span aria-hidden="true"></span>
-
-                <span aria-hidden="true"></span>
-
-                <span aria-hidden="true"></span>
-
-            </button>
-
-        </div>
-
-    </header>
-
-    <!-- ==================================================
-         03. CONTEUDO PRINCIPAL
-         ================================================== -->
-
-    <main
-        class="cc-shop"
-        id="conteudo-principal"
-        tabindex="-1"
-    >
-
-        <!-- ==============================================
-             04. APRESENTACAO
-             ============================================== -->
-
-        <header class="cc-shop-header">
-
-            <span class="cc-eyebrow">
-
-                CASA CONTÁBIL | AUTOATENDIMENTO
-
-            </span>
-
-            <h1>
-
-                Central de serviços contábeis
+                CASA CONTÁBIL
 
             </h1>
 
-            <p class="cc-shop-description">
+            <p class="validacao-subtitulo">
 
-                Encontre os serviços que você precisa,
-                simule seus honorários e prepare sua
-                contratação de maneira organizada,
-                transparente e segura.
+                Acesso administrativo
 
             </p>
 
-            <div class="cc-hero-actions">
-
-                <a
-                    href="#servicos"
-                    class="cc-btn cc-btn-primary"
-                >
-
-                    Consultar serviços
-
-                </a>
-
-                <a
-                    href="#honorarios"
-                    class="cc-btn cc-btn-secondary"
-                >
-
-                    Simular honorários
-
-                </a>
-
-            </div>
-
-            <div class="cc-trust-bar">
-
-                <span>
-
-                    Atendimento profissional
-
-                </span>
-
-                <span>
-
-                    Contratação transparente
-
-                </span>
-
-                <span>
-
-                    Proteção de dados
-
-                </span>
-
-            </div>
-
-        </header>
-
-        <!-- ==============================================
-             05. JAVASCRIPT DESABILITADO
-             ============================================== -->
-
-        <noscript>
-
-            <section
-                class="cc-aviso"
-                aria-label="Aviso de funcionamento"
-            >
-
-                <h2>
-
-                    JavaScript necessário
-
-                </h2>
-
-                <p>
-
-                    Para consultar os serviços e utilizar
-                    o carrinho, habilite o JavaScript
-                    no seu navegador.
-
-                </p>
-
-                <p>
-
-                    Você também poderá solicitar atendimento
-                    diretamente pelo WhatsApp.
-
-                </p>
-
-                <a
-                    href="https://wa.me/5569993842735"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-
-                    Entrar em contato
-
-                </a>
-
-            </section>
-
-        </noscript>
-
-        <!-- ==============================================
-             06. COMUNICADO COMERCIAL
-
-             Area reservada para comunicados autorizados
-             pelo futuro painel administrativo.
-
-             Nao publicar promocoes diretamente no HTML.
-             ============================================== -->
-
-        <section
-            id="comunicado-comercial"
-            class="cc-comunicado-comercial"
-            aria-labelledby="titulo-comunicado"
-            hidden
-        >
-
-            <h2 id="titulo-comunicado">
-
-                Informações comerciais
-
-            </h2>
-
             <div
-                id="conteudo-comunicado"
+                class="spinner validacao-spinner"
+                aria-hidden="true">
+
+            </div>
+
+            <p
+                id="status-validacao"
+                class="status-validacao"
+                role="status"
                 aria-live="polite"
-            ></div>
+                aria-atomic="true">
 
-        </section>
+                Validando autorização administrativa...
 
-        <!-- ==============================================
-             07. CAMPANHAS COMERCIAIS
+            </p>
 
-             INTEGRACAO FUTURA:
+            <p class="validacao-informacao">
 
-             - Campanha ativa no servidor.
-             - Periodo de vigencia.
-             - Servicos elegiveis.
-             - Limite de utilizacoes.
-             - Validacao da margem minima.
-             - Condicoes profissionais e comerciais.
+                O acesso aos registros depende
+                da confirmação das permissões
+                pelo servidor.
 
-             Manter oculto ate a implementacao da API.
-             ============================================== -->
+            </p>
 
-        <section
-            id="campanhas-comerciais"
-            class="cc-campanhas"
-            aria-labelledby="titulo-campanhas"
-            hidden
-        >
+            <a
+                id="botao-voltar-login"
+                class="botao-secundario"
+                href="./login.html">
 
-            <header class="cc-section-header">
+                Retornar ao login
 
-                <h2 id="titulo-campanhas">
+            </a>
 
-                    Condições comerciais
+        </div>
 
-                </h2>
+    </section>
 
-                <p>
 
-                    Consulte as condições vigentes
-                    para os serviços elegíveis.
+    <!-- ================================================
+         04. APLICACAO ADMINISTRATIVA
 
-                </p>
+         Manter oculta ate a validacao
+         completa da sessao.
+         ================================================ -->
 
-            </header>
+    <div
+        id="aplicacao"
+        class="aplicacao admin-layout"
+        hidden>
 
-            <div
-                id="lista-campanhas"
-                class="cc-grid"
-            ></div>
 
-        </section>
+        <!-- ============================================
+             05. MENU LATERAL
+             ============================================ -->
 
-        <!-- ==============================================
-             08. CATALOGO DE SERVICOS
-             ============================================== -->
+        <aside
+            id="menu-lateral"
+            class="menu-lateral sidebar"
+            aria-label="Menu administrativo">
 
-        <section
-            id="servicos"
-            class="cc-section"
-            aria-labelledby="titulo-servicos"
-        >
+            <div class="sidebar-identidade">
 
-            <header class="cc-section-header">
+                <div
+                    class="sidebar-marca"
+                    aria-hidden="true">
 
-                <span class="cc-eyebrow">
+                    <svg
+                        viewBox="0 0 80 70"
+                        width="48"
+                        height="42"
+                        fill="none">
 
-                    SOLUÇÕES CONTÁBEIS
+                        <path
+                            d="M10 34 L40 8 L70 34
+                               M18 29 V62 H62 V29
+                               M32 62 V40 H48 V62"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linejoin="round"
+                            stroke-linecap="round"/>
 
-                </span>
+                    </svg>
 
-                <h2 id="titulo-servicos">
+                </div>
 
-                    Escolha seus serviços
+                <div class="sidebar-identidade-texto">
 
-                </h2>
+                    <strong>
+                        CASA CONTÁBIL
+                    </strong>
 
-                <p>
-
-                    Selecione os serviços desejados
-                    para adicioná-los ao carrinho.
-
-                    Alguns serviços necessitam de análise
-                    profissional antes da definição do
-                    orçamento e da contratação.
-
-                </p>
-
-            </header>
-
-            <!-- ==========================================
-                 CONTROLE FUTURO DO CATALOGO
-
-                 O JavaScript atual utiliza o catalogo local.
-
-                 A futura API devera fornecer:
-
-                 codigo;
-                 nome;
-                 descricao;
-                 modalidade;
-                 preco vigente;
-                 versao da tabela;
-                 disponibilidade;
-                 condicoes comerciais;
-                 habilitacao profissional;
-                 necessidade de analise;
-                 escopo do servico.
-
-                 Custos e margens internas nao devem
-                 ser enviados ao catalogo publico.
-                 ========================================== -->
-
-            <div
-                id="catalogo"
-                class="cc-grid"
-                aria-label="Catálogo de serviços contábeis"
-            >
-
-                <p class="cc-catalogo-carregando">
-
-                    Carregando serviços...
-
-                </p>
-
-            </div>
-
-            <div class="cc-catalogo-controles">
-
-                <button
-                    type="button"
-                    id="ver-mais"
-                    class="cc-btn cc-btn-secondary"
-                    aria-controls="catalogo"
-                >
-
-                    Ver mais serviços
-
-                </button>
-
-                <button
-                    type="button"
-                    id="ver-menos"
-                    class="cc-btn cc-btn-secondary"
-                    aria-controls="catalogo"
-                    hidden
-                    disabled
-                >
-
-                    Ver menos serviços
-
-                </button>
-
-            </div>
-
-            <div class="cc-aviso-comercial">
-
-                <p>
-
-                    Os valores apresentados são referências
-                    comerciais e poderão depender do escopo,
-                    da complexidade e das condições
-                    específicas do serviço.
-
-                </p>
-
-                <p>
-
-                    Taxas públicas, emolumentos e despesas
-                    de terceiros, quando aplicáveis, serão
-                    informados na proposta comercial.
-
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- ==============================================
-             09. SIMULADOR DE HONORARIOS
-             ============================================== -->
-
-        <section
-            id="honorarios"
-            class="cc-section cc-honorarios"
-            aria-labelledby="titulo-honorarios"
-        >
-
-            <header class="cc-section-header">
-
-                <span class="cc-eyebrow">
-
-                    CONTABILIDADE RECORRENTE
-
-                </span>
-
-                <h2 id="titulo-honorarios">
-
-                    Simule seus honorários mensais
-
-                </h2>
-
-                <p>
-
-                    Obtenha uma estimativa de honorários
-                    considerando as características
-                    da sua empresa.
-
-                </p>
-
-            </header>
-
-            <!-- ==========================================
-                 TABELAS ANUAIS DE HONORARIOS
-
-                 Atualmente:
-                 Dados fornecidos por precos.js.
-
-                 Futuramente:
-                 Tabela publicada pelo administrador.
-
-                 A tabela comercial vigente nao deve
-                 alterar contratos anteriores.
-
-                 O reajuste contratual depende das
-                 condicoes aceitas pelo cliente.
-                 ========================================== -->
-
-            <div
-                id="informacao-tabela-honorarios"
-                class="cc-tabela-informacao"
-                hidden
-            >
-
-                <span id="versao-tabela-honorarios"></span>
-
-                <span id="vigencia-tabela-honorarios"></span>
-
-            </div>
-
-            <div class="cc-simulador">
-
-                <fieldset class="cc-simulador-campos">
-
-                    <legend>
-
-                        Informações da empresa
-
-                    </legend>
-
-                    <div class="cc-form-grid">
-
-                        <div class="cc-field">
-
-                            <label for="regime">
-
-                                Regime tributário
-
-                            </label>
-
-                            <select
-                                id="regime"
-                                name="regime"
-                                aria-describedby="ajuda-regime"
-                                required
-                            >
-
-                                <option value="">
-
-                                    Selecione
-
-                                </option>
-
-                            </select>
-
-                            <small id="ajuda-regime">
-
-                                Informe o regime atual
-                                ou pretendido.
-
-                            </small>
-
-                        </div>
-
-                        <div class="cc-field">
-
-                            <label for="faixa">
-
-                                Faturamento anual
-
-                            </label>
-
-                            <select
-                                id="faixa"
-                                name="faixa"
-                                aria-describedby="ajuda-faixa"
-                                required
-                            >
-
-                                <option value="">
-
-                                    Selecione
-
-                                </option>
-
-                            </select>
-
-                            <small id="ajuda-faixa">
-
-                                Selecione a faixa
-                                comercial correspondente.
-
-                            </small>
-
-                        </div>
-
-                        <div class="cc-field">
-
-                            <label for="setor">
-
-                                Setor econômico
-
-                            </label>
-
-                            <select
-                                id="setor"
-                                name="setor"
-                                aria-describedby="ajuda-setor"
-                                required
-                            >
-
-                                <option value="">
-
-                                    Selecione
-
-                                </option>
-
-                            </select>
-
-                            <small id="ajuda-setor">
-
-                                Informe a atividade
-                                predominante da empresa.
-
-                            </small>
-
-                        </div>
-
-                        <div class="cc-field">
-
-                            <label for="vinculos">
-
-                                Quantidade de vínculos
-
-                            </label>
-
-                            <input
-                                type="number"
-                                id="vinculos"
-                                name="vinculos"
-                                min="0"
-                                max="10000"
-                                step="1"
-                                value="0"
-                                inputmode="numeric"
-                                aria-describedby="ajuda-vinculos"
-                                required
-                            >
-
-                            <small id="ajuda-vinculos">
-
-                                Informe os vínculos que
-                                demandam processamento
-                                de folha ou rotinas
-                                de departamento pessoal.
-
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                </fieldset>
-
-                <!-- ======================================
-                     RESULTADO DA SIMULACAO
-                     ====================================== -->
-
-                <div class="cc-estimativa-box">
-
-                    <span class="cc-estimativa-label">
-
-                        Estimativa de honorários
-
+                    <span>
+                        Gestão administrativa
                     </span>
-
-                    <div
-                        id="estimativa"
-                        class="cc-estimativa-valor"
-                        role="status"
-                        aria-live="polite"
-                        aria-atomic="true"
-                    >
-
-                        Informe os dados para calcular
-                        os honorários.
-
-                    </div>
-
-                    <p>
-
-                        A estimativa será analisada pelo
-                        escritório antes da formalização
-                        da proposta e do contrato.
-
-                    </p>
-
-                    <button
-                        type="button"
-                        id="mensal"
-                        class="cc-btn cc-btn-primary"
-                        disabled
-                    >
-
-                        Adicionar contabilidade mensal
-
-                    </button>
 
                 </div>
 
             </div>
 
-            <aside class="cc-aviso-comercial">
 
-                <h3>
-
-                    Precisa de uma proposta personalizada?
-
-                </h3>
-
-                <p>
-
-                    Empresas com características especiais,
-                    faturamento fora das faixas disponíveis
-                    ou operações de maior complexidade
-                    poderão solicitar uma avaliação
-                    individualizada.
-
-                </p>
-
-                <a
-                    href="https://wa.me/5569993842735"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="cc-link"
-                >
-
-                    Solicitar atendimento personalizado
-
-                </a>
-
-            </aside>
-
-        </section>
-
-        <!-- ==============================================
-             10. CARRINHO DE SERVICOS
-             ============================================== -->
-
-        <section
-            id="meu-carrinho"
-            class="cc-section cc-carrinho-section"
-            aria-labelledby="titulo-carrinho"
-        >
-
-            <header class="cc-section-header">
-
-                <span class="cc-eyebrow">
-
-                    SUA SELEÇÃO
-
-                </span>
-
-                <h2 id="titulo-carrinho">
-
-                    Meu carrinho
-
-                </h2>
-
-                <p>
-
-                    Confira os serviços selecionados
-                    antes de prosseguir.
-
-                    Sua seleção será salva automaticamente
-                    neste navegador, quando o armazenamento
-                    estiver disponível.
-
-                </p>
-
-            </header>
+            <!-- Ambiente operacional -->
 
             <div
-                id="status-carrinho"
-                class="cc-status-carrinho"
-                role="status"
-                aria-live="polite"
-                aria-atomic="true"
-            >
+                id="ambiente-menu"
+                class="sidebar-ambiente">
 
-                Preparando seu carrinho...
+                <span class="ambiente-indicador"
+                      aria-hidden="true">
+                </span>
+
+                Homologação
 
             </div>
 
-            <div class="cc-carrinho-layout">
 
-                <!-- ======================================
-                     ITENS SELECIONADOS
-                     ====================================== -->
+            <!-- ========================================
+                 06. NAVEGACAO PRINCIPAL
+                 ======================================== -->
 
-                <div class="cc-carrinho-conteudo">
+            <nav
+                class="menu-navegacao"
+                aria-label="Módulos administrativos">
 
-                    <h3>
+                <p class="menu-grupo-titulo">
 
-                        Serviços selecionados
+                    ESCRITÓRIO
 
-                    </h3>
+                </p>
 
-                    <div
-                        id="carrinho"
-                        class="cc-carrinho-lista"
-                        aria-label="Serviços adicionados"
-                    >
 
-                        <p>
+                <!-- Dashboard -->
 
-                            Nenhum serviço selecionado.
+                <button
+                    type="button"
+                    class="menu-item ativo"
+                    data-pagina="dashboard"
+                    aria-current="page">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <rect x="3" y="3"
+                              width="7" height="7"
+                              rx="1"/>
+
+                        <rect x="14" y="3"
+                              width="7" height="7"
+                              rx="1"/>
+
+                        <rect x="3" y="14"
+                              width="7" height="7"
+                              rx="1"/>
+
+                        <rect x="14" y="14"
+                              width="7" height="7"
+                              rx="1"/>
+
+                    </svg>
+
+                    <span>Visão geral</span>
+
+                </button>
+
+
+                <!-- Solicitacoes -->
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-pagina="solicitacoes">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <rect x="5" y="4"
+                              width="14" height="17"
+                              rx="2"/>
+
+                        <path d="M9 4 V2 H15 V4
+                                 M8 10 H16
+                                 M8 14 H16
+                                 M8 18 H13"/>
+
+                    </svg>
+
+                    <span>Solicitações</span>
+
+                </button>
+
+
+                <!-- Clientes -->
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-pagina="clientes">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <circle cx="9" cy="7" r="4"/>
+
+                        <path d="M2 21 V18
+                                 A7 7 0 0 1 16 18
+                                 V21
+                                 M17 3
+                                 A4 4 0 0 1 17 11
+                                 M19 14
+                                 A6 6 0 0 1 22 19
+                                 V21"/>
+
+                    </svg>
+
+                    <span>Clientes</span>
+
+                </button>
+
+
+                <!-- ====================================
+                     07. GESTAO FINANCEIRA
+                     ==================================== -->
+
+                <p class="menu-grupo-titulo">
+
+                    FINANCEIRO
+
+                </p>
+
+
+                <!-- Financeiro -->
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-pagina="financeiro">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <rect x="2" y="5"
+                              width="20" height="14"
+                              rx="2"/>
+
+                        <path d="M2 10 H22
+                                 M6 15 H10"/>
+
+                    </svg>
+
+                    <span>Financeiro</span>
+
+                </button>
+
+
+                <!-- Pagamentos Pix -->
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-pagina="pix">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <path d="M12 2 L22 12
+                                 L12 22 L2 12 Z"/>
+
+                        <path d="M6 8 L10 12
+                                 Q12 14 14 12
+                                 L18 8
+                                 M6 16 L10 12
+                                 M14 12 L18 16"/>
+
+                    </svg>
+
+                    <span>Pagamentos Pix</span>
+
+                </button>
+
+
+                <!-- Cancelamentos -->
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-pagina="cancelamentos">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+
+                        <path d="M8 8 L16 16
+                                 M16 8 L8 16"/>
+
+                    </svg>
+
+                    <span>Cancelamentos</span>
+
+                    <span class="menu-item-indicador">
+
+                        Em preparação
+
+                    </span>
+
+                </button>
+
+
+                <!-- Estornos -->
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-pagina="estornos">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <path d="M9 5 L3 11 L9 17
+                                 M3 11 H15
+                                 A6 6 0 0 1 15 23"
+                              transform="translate(0 -2)"/>
+
+                    </svg>
+
+                    <span>Estornos</span>
+
+                    <span class="menu-item-indicador">
+
+                        Em preparação
+
+                    </span>
+
+                </button>
+
+
+                <!-- ====================================
+                     08. GESTAO OPERACIONAL
+                     ==================================== -->
+
+                <p class="menu-grupo-titulo">
+
+                    OPERAÇÃO
+
+                </p>
+
+
+                <!-- Servicos -->
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-pagina="servicos">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <rect x="3" y="7"
+                              width="18" height="14"
+                              rx="2"/>
+
+                        <path d="M8 7 V3 H16 V7
+                                 M3 12 H21
+                                 M10 12 V15 H14 V12"/>
+
+                    </svg>
+
+                    <span>Serviços</span>
+
+                </button>
+
+
+                <!-- Configuracoes -->
+
+                <button
+                    type="button"
+                    class="menu-item"
+                    data-pagina="configuracoes">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <path d="M4 5 H20
+                                 M4 12 H20
+                                 M4 19 H20"/>
+
+                        <circle cx="8" cy="5" r="2"
+                                fill="currentColor"/>
+
+                        <circle cx="16" cy="12" r="2"
+                                fill="currentColor"/>
+
+                        <circle cx="10" cy="19" r="2"
+                                fill="currentColor"/>
+
+                    </svg>
+
+                    <span>Configurações</span>
+
+                </button>
+
+            </nav>
+
+
+            <!-- Rodape do menu -->
+
+            <div class="sidebar-rodape">
+
+                <div class="sidebar-seguranca">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <path d="M12 2 L21 6 V12
+                                 C21 17 16 21 12 22
+                                 C8 21 3 17 3 12 V6 Z"/>
+
+                        <path d="M8 12 L11 15 L16 9"/>
+
+                    </svg>
+
+                    <span>
+
+                        Acesso restrito
+
+                    </span>
+
+                </div>
+
+                <p>
+                    CRC RO-011266/O-5
+                </p>
+
+                <span class="sidebar-versao">
+
+                    Painel V1.1.0
+
+                </span>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ============================================
+             09. AREA PRINCIPAL
+             ============================================ -->
+
+        <div class="admin-principal">
+
+            <!-- ========================================
+                 10. CABECALHO ADMINISTRATIVO
+                 ======================================== -->
+
+            <header class="admin-header topbar">
+
+                <div class="topbar-esquerda">
+
+                    <button
+                        type="button"
+                        id="alternar-menu"
+                        class="alternar-menu"
+                        aria-label="Abrir menu administrativo"
+                        aria-controls="menu-lateral"
+                        aria-expanded="false">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true">
+
+                            <path d="M4 6 H20
+                                     M4 12 H20
+                                     M4 18 H20"/>
+
+                        </svg>
+
+                    </button>
+
+                    <div class="topbar-identidade">
+
+                        <strong>
+
+                            Painel administrativo
+
+                        </strong>
+
+                        <span>
+
+                            Casa Contábil
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Administrador autenticado -->
+
+                <div class="topbar-direita">
+
+                    <div class="administrador-perfil">
+
+                        <div
+                            class="administrador-avatar"
+                            aria-hidden="true">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="22"
+                                height="22"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7">
+
+                                <circle cx="12" cy="8" r="4"/>
+
+                                <path d="M4 22 V19
+                                         A8 8 0 0 1 20 19
+                                         V22"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="administrador-dados">
+
+                            <strong
+                                id="nome-administrador">
+
+                                Administrador
+
+                            </strong>
+
+                            <span
+                                id="status-sessao"
+                                class="status-sessao"
+                                role="status"
+                                aria-live="polite">
+
+                                Aguardando autorização
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Encerrar sessao -->
+
+                    <button
+                        type="button"
+                        id="botao-sair"
+                        class="botao-sair"
+                        disabled>
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="18"
+                            height="18"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            aria-hidden="true">
+
+                            <path d="M10 3 H4 V21 H10
+                                     M8 12 H22
+                                     M17 7 L22 12 L17 17"/>
+
+                        </svg>
+
+                        <span>Sair</span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ========================================
+                 11. CONTEUDO ADMINISTRATIVO
+                 ======================================== -->
+
+            <main
+                id="conteudo-principal"
+                class="admin-conteudo conteudo"
+                tabindex="-1">
+
+
+                <!-- Titulo da pagina -->
+
+                <section class="pagina-cabecalho">
+
+                    <div class="pagina-identificacao">
+
+                        <p class="pagina-eyebrow">
+
+                            GESTÃO DO ESCRITÓRIO
+
+                        </p>
+
+                        <h1 id="titulo-pagina">
+
+                            Visão geral
+
+                        </h1>
+
+                        <p id="subtitulo-pagina">
+
+                            Acompanhamento do escritório
 
                         </p>
 
                     </div>
 
-                    <div class="cc-carrinho-acoes">
 
-                        <a
-                            href="#servicos"
-                            class="cc-btn cc-btn-secondary"
-                        >
+                    <!-- Atualizacao dos registros -->
 
-                            Continuar selecionando
-
-                        </a>
+                    <div class="pagina-acoes">
 
                         <button
                             type="button"
-                            id="limpar-carrinho"
-                            class="cc-btn cc-btn-remover"
-                            disabled
-                        >
+                            id="botao-atualizar"
+                            class="botao-primario botao-atualizar"
+                            disabled>
 
-                            Limpar carrinho
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                aria-hidden="true">
+
+                                <path d="M20 10
+                                         A8 8 0 0 0 6 5
+                                         L3 8
+                                         M3 3 V8 H8
+                                         M4 14
+                                         A8 8 0 0 0 18 19
+                                         L21 16
+                                         M16 16 H21 V21"/>
+
+                            </svg>
+
+                            Atualizar dados
 
                         </button>
 
+                        <span
+                            id="ultima-atualizacao"
+                            class="ultima-atualizacao">
+
+                            Nenhuma consulta realizada
+
+                        </span>
+
                     </div>
 
-                </div>
+                </section>
 
-                <!-- ======================================
-                     RESUMO FINANCEIRO
-                     ====================================== -->
 
-                <aside
-                    class="cc-carrinho-resumo"
-                    aria-labelledby="titulo-resumo"
-                >
+                <!-- ====================================
+                     12. AVISO DE AMBIENTE
+                     ==================================== -->
 
-                    <h3 id="titulo-resumo">
-
-                        Resumo da seleção
-
-                    </h3>
+                <section
+                    id="aviso-ambiente"
+                    class="aviso-ambiente"
+                    role="status">
 
                     <div
-                        id="total"
-                        class="cc-total"
-                        aria-live="polite"
-                        aria-atomic="true"
-                    >
+                        class="aviso-ambiente-icone"
+                        aria-hidden="true">
 
-                        <p>
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8">
 
-                            Total de referência: R$ 0,00
+                            <path d="M12 3 L22 21 H2 Z"/>
+
+                            <path d="M12 9 V14
+                                     M12 17 V18"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="aviso-ambiente-conteudo">
+
+                        <strong id="ambiente-titulo">
+
+                            Ambiente de homologação
+
+                        </strong>
+
+                        <p id="ambiente-descricao">
+
+                            Os registros financeiros deste
+                            painel são destinados a testes.
+                            Não representam faturamento,
+                            saldo bancário ou receita real.
 
                         </p>
 
                     </div>
 
-                    <p class="cc-resumo-observacao">
+                </section>
 
-                        A inclusão de serviços no carrinho
-                        não constitui uma contratação
-                        definitiva nem uma obrigação
-                        financeira.
 
-                    </p>
+                <!-- ====================================
+                     13. MENSAGENS ADMINISTRATIVAS
+                     ==================================== -->
 
-                </aside>
-
-            </div>
-
-            <!-- ==========================================
-                 CUPONS E DESCONTOS
-
-                 INTEGRACAO FUTURA COM PRECIFICACAO.
-
-                 O campo permanecera oculto e desabilitado
-                 ate que o servidor possa validar:
-
-                 - Vigencia.
-                 - Elegibilidade.
-                 - Limite de utilizacao.
-                 - Acumulacao.
-                 - Valor minimo.
-                 - Margem comercial.
-                 - Identidade do cliente.
-                 - Preco oficial.
-                 ========================================== -->
-
-            <div
-                id="area-cupom"
-                class="cc-cupom"
-                hidden
-            >
-
-                <label for="codigo-cupom">
-
-                    Código de condição comercial
-
-                </label>
-
-                <div class="cc-cupom-controles">
-
-                    <input
-                        type="text"
-                        id="codigo-cupom"
-                        name="codigo-cupom"
-                        maxlength="40"
-                        autocomplete="off"
-                        spellcheck="false"
-                        disabled
-                    >
-
-                    <button
-                        type="button"
-                        id="aplicar-cupom"
-                        class="cc-btn cc-btn-secondary"
-                        disabled
-                    >
-
-                        Aplicar
-
-                    </button>
+                <div
+                    id="mensagem"
+                    class="mensagem admin-mensagem"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    hidden>
 
                 </div>
 
-                <div
-                    id="status-cupom"
-                    role="status"
-                    aria-live="polite"
-                ></div>
 
-            </div>
+                <!-- ====================================
+                     14. DASHBOARD
+                     ==================================== -->
 
-        </section>
+                <section
+                    id="pagina-dashboard"
+                    class="pagina-dashboard"
+                    aria-label="Visão geral do escritório"
+                    hidden>
 
-        <!-- ==============================================
-             11. COMO FUNCIONA A CONTRATACAO
-             ============================================== -->
 
-        <section
-            id="como-funciona"
-            class="cc-section"
-            aria-labelledby="titulo-como-funciona"
-        >
+                    <!-- Indicadores comerciais -->
 
-            <header class="cc-section-header">
+                    <div class="secao-cabecalho">
 
-                <h2 id="titulo-como-funciona">
+                        <h2>
 
-                    Como funciona a contratação?
+                            Indicadores comerciais
 
-                </h2>
-
-                <p>
-
-                    Conheça as etapas do atendimento.
-
-                </p>
-
-            </header>
-
-            <ol class="cc-etapas">
-
-                <li class="cc-etapa">
-
-                    <span
-                        class="cc-etapa-numero"
-                        aria-hidden="true"
-                    >
-
-                        01
-
-                    </span>
-
-                    <div>
-
-                        <h3>
-
-                            Escolha dos serviços
-
-                        </h3>
+                        </h2>
 
                         <p>
 
-                            Selecione os serviços
-                            ou simule seus honorários.
+                            Acompanhamento das solicitações
+                            e dos clientes registrados.
 
                         </p>
 
                     </div>
 
-                </li>
+                    <div class="indicadores-grid cards-grid">
 
-                <li class="cc-etapa">
 
-                    <span
-                        class="cc-etapa-numero"
-                        aria-hidden="true"
-                    >
+                        <!-- Total de clientes -->
 
-                        02
+                        <article class="indicador-card card">
 
-                    </span>
+                            <div class="indicador-cabecalho">
 
-                    <div>
+                                <h3>Clientes registrados</h3>
 
-                        <h3>
+                                <span
+                                    class="indicador-icone"
+                                    aria-hidden="true">
 
-                            Identificação
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="22"
+                                        height="22"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7">
 
-                        </h3>
+                                        <circle cx="12"
+                                                cy="7"
+                                                r="4"/>
+
+                                        <path d="M4 22 V19
+                                                 A8 8 0 0 1 20 19
+                                                 V22"/>
+
+                                    </svg>
+
+                                </span>
+
+                            </div>
+
+                            <strong
+                                id="total-clientes"
+                                class="indicador-valor">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Total de registros na base.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Total de solicitacoes -->
+
+                        <article class="indicador-card card">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Total de solicitações</h3>
+
+                                <span
+                                    class="indicador-icone"
+                                    aria-hidden="true">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="22"
+                                        height="22"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7">
+
+                                        <rect x="5" y="3"
+                                              width="14"
+                                              height="18"
+                                              rx="2"/>
+
+                                        <path d="M8 8 H16
+                                                 M8 12 H16
+                                                 M8 16 H13"/>
+
+                                    </svg>
+
+                                </span>
+
+                            </div>
+
+                            <strong
+                                id="total-solicitacoes"
+                                class="indicador-valor">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Solicitações registradas.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Solicitacoes recebidas -->
+
+                        <article class="indicador-card card">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Solicitações recebidas</h3>
+
+                            </div>
+
+                            <strong
+                                id="solicitacoes-recebidas"
+                                class="indicador-valor">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Registros na situação recebido.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Solicitacoes em analise -->
+
+                        <article class="indicador-card card">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Em análise</h3>
+
+                            </div>
+
+                            <strong
+                                id="solicitacoes-analise"
+                                class="indicador-valor">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Solicitações em avaliação.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Solicitacoes contratadas -->
+
+                        <article class="indicador-card card">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Serviços contratados</h3>
+
+                            </div>
+
+                            <strong
+                                id="solicitacoes-contratadas"
+                                class="indicador-valor">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Solicitações com situação
+                                contratado.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Taxa de conversao futura -->
+
+                        <article class="indicador-card card">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Taxa de conversão</h3>
+
+                            </div>
+
+                            <strong
+                                id="taxa-conversao"
+                                class="indicador-valor"
+                                data-status="indisponivel">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Aguardando integração
+                                do indicador comercial.
+
+                            </p>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =================================
+                         15. INDICADORES FINANCEIROS
+                         ================================= -->
+
+                    <div class="secao-cabecalho">
+
+                        <h2>
+
+                            Acompanhamento financeiro
+
+                        </h2>
 
                         <p>
 
-                            Informe e confira os dados
-                            necessários ao atendimento.
+                            Indicadores de homologação
+                            e controles futuros de produção.
 
                         </p>
 
                     </div>
 
-                </li>
+                    <div class="indicadores-grid cards-grid">
 
-                <li class="cc-etapa">
 
-                    <span
-                        class="cc-etapa-numero"
-                        aria-hidden="true"
-                    >
+                        <!-- Pagamentos confirmados -->
 
-                        03
+                        <article
+                            class="indicador-card card indicador-financeiro">
 
-                    </span>
+                            <div class="indicador-cabecalho">
 
-                    <div>
+                                <h3>Pagamentos confirmados</h3>
 
-                        <h3>
+                                <span class="indicador-ambiente">
 
-                            Validação comercial
+                                    Teste
 
-                        </h3>
+                                </span>
+
+                            </div>
+
+                            <strong
+                                id="pagamentos-confirmados"
+                                class="indicador-valor">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Quantidade de pagamentos
+                                confirmados em homologação.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Pagamentos pendentes -->
+
+                        <article
+                            class="indicador-card card indicador-financeiro">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Pagamentos pendentes</h3>
+
+                                <span class="indicador-ambiente">
+
+                                    Teste
+
+                                </span>
+
+                            </div>
+
+                            <strong
+                                id="pagamentos-pendentes"
+                                class="indicador-valor">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Quantidade de pagamentos
+                                aguardando confirmação.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Pagamentos Pix -->
+
+                        <article class="indicador-card card">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Pagamentos Pix</h3>
+
+                            </div>
+
+                            <strong
+                                id="pagamentos-pix"
+                                class="indicador-valor"
+                                data-status="indisponivel">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Total consolidado ainda
+                                não disponibilizado pela API.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Receita real -->
+
+                        <article class="indicador-card card">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Receita real</h3>
+
+                            </div>
+
+                            <strong
+                                id="receita-real"
+                                class="indicador-valor"
+                                data-status="indisponivel">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Integração financeira
+                                de produção indisponível.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Cancelamentos -->
+
+                        <article class="indicador-card card">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Cancelamentos solicitados</h3>
+
+                            </div>
+
+                            <strong
+                                id="cancelamentos-pendentes"
+                                class="indicador-valor"
+                                data-status="indisponivel">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Aguardando integração
+                                do módulo de cancelamento.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- Estornos -->
+
+                        <article class="indicador-card card">
+
+                            <div class="indicador-cabecalho">
+
+                                <h3>Estornos em andamento</h3>
+
+                            </div>
+
+                            <strong
+                                id="estornos-pendentes"
+                                class="indicador-valor"
+                                data-status="indisponivel">
+
+                                —
+
+                            </strong>
+
+                            <p class="indicador-descricao">
+
+                                Aguardando integração
+                                do módulo de devoluções.
+
+                            </p>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- =================================
+                         16. SOLICITACOES RECENTES
+                         ================================= -->
+
+                    <article class="admin-card card">
+
+                        <div class="card-cabecalho">
+
+                            <div>
+
+                                <h2>
+
+                                    Solicitações recentes
+
+                                </h2>
+
+                                <p>
+
+                                    Últimos registros
+                                    disponibilizados pelo servidor.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="tabela-container"
+                            role="region"
+                            aria-label="Tabela de solicitações recentes"
+                            tabindex="0">
+
+                            <table class="tabela-admin">
+
+                                <caption class="sr-only">
+
+                                    Solicitações recentes
+                                    do escritório.
+
+                                </caption>
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th scope="col">
+                                            Protocolo
+                                        </th>
+
+                                        <th scope="col">
+                                            Perfil
+                                        </th>
+
+                                        <th scope="col">
+                                            Situação
+                                        </th>
+
+                                        <th scope="col">
+                                            Valor avulso
+                                        </th>
+
+                                        <th scope="col">
+                                            Recebimento
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="tabela-recentes">
+
+                                    <tr>
+
+                                        <td
+                                            colspan="5"
+                                            class="tabela-mensagem">
+
+                                            Aguardando consulta
+                                            administrativa.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =================================
+                         17. CONTROLE OPERACIONAL
+                         ================================= -->
+
+                    <article
+                        class="admin-card card controle-operacional">
+
+                        <div class="card-cabecalho">
+
+                            <div>
+
+                                <h2>
+
+                                    Fluxo operacional
+
+                                </h2>
+
+                                <p>
+
+                                    Etapas de atendimento
+                                    da Casa Contábil.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <ol class="fluxo-operacional">
+
+                            <li>
+
+                                <span class="fluxo-numero">
+                                    01
+                                </span>
+
+                                <div>
+
+                                    <strong>
+
+                                        Solicitação
+
+                                    </strong>
+
+                                    <p>
+
+                                        Recebimento do pedido
+                                        pelo atendimento online.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                            <li>
+
+                                <span class="fluxo-numero">
+                                    02
+                                </span>
+
+                                <div>
+
+                                    <strong>
+
+                                        Análise profissional
+
+                                    </strong>
+
+                                    <p>
+
+                                        Validação do escopo,
+                                        dos documentos e
+                                        das condições comerciais.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                            <li>
+
+                                <span class="fluxo-numero">
+                                    03
+                                </span>
+
+                                <div>
+
+                                    <strong>
+
+                                        Formalização e pagamento
+
+                                    </strong>
+
+                                    <p>
+
+                                        Aceite das condições
+                                        e confirmação financeira,
+                                        quando aplicável.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                            <li>
+
+                                <span class="fluxo-numero">
+                                    04
+                                </span>
+
+                                <div>
+
+                                    <strong>
+
+                                        Execução do serviço
+
+                                    </strong>
+
+                                    <p>
+
+                                        Realização do serviço
+                                        conforme escopo contratado.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                            <li>
+
+                                <span class="fluxo-numero">
+                                    05
+                                </span>
+
+                                <div>
+
+                                    <strong>
+
+                                        Entrega e encerramento
+
+                                    </strong>
+
+                                    <p>
+
+                                        Entrega dos documentos
+                                        e conclusão do atendimento.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                        </ol>
+
+                        <p class="controle-operacional-aviso">
+
+                            Fluxo de referência.
+                            A atualização operacional
+                            dos serviços pelo painel
+                            ainda não está integrada.
+
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ====================================
+                     18. PAGINA DE LISTAGEM GENERICA
+
+                     Utilizada para:
+
+                     - Solicitacoes.
+                     - Clientes.
+                     - Financeiro.
+                     - Pagamentos Pix.
+                     ==================================== -->
+
+                <section
+                    id="pagina-listagem"
+                    class="pagina-listagem"
+                    aria-labelledby="titulo-listagem"
+                    hidden>
+
+                    <article class="admin-card card">
+
+                        <div class="card-cabecalho">
+
+                            <div>
+
+                                <h2 id="titulo-listagem">
+
+                                    Registros administrativos
+
+                                </h2>
+
+                                <p id="descricao-listagem">
+
+                                    Consulta dos registros
+                                    disponibilizados pelo servidor.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================
+                             19. PESQUISA
+                             ================================= -->
+
+                        <div class="listagem-ferramentas">
+
+                            <div class="campo-pesquisa">
+
+                                <label for="pesquisa">
+
+                                    Pesquisar registros
+
+                                </label>
+
+                                <div class="pesquisa-input">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="20"
+                                        height="20"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        aria-hidden="true">
+
+                                        <circle
+                                            cx="10"
+                                            cy="10"
+                                            r="6"/>
+
+                                        <path d="M15 15 L21 21"/>
+
+                                    </svg>
+
+                                    <input
+                                        type="search"
+                                        id="pesquisa"
+                                        name="pesquisa"
+                                        placeholder="Pesquisar nesta página"
+                                        autocomplete="off"
+                                        maxlength="120"
+                                        aria-describedby="aviso-pesquisa"
+                                        disabled>
+
+                                </div>
+
+                            </div>
+
+                            <div class="listagem-total">
+
+                                <span>
+
+                                    Registros
+
+                                </span>
+
+                                <strong
+                                    id="total-registros"
+                                    aria-live="polite">
+
+                                    —
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <p
+                            id="aviso-pesquisa"
+                            class="aviso-pesquisa">
+
+                            A pesquisa considera somente
+                            os registros da página atual.
+
+                        </p>
+
+
+                        <!-- =================================
+                             20. TABELA DINAMICA
+                             ================================= -->
+
+                        <div
+                            class="tabela-container"
+                            role="region"
+                            aria-label="Registros administrativos"
+                            tabindex="0">
+
+                            <table class="tabela-admin">
+
+                                <caption class="sr-only">
+
+                                    Registros administrativos
+                                    da página selecionada.
+
+                                </caption>
+
+                                <thead id="cabecalho-tabela">
+
+                                    <tr>
+
+                                        <th scope="col">
+
+                                            Registro
+
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="corpo-tabela">
+
+                                    <tr>
+
+                                        <td class="tabela-mensagem">
+
+                                            Aguardando consulta
+                                            ao servidor.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <!-- =================================
+                             21. PAGINACAO
+                             ================================= -->
+
+                        <div
+                            class="paginacao"
+                            role="navigation"
+                            aria-label="Paginação dos registros">
+
+                            <button
+                                type="button"
+                                id="pagina-anterior"
+                                class="botao-secundario"
+                                aria-label="Consultar página anterior"
+                                disabled>
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    width="16"
+                                    height="16"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    aria-hidden="true">
+
+                                    <path d="M15 5 L8 12 L15 19"/>
+
+                                </svg>
+
+                                Anterior
+
+                            </button>
+
+                            <span
+                                id="informacao-pagina"
+                                class="informacao-pagina"
+                                aria-live="polite">
+
+                                Página —
+
+                            </span>
+
+                            <button
+                                type="button"
+                                id="proxima-pagina"
+                                class="botao-secundario"
+                                aria-label="Consultar próxima página"
+                                disabled>
+
+                                Próxima
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    width="16"
+                                    height="16"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    aria-hidden="true">
+
+                                    <path d="M9 5 L16 12 L9 19"/>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ====================================
+                     22. MODULOS INDISPONIVEIS
+
+                     Estrutura reutilizavel para modulos
+                     ainda nao integrados ao servidor.
+
+                     Nenhuma operacao financeira ou
+                     cadastral deve ser simulada.
+                     ==================================== -->
+
+                <section
+                    id="pagina-indisponivel"
+                    class="pagina-indisponivel"
+                    aria-labelledby="titulo-indisponivel"
+                    hidden>
+
+                    <article
+                        class="admin-card card modulo-indisponivel">
+
+                        <div
+                            class="modulo-indisponivel-icone"
+                            aria-hidden="true">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="48"
+                                height="48"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5">
+
+                                <rect
+                                    x="4"
+                                    y="10"
+                                    width="16"
+                                    height="12"
+                                    rx="2"/>
+
+                                <path d="M8 10 V6
+                                         A4 4 0 0 1 16 6
+                                         V10"/>
+
+                                <circle
+                                    cx="12"
+                                    cy="16"
+                                    r="1"/>
+
+                            </svg>
+
+                        </div>
+
+                        <span class="modulo-status">
+
+                            INTEGRAÇÃO PENDENTE
+
+                        </span>
+
+                        <h2 id="titulo-indisponivel">
+
+                            Módulo em preparação
+
+                        </h2>
+
+                        <p id="descricao-indisponivel">
+
+                            Este módulo ainda não possui
+                            integração administrativa
+                            disponível no servidor.
+
+                        </p>
+
+                        <p
+                            id="mensagem-indisponivel"
+                            class="modulo-indisponivel-aviso">
+
+                            Nenhuma alteração será realizada
+                            nos registros do escritório.
+
+                        </p>
+
+                        <button
+                            type="button"
+                            id="botao-voltar-dashboard"
+                            class="botao-primario">
+
+                            Voltar à visão geral
+
+                        </button>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ====================================
+                     23. CONTROLE DE CANCELAMENTOS
+                     E ESTORNOS
+
+                     Orientacao operacional.
+
+                     Nao representa uma funcionalidade
+                     de processamento de devolucoes.
+                     ==================================== -->
+
+                <section
+                    id="orientacao-estornos"
+                    class="admin-card card orientacao-estornos"
+                    hidden>
+
+                    <div class="card-cabecalho">
+
+                        <div>
+
+                            <h2>
+
+                                Política de cancelamento
+                                e devolução
+
+                            </h2>
+
+                            <p>
+
+                                Orientações para análise
+                                administrativa.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="orientacao-estornos-conteudo">
 
                         <p>
 
-                            Os serviços serão avaliados
-                            conforme suas condições,
-                            escopo e necessidade de
-                            análise profissional.
+                            Nas contratações em que se aplica
+                            o direito de arrependimento,
+                            o consumidor poderá desistir
+                            no prazo legal de sete dias,
+                            conforme o artigo 49 do Código
+                            de Defesa do Consumidor.
+
+                        </p>
+
+                        <ol class="orientacao-lista">
+
+                            <li>
+
+                                Registrar o recebimento
+                                da solicitação do cliente.
+
+                            </li>
+
+                            <li>
+
+                                Identificar a contratação
+                                e o pagamento correspondente.
+
+                            </li>
+
+                            <li>
+
+                                Verificar a titularidade
+                                e as condições aplicáveis.
+
+                            </li>
+
+                            <li>
+
+                                Analisar o prazo legal
+                                e o direito à devolução.
+
+                            </li>
+
+                            <li>
+
+                                Processar a devolução
+                                pelo provedor original,
+                                quando devida.
+
+                            </li>
+
+                            <li>
+
+                                Confirmar a devolução
+                                junto ao provedor.
+
+                            </li>
+
+                            <li>
+
+                                Comunicar o cliente
+                                e preservar o histórico
+                                da operação.
+
+                            </li>
+
+                        </ol>
+
+                        <div class="aviso-operacional">
+
+                            <strong>
+
+                                Processamento indisponível
+
+                            </strong>
+
+                            <p>
+
+                                O painel ainda não permite
+                                solicitar, aprovar ou executar
+                                devoluções financeiras.
+
+                                Não considere um estorno
+                                concluído sem confirmação
+                                efetiva do provedor.
+
+                            </p>
+
+                        </div>
+
+                        <a
+                            href="./termos.html"
+                            class="link-institucional">
+
+                            Consultar termos de contratação
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ====================================
+                     24. SEGURANCA E PRIVACIDADE
+                     ==================================== -->
+
+                <section
+                    class="admin-seguranca"
+                    aria-label="Orientações de segurança">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <path d="M12 2 L21 6 V12
+                                 C21 17 16 21 12 22
+                                 C8 21 3 17 3 12 V6 Z"/>
+
+                        <path d="M8 12 L11 15 L16 9"/>
+
+                    </svg>
+
+                    <div>
+
+                        <strong>
+
+                            Uso administrativo restrito
+
+                        </strong>
+
+                        <p>
+
+                            Preserve a confidencialidade
+                            dos registros, não compartilhe
+                            credenciais e encerre sua sessão
+                            ao concluir o atendimento.
 
                         </p>
 
                     </div>
 
-                </li>
+                </section>
 
-                <li class="cc-etapa">
+            </main>
 
-                    <span
-                        class="cc-etapa-numero"
-                        aria-hidden="true"
-                    >
 
-                        04
+            <!-- ========================================
+                 25. RODAPE ADMINISTRATIVO
+                 ======================================== -->
 
-                    </span>
+            <footer class="admin-footer">
 
-                    <div>
+                <div class="admin-footer-identidade">
 
-                        <h3>
+                    <strong>
 
-                            Formalização e pagamento
+                        Casa Contábil
 
-                        </h3>
-
-                        <p>
-
-                            A proposta, o contrato e as
-                            condições de pagamento serão
-                            disponibilizados conforme
-                            a modalidade do serviço.
-
-                        </p>
-
-                    </div>
-
-                </li>
-
-                <li class="cc-etapa">
-
-                    <span
-                        class="cc-etapa-numero"
-                        aria-hidden="true"
-                    >
-
-                        05
-
-                    </span>
-
-                    <div>
-
-                        <h3>
-
-                            Execução e acompanhamento
-
-                        </h3>
-
-                        <p>
-
-                            O escritório solicitará os
-                            documentos necessários e
-                            orientará sobre a execução
-                            do serviço contratado.
-
-                        </p>
-
-                    </div>
-
-                </li>
-
-            </ol>
-
-        </section>
-
-        <!-- ==============================================
-             12. DOCUMENTOS E SEGURANCA
-
-             Nao solicitar documentos nesta pagina.
-
-             O checklist sera gerado pelo servidor
-             e disponibilizado ao administrador.
-             ============================================== -->
-
-        <section
-            id="seguranca-documental"
-            class="cc-section cc-documentacao-info"
-            aria-labelledby="titulo-documentacao"
-        >
-
-            <header class="cc-section-header">
-
-                <h2 id="titulo-documentacao">
-
-                    Documentos e informações pessoais
-
-                </h2>
-
-            </header>
-
-            <p>
-
-                Não é necessário enviar documentos
-                durante a seleção dos serviços.
-
-                Após a análise da solicitação, a Casa
-                Contábil informará quais documentos
-                serão necessários e como encaminhá-los.
-
-            </p>
-
-            <p>
-
-                Nunca informe senhas bancárias,
-                códigos de autenticação ou dados
-                completos de cartão neste formulário.
-
-            </p>
-
-            <a
-                href="privacidade.html"
-                class="cc-link"
-            >
-
-                Consulte nossa política de privacidade
-
-            </a>
-
-        </section>
-
-        <!-- ==============================================
-             13. AREA DO CLIENTE
-
-             Manter a apresentacao das funcionalidades
-             futuras oculta ate sua implementacao.
-
-             O login existente continua disponivel
-             pelo cabecalho.
-             ============================================== -->
-
-        <section
-            id="area-cliente-info"
-            class="cc-section cc-area-cliente"
-            aria-labelledby="titulo-area-cliente"
-            hidden
-        >
-
-            <header class="cc-section-header">
-
-                <h2 id="titulo-area-cliente">
-
-                    Acompanhe tudo pela sua conta
-
-                </h2>
-
-                <p>
-
-                    Consulte seus serviços e documentos
-                    em um ambiente individualizado.
-
-                </p>
-
-            </header>
-
-            <div class="cc-grid cc-beneficios-cliente">
-
-                <article class="cc-card">
-
-                    <h3>
-
-                        Meus serviços
-
-                    </h3>
+                    </strong>
 
                     <p>
 
-                        Acompanhe solicitações,
-                        propostas e serviços contratados.
+                        Gestão • Contabilidade • Consultoria
 
                     </p>
-
-                </article>
-
-                <article class="cc-card">
-
-                    <h3>
-
-                        Meus pagamentos
-
-                    </h3>
 
                     <p>
 
-                        Consulte cobranças, vencimentos
-                        e pagamentos confirmados.
+                        CRC RO-011266/O-5 |
+                        Ji-Paraná — RO
 
                     </p>
 
-                </article>
+                </div>
 
-                <article class="cc-card">
+                <div class="admin-footer-links">
 
-                    <h3>
+                    <a href="./index.html">
 
-                        Recibos e notas fiscais
+                        Site institucional
 
-                    </h3>
+                    </a>
 
-                    <p>
+                    <a href="./termos.html">
 
-                        Acesse os documentos financeiros
-                        e fiscais efetivamente emitidos.
-
-                    </p>
-
-                </article>
-
-                <article class="cc-card">
-
-                    <h3>
-
-                        Contratos e documentos
-
-                    </h3>
-
-                    <p>
-
-                        Consulte contratos e encaminhe
-                        os documentos solicitados.
-
-                    </p>
-
-                </article>
-
-            </div>
-
-            <a
-                href="login.html"
-                class="cc-btn cc-btn-primary"
-            >
-
-                Acessar minha conta
-
-            </a>
-
-        </section>
-
-        <!-- ==============================================
-             14. FINALIZACAO
-             ============================================== -->
-
-        <section
-            id="finalizacao"
-            class="cc-section cc-finalizacao"
-            aria-labelledby="titulo-finalizacao"
-        >
-
-            <div class="cc-finalizacao-conteudo">
-
-                <span class="cc-eyebrow">
-
-                    PRÓXIMA ETAPA
-
-                </span>
-
-                <h2 id="titulo-finalizacao">
-
-                    Tudo pronto para continuar?
-
-                </h2>
-
-                <p>
-
-                    Prossiga para a identificação e
-                    revisão da sua solicitação.
-
-                    Você poderá conferir as informações
-                    antes de concluir o registro.
-
-                </p>
-
-                <div class="cc-finalizacao-acoes">
-
-                    <button
-                        type="button"
-                        id="continuar"
-                        class="cc-btn cc-btn-primary"
-                        aria-describedby="aviso-finalizacao"
-                        disabled
-                    >
-
-                        Continuar para contratação
-
-                    </button>
-
-                    <a
-                        href="#meu-carrinho"
-                        class="cc-btn cc-btn-secondary"
-                    >
-
-                        Revisar meu carrinho
+                        Termos de contratação
 
                     </a>
 
                 </div>
 
-                <p
-                    id="aviso-finalizacao"
-                    class="cc-finalizacao-aviso"
-                >
+                <div class="admin-footer-versao">
 
-                    Nenhum pagamento será realizado
-                    automaticamente ao clicar em continuar.
+                    <span>
 
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- ==============================================
-             15. DUVIDAS FREQUENTES
-             ============================================== -->
-
-        <section
-            id="duvidas"
-            class="cc-section cc-faq"
-            aria-labelledby="titulo-duvidas"
-        >
-
-            <header class="cc-section-header">
-
-                <h2 id="titulo-duvidas">
-
-                    Dúvidas frequentes
-
-                </h2>
-
-            </header>
-
-            <details class="cc-faq-item">
-
-                <summary>
-
-                    O valor apresentado é definitivo?
-
-                </summary>
-
-                <p>
-
-                    Os valores apresentados são referências
-                    comerciais. Dependendo do serviço,
-                    poderá ser necessária uma análise
-                    profissional para definição do
-                    orçamento definitivo.
-
-                </p>
-
-            </details>
-
-            <details class="cc-faq-item">
-
-                <summary>
-
-                    Preciso enviar documentos agora?
-
-                </summary>
-
-                <p>
-
-                    Não. O escritório informará os
-                    documentos necessários após
-                    avaliar sua solicitação.
-
-                </p>
-
-            </details>
-
-            <details class="cc-faq-item">
-
-                <summary>
-
-                    Adicionar um serviço gera uma cobrança?
-
-                </summary>
-
-                <p>
-
-                    Não. A inclusão de serviços no carrinho
-                    representa apenas uma seleção comercial.
-
-                    A cobrança depende da formalização
-                    das condições aplicáveis.
-
-                </p>
-
-            </details>
-
-            <details class="cc-faq-item">
-
-                <summary>
-
-                    Como serão definidos os honorários mensais?
-
-                </summary>
-
-                <p>
-
-                    A simulação considera o regime,
-                    faturamento, setor econômico e
-                    quantidade de vínculos informados.
-
-                    O valor definitivo dependerá da
-                    proposta e do contrato de prestação
-                    de serviços.
-
-                </p>
-
-            </details>
-
-            <details class="cc-faq-item">
-
-                <summary>
-
-                    Como receberei meus documentos financeiros?
-
-                </summary>
-
-                <p>
-
-                    O escritório disponibilizará os
-                    comprovantes, recibos e documentos
-                    fiscais aplicáveis após a confirmação
-                    e emissão de cada documento.
-
-                    As orientações serão fornecidas
-                    durante o atendimento.
-
-                </p>
-
-            </details>
-
-            <details class="cc-faq-item">
-
-                <summary>
-
-                    Como solicitar cancelamento?
-
-                </summary>
-
-                <p>
-
-                    Entre em contato com a Casa Contábil
-                    pelos canais oficiais, informando
-                    o protocolo do atendimento.
-
-                    Serão observadas as condições
-                    contratuais e os direitos previstos
-                    na legislação aplicável.
-
-                </p>
-
-            </details>
-
-        </section>
-
-        <!-- ==============================================
-             16. SUPORTE COMERCIAL
-             ============================================== -->
-
-        <section
-            id="suporte"
-            class="cc-section cc-suporte"
-            aria-labelledby="titulo-suporte"
-        >
-
-            <h2 id="titulo-suporte">
-
-                Precisa de ajuda?
-
-            </h2>
-
-            <p>
-
-                Entre em contato com a Casa Contábil
-                para esclarecer dúvidas sobre serviços,
-                honorários ou contratação.
-
-            </p>
-
-            <div class="cc-suporte-acoes">
-
-                <a
-                    href="https://wa.me/5569993842735"
-                    class="cc-whatsapp-btn"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-
-                    Atendimento pelo WhatsApp
-
-                </a>
-
-                <a
-                    href="mailto:diogoreissilva11@gmail.com"
-                    class="cc-btn cc-btn-secondary"
-                >
-
-                    Enviar e-mail
-
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- ==================================================
-         17. RODAPE INSTITUCIONAL
-         ================================================== -->
-
-    <footer class="site-footer cc-footer">
-
-        <div class="cc-footer-inner">
-
-            <div class="cc-footer-brand">
-
-                <a
-                    href="index.html"
-                    class="brand"
-                    aria-label="Casa Contábil — Página inicial"
-                >
-
-                    <span
-                        class="brand-mark"
-                        aria-hidden="true"
-                    >
-
-                        CC
+                        Painel administrativo V1.1.0
 
                     </span>
 
-                    <span class="brand-name">
+                    <span>
 
-                        Casa Contábil
+                        Ambiente de homologação
 
                     </span>
 
-                </a>
+                </div>
 
-                <p>
-
-                    Soluções contábeis e empresariais.
-
-                </p>
-
-                <p>
-
-                    Ji-Paraná — Rondônia
-
-                </p>
-
-            </div>
-
-            <div class="cc-footer-contato">
-
-                <h3>
-
-                    Atendimento
-
-                </h3>
-
-                <a href="tel:+5569993842735">
-
-                    (69) 99384-2735
-
-                </a>
-
-                <a
-                    href="mailto:diogoreissilva11@gmail.com"
-                >
-
-                    diogoreissilva11@gmail.com
-
-                </a>
-
-                <a
-                    href="https://www.instagram.com/casa.contabil/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-
-                    @casa.contabil
-
-                </a>
-
-            </div>
-
-            <nav
-                class="cc-footer-links"
-                aria-label="Informações institucionais"
-            >
-
-                <h3>
-
-                    Informações
-
-                </h3>
-
-                <a href="index.html">
-
-                    Página inicial
-
-                </a>
-
-                <a href="termos.html">
-
-                    Termos de contratação
-
-                </a>
-
-                <a href="privacidade.html">
-
-                    Política de privacidade
-
-                </a>
-
-                <a href="login.html">
-
-                    Área do cliente
-
-                </a>
-
-            </nav>
+            </footer>
 
         </div>
 
-        <div class="cc-footer-bottom">
+    </div>
 
-            <p>
 
-                Casa Contábil — Todos os direitos reservados.
+    <!-- ================================================
+         FIM DO ADMIN.HTML
 
-            </p>
+         CASA CONTABIL
+         VERSAO: 1.1.0
+         ETAPA: 12
 
-            <p>
+         ESTRUTURA:
 
-                Responsável profissional:
-                CRC RO-011266/O-5.
+         01. Acessibilidade.
+         02. Aviso JavaScript.
+         03. Validacao administrativa.
+         04. Aplicacao protegida.
+         05. Menu lateral.
+         06. Navegacao.
+         07. Financeiro.
+         08. Operacao.
+         09. Area principal.
+         10. Cabecalho.
+         11. Conteudo.
+         12. Ambiente.
+         13. Mensagens.
+         14. Dashboard.
+         15. Indicadores financeiros.
+         16. Solicitacoes recentes.
+         17. Fluxo operacional.
+         18. Listagens.
+         19. Pesquisa.
+         20. Tabela dinamica.
+         21. Paginacao.
+         22. Modulos indisponiveis.
+         23. Cancelamentos e estornos.
+         24. Seguranca.
+         25. Rodape.
 
-            </p>
+         DEPENDENCIAS:
 
-        </div>
+         config.js
+         admin.js
+         admin.css
 
-    </footer>
+         SITUACAO:
 
-    <!-- ==================================================
-         18. NOTAS DE INTEGRACAO
+         Elaboracao: concluida.
+         Compatibilidade integrada: pendente.
+         Testes: pendentes.
+         Producao: indisponivel.
 
-         NAO INSERIR NESTE ARQUIVO:
-
-         - Credenciais administrativas.
-         - Tokens financeiros.
-         - Chaves privadas do Supabase.
-         - Dados pessoais de clientes.
-         - Precos oficiais fixados manualmente.
-         - Regras de autorizacao financeira.
-
-         O HTML representa somente a interface.
-
-         A futura precificacao devera consultar
-         exclusivamente tabelas publicadas pelo servidor.
-
-         A criacao de cobrancas dependera de validacao
-         comercial, autenticacao e autorizacao financeira.
-
-         Os documentos fiscais serao disponibilizados
-         somente apos confirmacao da emissao.
-
-         FIM DO ARQUIVO
-         VERSAO: 3.1.0
-         ================================================== -->
+         ================================================ -->
 
 </body>
 
