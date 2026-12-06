@@ -1,16 +1,35 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
 
-    <!-- ==========================================
+    <!-- ==============================================
          CASA CONTABIL
-         PAGINA DE CONFIRMACAO FINANCEIRA
+         PAGINA DE ACOMPANHAMENTO FINANCEIRO
+
          ARQUIVO: pagamento.html
-         VERSAO: 1.1.0
-         AMBIENTE: HOMOLOGACAO
-         ========================================== -->
+         VERSAO: 1.2.0
+
+         ETAPA 07 - BLOCO 01 DE 03
+
+         OBJETIVOS:
+
+         - Acompanhamento financeiro.
+         - Identificacao do pagamento via Pix.
+         - Consulta autorizada pelo servidor.
+         - Cancelamento da contratacao.
+         - Solicitacao de estorno.
+         - Acompanhamento da devolucao.
+
+         DEPENDENCIAS:
+
+         config.js
+         pagamento.js
+         pagamento.css
+
+         Nenhuma operacao financeira deve ser
+         autorizada diretamente pelo HTML.
+         ============================================== -->
 
     <meta charset="UTF-8">
 
@@ -36,31 +55,67 @@
 
     <meta
         name="description"
-        content="Consulte a situação do seu pagamento e acompanhe sua solicitação de atendimento na Casa Contábil."
+        content="Acompanhe seu pagamento, consulte sua solicitação de atendimento e obtenha orientações sobre cancelamento e devolução na Casa Contábil."
     >
 
     <title>
-        Confirmação de pagamento | Casa Contábil
+        Acompanhamento financeiro | Casa Contábil
     </title>
 
-    <!-- IDENTIDADE VISUAL -->
+
+    <!-- ==========================================
+         IDENTIDADE VISUAL
+         ========================================== -->
 
     <link
         rel="stylesheet"
         href="pagamento.css"
     >
 
-    <!-- CONFIGURACOES E INTEGRACAO -->
 
-    <script src="config.js" defer></script>
+    <!-- ==========================================
+         CONFIGURACOES E INTEGRACAO
 
-    <script src="pagamento.js" defer></script>
+         A ordem de carregamento deve ser preservada.
+
+         Primeiro:
+         Configuracoes institucionais.
+
+         Segundo:
+         Controlador financeiro.
+
+         Nao inserir credenciais privadas.
+         ========================================== -->
+
+    <script
+        src="config.js"
+        defer
+    ></script>
+
+    <script
+        src="pagamento.js"
+        defer
+    ></script>
 
 </head>
 
 <body>
 
-    <!-- 01. CABECALHO -->
+    <!-- ==========================================
+         01. ACESSIBILIDADE
+         ========================================== -->
+
+    <a
+        href="#conteudo-principal"
+        class="cc-skip-link"
+    >
+        Ir para o conteúdo principal
+    </a>
+
+
+    <!-- ==========================================
+         02. CABECALHO INSTITUCIONAL
+         ========================================== -->
 
     <header class="cc-header">
 
@@ -81,13 +136,19 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
+                    focusable="false"
                 >
 
                     <path d="M5 19 24 5l19 14"/>
+
                     <path d="M10 17v25h28V17"/>
+
                     <path d="M16 35v-9"/>
+
                     <path d="M24 35V21"/>
+
                     <path d="M32 35V16"/>
+
                     <path d="M14 39h20"/>
 
                 </svg>
@@ -117,24 +178,44 @@
 
     </header>
 
-    <!-- 02. IDENTIFICACAO DO AMBIENTE -->
+
+    <!-- ==========================================
+         03. IDENTIFICACAO DO AMBIENTE
+
+         O pagamento.js deve identificar o ambiente
+         operacional por meio do config.js.
+
+         A mensagem inicial corresponde ao ambiente
+         atual de homologacao.
+         ========================================== -->
 
     <div
         id="aviso-ambiente"
         class="cc-environment"
+        role="status"
+        aria-live="polite"
     >
         AMBIENTE DE HOMOLOGAÇÃO —
         PAGAMENTOS REAIS DESATIVADOS
     </div>
 
-    <!-- 03. CONTEUDO PRINCIPAL -->
+
+    <!-- ==========================================
+         04. CONTEUDO PRINCIPAL
+         ========================================== -->
 
     <main
         id="conteudo-principal"
         class="cc-main"
+        tabindex="-1"
     >
 
         <div class="cc-container">
+
+
+            <!-- ==================================
+                 04.01. NAVEGACAO
+                 ================================== -->
 
             <nav
                 class="cc-breadcrumb"
@@ -145,57 +226,107 @@
                     Início
                 </a>
 
-                <span aria-hidden="true">/</span>
+                <span aria-hidden="true">
+                    /
+                </span>
 
                 <a href="atendimento.html">
                     Serviços
                 </a>
 
-                <span aria-hidden="true">/</span>
+                <span aria-hidden="true">
+                    /
+                </span>
 
                 <span aria-current="page">
-                    Pagamento
+                    Acompanhamento financeiro
                 </span>
 
             </nav>
 
+
+            <!-- ==================================
+                 04.02. APRESENTACAO DA PAGINA
+                 ================================== -->
+
             <div class="cc-page-heading">
 
                 <h1>
-                    Acompanhamento do pagamento
+                    Acompanhamento financeiro
                 </h1>
 
                 <p>
-                    Consulte a situação financeira da sua
-                    solicitação de atendimento.
+                    Consulte a situação do seu pagamento
+                    e acompanhe sua solicitação de
+                    atendimento na Casa Contábil.
+                </p>
+
+                <p>
+                    Nesta página você também poderá
+                    consultar orientações sobre cancelamento
+                    e devolução de valores.
                 </p>
 
             </div>
 
-            <!-- JAVASCRIPT DESATIVADO -->
+
+            <!-- ==================================
+                 05. JAVASCRIPT DESATIVADO
+
+                 Nenhuma informacao financeira deve
+                 ser apresentada sem validacao.
+                 ================================== -->
 
             <noscript>
 
-                <div class="cc-alert cc-alert-error">
+                <div
+                    class="cc-alert cc-alert-error"
+                    role="alert"
+                >
 
                     <strong>
                         JavaScript necessário
                     </strong>
 
-                    Habilite o JavaScript no seu navegador
-                    para consultar o pagamento ou entre
-                    em contato com a Casa Contábil.
+                    <p>
+                        Habilite o JavaScript no seu navegador
+                        para consultar a situação financeira
+                        da sua solicitação.
+                    </p>
+
+                    <p>
+                        Caso não consiga acessar esta página,
+                        entre em contato com a Casa Contábil.
+                    </p>
+
+                    <a
+                        href="https://wa.me/5569993842735"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Solicitar atendimento pelo WhatsApp
+                    </a>
 
                 </div>
 
             </noscript>
 
-            <!-- MENSAGENS DE ERRO -->
+
+            <!-- ==================================
+                 06. MENSAGENS DE ERRO
+
+                 As mensagens devem ser controladas
+                 pelo pagamento.js.
+
+                 Nao exibir respostas internas,
+                 credenciais ou tokens de acesso.
+                 ================================== -->
 
             <div
                 id="mensagem-erro"
                 class="cc-alert cc-alert-error"
                 role="alert"
+                aria-atomic="true"
                 hidden
             >
 
@@ -207,12 +338,17 @@
 
             </div>
 
-            <!-- AVISOS OPERACIONAIS -->
+
+            <!-- ==================================
+                 07. AVISOS OPERACIONAIS
+                 ================================== -->
 
             <div
                 id="mensagem-aviso"
                 class="cc-alert"
                 role="status"
+                aria-live="polite"
+                aria-atomic="true"
                 hidden
             >
 
@@ -224,11 +360,37 @@
 
             </div>
 
+
+            <!-- ==================================
+                 08. LAYOUT FINANCEIRO
+                 ================================== -->
+
             <div class="cc-layout">
 
-                <!-- 04. CARTAO FINANCEIRO -->
+
+                <!-- ==============================
+                     09. COLUNA PRINCIPAL
+                     ============================== -->
 
                 <div class="cc-payment-column">
+
+
+                    <!-- ==========================
+                         10. CARTAO FINANCEIRO
+
+                         Estados controlados
+                         pelo pagamento.js.
+
+                         inicial
+                         criando
+                         pendente
+                         confirmado
+                         recusado
+                         cancelado
+                         estornado
+                         revisao
+                         erro
+                         ========================== -->
 
                     <section
                         id="pagamento-card"
@@ -238,10 +400,16 @@
                         aria-busy="false"
                     >
 
+
+                        <!-- ======================
+                             10.01. CARREGAMENTO
+                             ====================== -->
+
                         <div
                             id="carregamento"
                             class="cc-loading"
                             role="status"
+                            aria-live="polite"
                             hidden
                         >
 
@@ -256,12 +424,26 @@
 
                         </div>
 
+
+                        <!-- ======================
+                             10.02. STATUS PRINCIPAL
+                             ====================== -->
+
                         <div class="cc-payment-hero">
+
+
+                            <!-- ==================
+                                 ICONES FINANCEIROS
+
+                                 Os icones nao
+                                 confirmam pagamentos.
+                                 ================== -->
 
                             <div
                                 class="cc-status-icon"
                                 aria-hidden="true"
                             >
+
 
                                 <!-- AGUARDANDO -->
 
@@ -273,6 +455,7 @@
                                     stroke-width="1.8"
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
+                                    focusable="false"
                                 >
 
                                     <circle
@@ -285,6 +468,7 @@
 
                                 </svg>
 
+
                                 <!-- SUCESSO -->
 
                                 <svg
@@ -295,6 +479,7 @@
                                     stroke-width="2"
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
+                                    focusable="false"
                                 >
 
                                     <circle
@@ -307,6 +492,7 @@
 
                                 </svg>
 
+
                                 <!-- ERRO -->
 
                                 <svg
@@ -317,6 +503,7 @@
                                     stroke-width="1.8"
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
+                                    focusable="false"
                                 >
 
                                     <circle
@@ -326,11 +513,17 @@
                                     />
 
                                     <path d="M12 7v6"/>
+
                                     <path d="M12 16h.01"/>
 
                                 </svg>
 
                             </div>
+
+
+                            <!-- ==================
+                                 10.03. MENSAGEM
+                                 ================== -->
 
                             <div
                                 id="status-pagamento"
@@ -350,10 +543,18 @@
                                     id="status-mensagem"
                                     class="cc-payment-description"
                                 >
-                                    A situação do pagamento será
+                                    A situação financeira será
                                     apresentada após a validação
-                                    segura da sua autorização.
+                                    da sua autorização de acesso.
                                 </p>
+
+
+                                <!-- ==============
+                                     10.04. VALOR
+
+                                     Nao utilizar
+                                     valor ficticio.
+                                     ============== -->
 
                                 <div class="cc-value-label">
                                     Valor do pagamento
@@ -370,13 +571,146 @@
 
                         </div>
 
-                        <!-- DADOS AUTORIZADOS -->
+
+                        <!-- ======================
+                             11. IDENTIFICACAO PIX
+
+                             Exibir somente quando
+                             o servidor informar
+                             o metodo correspondente.
+
+                             Esta pagina nao gera
+                             QR Code ou chave Pix.
+
+                             Nenhuma cobranca deve
+                             ser criada pelo HTML.
+                             ====================== -->
+
+                        <section
+                            id="area-pix"
+                            class="cc-pix-card"
+                            aria-labelledby="pix-titulo"
+                            hidden
+                        >
+
+                            <div class="cc-pix-header">
+
+                                <span
+                                    class="cc-pix-icon"
+                                    aria-hidden="true"
+                                >
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        focusable="false"
+                                    >
+
+                                        <rect
+                                            x="3"
+                                            y="3"
+                                            width="7"
+                                            height="7"
+                                            rx="1"
+                                        />
+
+                                        <rect
+                                            x="14"
+                                            y="3"
+                                            width="7"
+                                            height="7"
+                                            rx="1"
+                                        />
+
+                                        <rect
+                                            x="3"
+                                            y="14"
+                                            width="7"
+                                            height="7"
+                                            rx="1"
+                                        />
+
+                                        <path d="M14 14h3v3h-3z"/>
+
+                                        <path d="M21 14v3"/>
+
+                                        <path d="M14 21h3"/>
+
+                                        <path d="M21 20v1"/>
+
+                                    </svg>
+
+                                </span>
+
+                                <div>
+
+                                    <h3 id="pix-titulo">
+                                        Pagamento via Pix
+                                    </h3>
+
+                                    <p>
+                                        Acompanhamento da
+                                        transação financeira.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <p
+                                id="pix-status"
+                                class="cc-pix-status"
+                                role="status"
+                                aria-live="polite"
+                            >
+                                Aguardando informações
+                                do pagamento.
+                            </p>
+
+                            <p class="cc-pix-note">
+
+                                A confirmação depende do
+                                retorno validado da instituição
+                                financeira.
+
+                                O envio de um comprovante
+                                não substitui essa validação.
+
+                            </p>
+
+                            <p class="cc-pix-note">
+
+                                Não realize uma nova transferência
+                                sem verificar a situação da
+                                cobrança anterior.
+
+                            </p>
+
+                        </section>
+
+
+                        <!-- ======================
+                             12. DADOS AUTORIZADOS
+
+                             Manter oculto ate que
+                             a consulta financeira
+                             seja validada.
+                             ====================== -->
 
                         <div
                             id="dados-pagamento"
                             class="cc-payment-details"
                             hidden
                         >
+
+
+                            <!-- ==================
+                                 12.01. PROTOCOLO
+                                 ================== -->
 
                             <div class="cc-protocol">
 
@@ -393,7 +727,16 @@
 
                             </div>
 
+
+                            <!-- ==================
+                                 12.02. INFORMACOES
+                                 FINANCEIRAS
+                                 ================== -->
+
                             <dl class="cc-details-grid">
+
+
+                                <!-- STATUS -->
 
                                 <div>
 
@@ -407,6 +750,9 @@
 
                                 </div>
 
+
+                                <!-- METODO -->
+
                                 <div>
 
                                     <dt>
@@ -418,6 +764,9 @@
                                     </dd>
 
                                 </div>
+
+
+                                <!-- DATA -->
 
                                 <div>
 
@@ -431,17 +780,23 @@
 
                                 </div>
 
+
+                                <!-- PROVEDOR -->
+
                                 <div>
 
                                     <dt>
-                                        Instituição financeira
+                                        Provedor financeiro
                                     </dt>
 
                                     <dd id="pagamento-provedor">
-                                        Mercado Pago
+                                        —
                                     </dd>
 
                                 </div>
+
+
+                                <!-- ATENDIMENTO -->
 
                                 <div>
 
@@ -455,6 +810,9 @@
 
                                 </div>
 
+
+                                <!-- AMBIENTE -->
+
                                 <div>
 
                                     <dt>
@@ -462,7 +820,7 @@
                                     </dt>
 
                                     <dd id="pagamento-ambiente">
-                                        Homologação
+                                        —
                                     </dd>
 
                                 </div>
@@ -471,9 +829,24 @@
 
                         </div>
 
-                        <!-- 05. ACOES DO CLIENTE -->
+
+                        <!-- ======================
+                             13. ACOES DO CLIENTE
+
+                             Todos os controles
+                             financeiros iniciam
+                             desabilitados.
+
+                             A liberacao depende
+                             do pagamento.js.
+                             ====================== -->
 
                         <div class="cc-actions">
+
+
+                            <!-- ==================
+                                 13.01. ATUALIZAR
+                                 ================== -->
 
                             <button
                                 id="btn-atualizar"
@@ -490,11 +863,15 @@
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
                                     aria-hidden="true"
+                                    focusable="false"
                                 >
 
                                     <path d="M20 7v5h-5"/>
+
                                     <path d="M4 17v-5h5"/>
+
                                     <path d="M5.5 9a7 7 0 0 1 12-3L20 12"/>
+
                                     <path d="M4 12l2.5 6a7 7 0 0 0 12-3"/>
 
                                 </svg>
@@ -502,6 +879,16 @@
                                 Atualizar situação
 
                             </button>
+
+
+                            <!-- ==================
+                                 13.02. IMPRESSAO
+
+                                 Registro informativo.
+
+                                 Nao substitui
+                                 documento fiscal.
+                                 ================== -->
 
                             <button
                                 id="btn-imprimir"
@@ -519,9 +906,11 @@
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
                                     aria-hidden="true"
+                                    focusable="false"
                                 >
 
                                     <path d="M6 9V3h12v6"/>
+
                                     <path d="M6 18H3V9h18v9h-3"/>
 
                                     <rect
@@ -533,9 +922,14 @@
 
                                 </svg>
 
-                                Imprimir confirmação
+                                Imprimir acompanhamento
 
                             </button>
+
+
+                            <!-- ==================
+                                 13.03. PROTOCOLO
+                                 ================== -->
 
                             <button
                                 id="btn-copiar-protocolo"
@@ -544,8 +938,43 @@
                                 hidden
                                 disabled
                             >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+
+                                    <rect
+                                        x="8"
+                                        y="8"
+                                        width="12"
+                                        height="12"
+                                        rx="2"
+                                    />
+
+                                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+
+                                </svg>
+
                                 Copiar protocolo
+
                             </button>
+
+
+                            <!-- ==================
+                                 13.04. NOTA FISCAL
+
+                                 Solicitar atendimento.
+
+                                 Nao representa
+                                 emissao automatica.
+                                 ================== -->
 
                             <button
                                 id="btn-nota-fiscal"
@@ -554,8 +983,36 @@
                                 hidden
                                 disabled
                             >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+
+                                    <path d="M6 3h8l4 4v14H6z"/>
+
+                                    <path d="M14 3v5h4"/>
+
+                                    <path d="M9 12h6"/>
+
+                                    <path d="M9 16h6"/>
+
+                                </svg>
+
                                 Solicitar nota fiscal
+
                             </button>
+
+
+                            <!-- ==================
+                                 13.05. SERVICOS
+                                 ================== -->
 
                             <a
                                 id="btn-voltar-servicos"
@@ -564,6 +1021,11 @@
                             >
                                 Conhecer outros serviços
                             </a>
+
+
+                            <!-- ==================
+                                 13.06. INICIO
+                                 ================== -->
 
                             <a
                                 id="btn-inicio"
@@ -575,7 +1037,17 @@
 
                         </div>
 
-                        <!-- INFORMACOES DE ATUALIZACAO -->
+
+                        <!-- ======================
+                             14. ATUALIZACAO
+
+                             A consulta automatica
+                             deve respeitar os limites
+                             definidos no config.js.
+
+                             Nenhum temporizador
+                             e iniciado pelo HTML.
+                             ====================== -->
 
                         <div
                             id="area-atualizacao"
@@ -586,30 +1058,47 @@
                                 Nenhuma consulta realizada.
                             </p>
 
-                            <p id="consulta-automatica"></p>
+                            <p
+                                id="consulta-automatica"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
 
                             <p
                                 id="feedback-acao"
                                 role="status"
                                 aria-live="polite"
+                                aria-atomic="true"
                             ></p>
 
                         </div>
+
+
+                        <!-- ======================
+                             15. NATUREZA DO DOCUMENTO
+                             ====================== -->
 
                         <p
                             id="aviso-documento"
                             class="cc-document-note"
                         >
+
                             Esta página apresenta informações
                             de acompanhamento financeiro.
-                            A confirmação impressa não substitui
-                            a nota fiscal nem o comprovante oficial
-                            da instituição financeira.
+
+                            O registro impresso não substitui
+                            a nota fiscal, o recibo ou o
+                            comprovante oficial emitido pela
+                            instituição financeira.
+
                         </p>
 
                     </section>
 
-                    <!-- SEGURANCA -->
+
+                    <!-- ==========================
+                         16. SEGURANCA FINANCEIRA
+                         ========================== -->
 
                     <div class="cc-security">
 
@@ -621,46 +1110,1636 @@
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
+                            focusable="false"
                         >
 
                             <path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/>
+
                             <path d="m9 12 2 2 4-4"/>
 
                         </svg>
 
-                        <p>
+                        <div>
 
-                            <strong>
-                                Segurança financeira
-                            </strong>
+                            <p>
 
-                            <br>
+                                <strong>
+                                    Segurança financeira
+                                </strong>
 
-                            A situação do pagamento depende
-                            da confirmação registrada pelo servidor.
-                            Não envie senhas, códigos bancários
-                            ou credenciais de acesso pelo WhatsApp.
+                            </p>
 
-                        </p>
+                            <p>
+
+                                A situação do pagamento depende
+                                das informações validadas pelo
+                                servidor da Casa Contábil.
+
+                            </p>
+
+                            <p>
+
+                                Não compartilhe senhas, tokens,
+                                códigos bancários ou credenciais
+                                de acesso pelo WhatsApp.
+
+                            </p>
+
+                            <p>
+
+                                Em caso de divergência,
+                                informe apenas o protocolo
+                                de atendimento pelos canais
+                                oficiais da Casa Contábil.
+
+                            </p>
+
+                        </div>
 
                     </div>
 
-                </div>
 
-                <!-- 06. PAINEL LATERAL -->
+                    <!-- ==========================
+                         FIM DO BLOCO 01 DE 03
 
-                <aside class="cc-sidebar">
+                         PROXIMO BLOCO:
+
+                         17. Politica de cancelamento.
+                         18. Direito de arrependimento.
+                         19. Elegibilidade para estorno.
+                         20. Formulario de solicitacao.
+                         21. Confirmacao da solicitacao.
+                         22. Acompanhamento da devolucao.
+                         23. Atendimento para cancelamento.
+
+                         IMPORTANTE:
+
+                         A coluna cc-payment-column
+                         permanece aberta.
+
+                         Nao encerrar as tags:
+
+                         div.cc-payment-column
+                         div.cc-layout
+                         div.cc-container
+                         main
+                         body
+                         html
+
+                         A continuacao sera entregue
+                         no BLOCO 02 DE 03.
+                         ========================== -->
+                                        <!-- ======================================
+                         CASA CONTABIL
+                         ARQUIVO: pagamento.html
+                         VERSAO: 1.2.0
+
+                         ETAPA 07 - BLOCO 02 DE 03
+
+                         CONTINUACAO DO BLOCO 01
+
+                         OBJETIVOS:
+
+                         - Politica de cancelamento.
+                         - Direito de arrependimento.
+                         - Elegibilidade para devolucao.
+                         - Solicitacao de estorno.
+                         - Acompanhamento financeiro.
+                         - Atendimento alternativo.
+
+                         Nenhuma devolucao financeira
+                         deve ser executada pelo HTML.
+                         ====================================== -->
+
+
+                    <!-- ======================================
+                         17. POLITICA DE CANCELAMENTO
+
+                         Manter as orientacoes gerais
+                         disponiveis mesmo quando o cliente
+                         nao possuir uma sessao financeira
+                         valida.
+
+                         O direito de arrependimento deve
+                         ser observado quando aplicavel,
+                         conforme o artigo 49 do CDC.
+                         ====================================== -->
 
                     <section
-                        class="cc-card"
+                        class="cc-card cc-cancellation-policy"
+                        aria-labelledby="politica-cancelamento-titulo"
+                    >
+
+                        <div class="cc-section-header">
+
+                            <span
+                                class="cc-section-icon"
+                                aria-hidden="true"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    focusable="false"
+                                >
+
+                                    <path d="M3 12a9 9 0 1 0 3-6.7"/>
+
+                                    <path d="M3 4v6h6"/>
+
+                                    <path d="M12 7v5l3 2"/>
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <span class="cc-eyebrow">
+                                    Direitos do cliente
+                                </span>
+
+                                <h2 id="politica-cancelamento-titulo">
+                                    Cancelamento e devolução
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                        <p>
+
+                            A Casa Contábil disponibiliza
+                            canais de atendimento para
+                            solicitações de cancelamento
+                            e devolução de valores.
+
+                        </p>
+
+
+                        <!-- ==============================
+                             17.01. DIREITO DE ARREPENDIMENTO
+                             ============================== -->
+
+                        <div class="cc-policy-highlight">
+
+                            <span
+                                class="cc-policy-period"
+                                aria-hidden="true"
+                            >
+                                7
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Direito de arrependimento
+                                </h3>
+
+                                <p>
+
+                                    Nas contratações em que
+                                    se aplica o artigo 49 do
+                                    Código de Defesa do
+                                    Consumidor, o consumidor
+                                    poderá desistir no prazo
+                                    legal de sete dias, contado
+                                    da assinatura do contrato
+                                    ou do recebimento do produto
+                                    ou serviço, conforme o caso.
+
+                                </p>
+
+                                <p>
+
+                                    O exercício desse direito
+                                    não exige justificativa e
+                                    assegura a devolução dos
+                                    valores pagos, nos termos
+                                    da legislação aplicável.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ==============================
+                             17.02. CONDICOES GERAIS
+                             ============================== -->
+
+                        <div class="cc-policy-information">
+
+                            <h3>
+                                Informações importantes
+                            </h3>
+
+                            <ul class="cc-policy-list">
+
+                                <li>
+
+                                    A solicitação de
+                                    cancelamento poderá ser
+                                    registrada pelos canais
+                                    disponibilizados pela
+                                    Casa Contábil.
+
+                                </li>
+
+                                <li>
+
+                                    Quando aplicável o direito
+                                    de arrependimento, a
+                                    justificativa é opcional.
+
+                                </li>
+
+                                <li>
+
+                                    O prazo legal não é
+                                    determinado exclusivamente
+                                    pela data do pagamento.
+
+                                </li>
+
+                                <li>
+
+                                    A indisponibilidade do
+                                    sistema não impede o
+                                    exercício dos direitos
+                                    assegurados pela legislação.
+
+                                </li>
+
+                                <li>
+
+                                    Solicitações realizadas
+                                    após o prazo legal também
+                                    poderão ser encaminhadas
+                                    para análise, conforme
+                                    as condições aplicáveis.
+
+                                </li>
+
+                                <li>
+
+                                    O registro da solicitação
+                                    não significa que a
+                                    devolução financeira
+                                    já foi concluída.
+
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <!-- ==============================
+                             17.03. TERMOS E PRIVACIDADE
+                             ============================== -->
+
+                        <div class="cc-policy-links">
+
+                            <a href="termos.html">
+                                Consultar termos de serviço
+                            </a>
+
+                            <a href="privacidade.html">
+                                Consultar política de privacidade
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ======================================
+                         18. AREA DE CANCELAMENTO
+
+                         IDENTIFICADOR:
+                         area-cancelamento
+
+                         A visibilidade depende do
+                         pagamento.js.
+
+                         Os dados financeiros devem
+                         ser obtidos exclusivamente
+                         por consulta autorizada.
+
+                         Nao calcular o prazo pelo
+                         relogio do navegador.
+
+                         Nao aceitar valores de
+                         estorno definidos pelo cliente.
+                         ====================================== -->
+
+                    <section
+                        id="area-cancelamento"
+                        class="cc-card cc-cancellation-card"
+                        aria-labelledby="cancelamento-titulo"
+                        hidden
+                    >
+
+                        <div class="cc-section-header">
+
+                            <span
+                                class="cc-section-icon"
+                                aria-hidden="true"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    focusable="false"
+                                >
+
+                                    <path d="M4 7h16"/>
+
+                                    <path d="M4 12h16"/>
+
+                                    <path d="M4 17h10"/>
+
+                                    <circle
+                                        cx="19"
+                                        cy="17"
+                                        r="2"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <span class="cc-eyebrow">
+                                    Gestão da contratação
+                                </span>
+
+                                <h2 id="cancelamento-titulo">
+                                    Solicitar cancelamento
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                        <p class="cc-section-description">
+
+                            Consulte as informações
+                            disponíveis para solicitar
+                            o cancelamento da contratação
+                            e a devolução dos valores,
+                            quando devida.
+
+                        </p>
+
+
+                        <!-- ==============================
+                             18.01. ELEGIBILIDADE
+
+                             O servidor deve determinar
+                             a disponibilidade da
+                             solicitacao eletrônica.
+                             ============================== -->
+
+                        <div class="cc-eligibility">
+
+                            <span class="cc-label">
+                                Situação da solicitação
+                            </span>
+
+                            <strong
+                                id="cancelamento-elegibilidade"
+                                class="cc-eligibility-status"
+                                role="status"
+                                aria-live="polite"
+                            >
+                                Aguardando consulta
+                            </strong>
+
+                        </div>
+
+
+                        <!-- ==============================
+                             18.02. PRAZO LEGAL
+
+                             O prazo deve ser informado
+                             pelo servidor.
+
+                             Nao utilizar a data atual
+                             do navegador como fonte
+                             definitiva.
+                             ============================== -->
+
+                        <dl class="cc-details-grid cc-cancellation-details">
+
+                            <div>
+
+                                <dt>
+                                    Prazo informado para
+                                    arrependimento
+                                </dt>
+
+                                <dd
+                                    id="cancelamento-prazo"
+                                    class="cc-cancellation-deadline"
+                                >
+                                    —
+                                </dd>
+
+                            </div>
+
+
+                            <!-- ==========================
+                                 18.03. VALOR DA DEVOLUCAO
+
+                                 O valor e informativo
+                                 e nao editavel.
+
+                                 O servidor deve validar
+                                 o montante efetivamente
+                                 devido.
+                                 ========================== -->
+
+                            <div>
+
+                                <dt>
+                                    Valor informado
+                                    para devolução
+                                </dt>
+
+                                <dd
+                                    id="cancelamento-valor"
+                                    class="cc-refund-value"
+                                >
+                                    —
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+
+                        <!-- ==============================
+                             18.04. MENSAGEM OPERACIONAL
+
+                             Informacoes fornecidas
+                             pelo pagamento.js.
+
+                             Nao apresentar mensagens
+                             tecnicas internas.
+                             ============================== -->
+
+                        <div
+                            id="cancelamento-mensagem"
+                            class="cc-cancellation-message"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        >
+
+                            As informações sobre
+                            cancelamento serão apresentadas
+                            após a consulta autorizada
+                            da sua solicitação.
+
+                        </div>
+
+
+                        <!-- ==============================
+                             18.05. ORIENTACAO
+                             ============================== -->
+
+                        <p class="cc-document-note">
+
+                            Caso as informações apresentadas
+                            estejam incorretas ou a opção
+                            eletrônica não esteja disponível,
+                            utilize o canal de atendimento
+                            para registrar sua solicitação.
+
+                        </p>
+
+
+                        <!-- ==============================
+                             19. INICIAR SOLICITACAO
+
+                             O botao permanece oculto
+                             e desabilitado ate que
+                             o pagamento.js valide
+                             as condicoes operacionais.
+                             ============================== -->
+
+                        <div class="cc-actions">
+
+                            <button
+                                id="btn-solicitar-estorno"
+                                type="button"
+                                class="cc-button cc-button-secondary cc-button-full"
+                                aria-controls="form-cancelamento"
+                                hidden
+                                disabled
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+
+                                    <path d="M9 14 4 9l5-5"/>
+
+                                    <path d="M4 9h10a6 6 0 0 1 0 12h-3"/>
+
+                                </svg>
+
+                                Solicitar cancelamento e estorno
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- ==============================
+                             20. FORMULARIO DE CANCELAMENTO
+
+                             O envio deve ser interceptado
+                             pelo pagamento.js.
+
+                             Nao incluir:
+
+                             - Token em campo HTML.
+                             - Valor de estorno editavel.
+                             - Dados bancarios.
+                             - Chave Pix.
+                             - Credenciais administrativas.
+                             - Senhas.
+
+                             O servidor deve validar
+                             titularidade, elegibilidade
+                             e idempotencia.
+                             ============================== -->
+
+                        <form
+                            id="form-cancelamento"
+                            class="cc-cancellation-form"
+                            method="post"
+                            aria-labelledby="form-cancelamento-titulo"
+                            autocomplete="off"
+                            hidden
+                        >
+
+                            <div class="cc-form-header">
+
+                                <h3 id="form-cancelamento-titulo">
+                                    Confirmar solicitação
+                                    de cancelamento
+                                </h3>
+
+                                <p>
+
+                                    Utilize este formulário
+                                    para registrar seu pedido
+                                    de cancelamento e devolução.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- ==========================
+                                 20.01. ORIENTACOES
+                                 ========================== -->
+
+                            <div class="cc-form-notice">
+
+                                <strong>
+                                    Antes de confirmar
+                                </strong>
+
+                                <p>
+
+                                    A solicitação será
+                                    encaminhada para o
+                                    procedimento de
+                                    cancelamento e devolução
+                                    aplicável à contratação.
+
+                                </p>
+
+                                <p>
+
+                                    O acompanhamento será
+                                    disponibilizado conforme
+                                    o registro e a atualização
+                                    das informações pelo
+                                    servidor.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- ==========================
+                                 20.02. MOTIVO OPCIONAL
+
+                                 O motivo nao e obrigatorio.
+
+                                 Limite alinhado com
+                                 pagamento.js V1.2.0:
+                                 500 caracteres.
+
+                                 Nao solicitar dados
+                                 pessoais desnecessarios.
+                                 ========================== -->
+
+                            <div class="cc-form-group">
+
+                                <label for="cancelamento-motivo">
+
+                                    Motivo do cancelamento
+
+                                    <span class="cc-field-optional">
+                                        (opcional)
+                                    </span>
+
+                                </label>
+
+                                <textarea
+                                    id="cancelamento-motivo"
+                                    class="cc-form-control"
+                                    rows="4"
+                                    maxlength="500"
+                                    placeholder="Se desejar, informe o motivo do cancelamento."
+                                    aria-describedby="cancelamento-motivo-ajuda"
+                                ></textarea>
+
+                                <small
+                                    id="cancelamento-motivo-ajuda"
+                                    class="cc-field-help"
+                                >
+
+                                    Máximo de 500 caracteres.
+                                    Não informe senhas,
+                                    dados bancários ou
+                                    documentos pessoais.
+
+                                    O preenchimento deste
+                                    campo não é obrigatório.
+
+                                </small>
+
+                            </div>
+
+
+                            <!-- ==========================
+                                 20.03. CONFIRMACAO
+
+                                 Este aceite confirma
+                                 exclusivamente a vontade
+                                 de solicitar cancelamento.
+
+                                 Nao representa renuncia
+                                 a direitos legais.
+
+                                 Nao autoriza cobrancas
+                                 adicionais.
+                                 ========================== -->
+
+                            <div class="cc-confirmation-box">
+
+                                <label
+                                    for="cancelamento-aceite"
+                                    class="cc-checkbox-label"
+                                >
+
+                                    <input
+                                        id="cancelamento-aceite"
+                                        type="checkbox"
+                                        value="true"
+                                        required
+                                    >
+
+                                    <span>
+
+                                        Confirmo que desejo
+                                        solicitar o cancelamento
+                                        desta contratação e
+                                        a devolução dos valores,
+                                        quando devida.
+
+                                    </span>
+
+                                </label>
+
+                                <p class="cc-field-help">
+
+                                    Esta confirmação não
+                                    implica renúncia aos
+                                    direitos previstos na
+                                    legislação aplicável.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- ==========================
+                                 20.04. BOTOES
+
+                                 O envio deve ser realizado
+                                 pelo evento submit.
+
+                                 O botao de desistir apenas
+                                 fecha o formulario antes
+                                 do envio.
+
+                                 Nao cancela solicitacoes
+                                 anteriormente registradas.
+                                 ========================== -->
+
+                            <div class="cc-actions cc-cancellation-actions">
+
+                                <button
+                                    id="btn-confirmar-estorno"
+                                    type="submit"
+                                    class="cc-button cc-button-primary"
+                                    disabled
+                                >
+                                    Enviar solicitação
+                                </button>
+
+                                <button
+                                    id="btn-desistir-estorno"
+                                    type="button"
+                                    class="cc-button cc-button-muted"
+                                >
+                                    Voltar sem enviar
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+
+                    <!-- ======================================
+                         21. ACOMPANHAMENTO DO ESTORNO
+
+                         Exibir exclusivamente os dados
+                         retornados pelo servidor.
+
+                         Estados previstos:
+
+                         solicitado
+                         em_analise
+                         aprovado
+                         processando
+                         concluido
+                         recusado
+                         falha
+                         revisao
+
+                         Nenhum estado deve ser
+                         determinado pelo HTML.
+
+                         A devolucao somente deve
+                         ser apresentada como concluida
+                         apos confirmacao validada
+                         da operacao financeira.
+                         ====================================== -->
+
+                    <section
+                        id="area-acompanhamento-estorno"
+                        class="cc-card cc-refund-card"
+                        aria-labelledby="estorno-titulo"
+                        hidden
+                    >
+
+                        <div class="cc-section-header">
+
+                            <span
+                                class="cc-section-icon"
+                                aria-hidden="true"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    focusable="false"
+                                >
+
+                                    <rect
+                                        x="3"
+                                        y="5"
+                                        width="18"
+                                        height="14"
+                                        rx="2"
+                                    />
+
+                                    <path d="M3 10h18"/>
+
+                                    <path d="M11 15h6"/>
+
+                                    <path d="m13 13-2 2 2 2"/>
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <span class="cc-eyebrow">
+                                    Acompanhamento financeiro
+                                </span>
+
+                                <h2 id="estorno-titulo">
+                                    Acompanhar devolução
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                        <p class="cc-section-description">
+
+                            Consulte o andamento da sua
+                            solicitação de cancelamento
+                            e devolução de valores.
+
+                        </p>
+
+
+                        <!-- ==============================
+                             21.01. PROTOCOLO DE ESTORNO
+
+                             O protocolo deve ser gerado
+                             pelo servidor.
+
+                             Nao reutilizar um protocolo
+                             ficticio ou gerado pelo HTML.
+                             ============================== -->
+
+                        <div class="cc-protocol cc-refund-protocol">
+
+                            <span class="cc-label">
+                                Protocolo de cancelamento
+                            </span>
+
+                            <strong
+                                id="estorno-protocolo"
+                                class="cc-protocol-value"
+                            >
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <!-- ==============================
+                             21.02. STATUS DO ESTORNO
+                             ============================== -->
+
+                        <div class="cc-refund-status-area">
+
+                            <span class="cc-label">
+                                Situação da devolução
+                            </span>
+
+                            <strong
+                                id="estorno-status"
+                                class="cc-refund-status"
+                                role="status"
+                                aria-live="polite"
+                            >
+                                Aguardando consulta
+                            </strong>
+
+                        </div>
+
+
+                        <!-- ==============================
+                             21.03. INFORMACOES FINANCEIRAS
+                             ============================== -->
+
+                        <dl class="cc-details-grid cc-refund-details">
+
+                            <div>
+
+                                <dt>
+                                    Valor da devolução
+                                </dt>
+
+                                <dd
+                                    id="estorno-valor"
+                                    class="cc-refund-value"
+                                >
+                                    —
+                                </dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>
+                                    Data da solicitação
+                                </dt>
+
+                                <dd id="estorno-data">
+                                    —
+                                </dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>
+                                    Data da conclusão
+                                </dt>
+
+                                <dd id="estorno-concluido-em">
+                                    —
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+
+                        <!-- ==============================
+                             21.04. MENSAGEM DO SERVIDOR
+                             ============================== -->
+
+                        <div
+                            id="estorno-mensagem"
+                            class="cc-refund-message"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        >
+
+                            Aguardando informações
+                            sobre a devolução.
+
+                        </div>
+
+
+                        <!-- ==============================
+                             21.05. ACOES DE ACOMPANHAMENTO
+                             ============================== -->
+
+                        <div class="cc-actions">
+
+                            <button
+                                id="btn-atualizar-estorno"
+                                type="button"
+                                class="cc-button cc-button-primary"
+                                disabled
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+
+                                    <path d="M20 7v5h-5"/>
+
+                                    <path d="M4 17v-5h5"/>
+
+                                    <path d="M5.5 9a7 7 0 0 1 12-3L20 12"/>
+
+                                    <path d="M4 12l2.5 6a7 7 0 0 0 12-3"/>
+
+                                </svg>
+
+                                Atualizar devolução
+
+                            </button>
+
+                            <button
+                                id="btn-copiar-protocolo-estorno"
+                                type="button"
+                                class="cc-button cc-button-secondary"
+                                disabled
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+
+                                    <rect
+                                        x="8"
+                                        y="8"
+                                        width="12"
+                                        height="12"
+                                        rx="2"
+                                    />
+
+                                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+
+                                </svg>
+
+                                Copiar protocolo
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- ==============================
+                             21.06. ORIENTACAO FINANCEIRA
+                             ============================== -->
+
+                        <p class="cc-document-note">
+
+                            O protocolo comprova o registro
+                            da solicitação, quando validado
+                            pelo servidor.
+
+                            Ele não substitui o comprovante
+                            oficial da devolução emitido
+                            pela instituição financeira.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ======================================
+                         22. ORIENTACOES SOBRE DEVOLUCAO
+
+                         Conteudo informativo.
+
+                         Nao apresentar prazos bancarios
+                         ficticios ou prometer conclusao
+                         em prazo nao confirmado.
+                         ====================================== -->
+
+                    <section
+                        class="cc-card cc-refund-information"
+                        aria-labelledby="devolucao-informacoes-titulo"
+                    >
+
+                        <h2 id="devolucao-informacoes-titulo">
+                            Como funciona a devolução?
+                        </h2>
+
+                        <p>
+
+                            A devolução será tratada conforme
+                            a legislação, as condições da
+                            contratação e os procedimentos
+                            da instituição financeira.
+
+                        </p>
+
+
+                        <!-- ==============================
+                             22.01. ETAPAS INFORMATIVAS
+
+                             Estas etapas representam
+                             orientacao geral.
+
+                             Nao indicam que uma operacao
+                             foi efetivamente executada.
+                             ============================== -->
+
+                        <ol class="cc-refund-process">
+
+                            <li>
+
+                                <span
+                                    class="cc-process-number"
+                                    aria-hidden="true"
+                                >
+                                    1
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Registro da solicitação
+                                    </strong>
+
+                                    <p>
+
+                                        O cliente manifesta
+                                        sua intenção de
+                                        cancelar a contratação.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                            <li>
+
+                                <span
+                                    class="cc-process-number"
+                                    aria-hidden="true"
+                                >
+                                    2
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Validação das informações
+                                    </strong>
+
+                                    <p>
+
+                                        São identificados
+                                        o pagamento original,
+                                        a titularidade e as
+                                        condições aplicáveis
+                                        à devolução.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                            <li>
+
+                                <span
+                                    class="cc-process-number"
+                                    aria-hidden="true"
+                                >
+                                    3
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Processamento financeiro
+                                    </strong>
+
+                                    <p>
+
+                                        Quando devida,
+                                        a devolução será
+                                        encaminhada pelo
+                                        procedimento financeiro
+                                        correspondente.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                            <li>
+
+                                <span
+                                    class="cc-process-number"
+                                    aria-hidden="true"
+                                >
+                                    4
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Confirmação da devolução
+                                    </strong>
+
+                                    <p>
+
+                                        A conclusão será
+                                        informada após a
+                                        confirmação validada
+                                        da operação financeira.
+
+                                    </p>
+
+                                </div>
+
+                            </li>
+
+                        </ol>
+
+                        <p class="cc-document-note">
+
+                            Os procedimentos operacionais
+                            não afastam nem restringem os
+                            direitos e prazos previstos
+                            na legislação aplicável.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ======================================
+                         23. CANAL ALTERNATIVO DE CANCELAMENTO
+
+                         Deve permanecer disponivel mesmo
+                         quando:
+
+                         - A sessao estiver expirada.
+                         - O pagamento nao for localizado.
+                         - O sistema estiver indisponivel.
+                         - A solicitacao online estiver
+                           desabilitada.
+                         - O prazo informado estiver vencido.
+
+                         O atendimento alternativo nao
+                         deve depender da habilitacao
+                         de novas cobrancas.
+
+                         Nao incluir tokens ou dados
+                         financeiros sensiveis no href.
+                         ====================================== -->
+
+                    <section
+                        class="cc-card cc-cancellation-support"
+                        aria-labelledby="cancelamento-suporte-titulo"
+                    >
+
+                        <div class="cc-section-header">
+
+                            <span
+                                class="cc-section-icon"
+                                aria-hidden="true"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    focusable="false"
+                                >
+
+                                    <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.5-4.5A8.5 8.5 0 1 1 21 11.5Z"/>
+
+                                    <path d="M9 10h7"/>
+
+                                    <path d="M9 14h4"/>
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <span class="cc-eyebrow">
+                                    Atendimento ao cliente
+                                </span>
+
+                                <h2 id="cancelamento-suporte-titulo">
+                                    Precisa cancelar pelo atendimento?
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                        <p>
+
+                            Caso não consiga registrar
+                            sua solicitação pelo sistema,
+                            entre em contato diretamente
+                            com a Casa Contábil.
+
+                        </p>
+
+                        <p>
+
+                            Informe o protocolo de atendimento,
+                            quando disponível, e manifeste
+                            sua intenção de cancelar
+                            a contratação.
+
+                        </p>
+
+                        <p>
+
+                            Guarde o registro da mensagem
+                            enviada e a respectiva data
+                            para acompanhamento da solicitação.
+
+                        </p>
+
+
+                        <!-- ==============================
+                             23.01. WHATSAPP
+
+                             Link inicial institucional.
+
+                             O pagamento.js pode atualizar
+                             a mensagem de atendimento,
+                             desde que nao inclua tokens
+                             ou credenciais privadas.
+                             ============================== -->
+
+                        <a
+                            id="link-atendimento-cancelamento"
+                            class="cc-button cc-button-whatsapp cc-button-full"
+                            href="https://wa.me/5569993842735?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20o%20cancelamento%20da%20minha%20contrata%C3%A7%C3%A3o."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Solicitar cancelamento pelo WhatsApp
+                        </a>
+
+
+                        <!-- ==============================
+                             23.02. EMAIL INSTITUCIONAL
+                             ============================== -->
+
+                        <a
+                            class="cc-button cc-button-secondary cc-button-full"
+                            href="mailto:diogoreissilva11@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20cancelamento"
+                        >
+                            Solicitar cancelamento por e-mail
+                        </a>
+
+                        <div class="cc-support-contact">
+
+                            <p>
+
+                                <strong>
+                                    WhatsApp:
+                                </strong>
+
+                                (69) 99384-2735
+
+                            </p>
+
+                            <p>
+
+                                <strong>
+                                    E-mail:
+                                </strong>
+
+                                diogoreissilva11@gmail.com
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- ==============================
+                             23.03. SEGURANCA DO ATENDIMENTO
+                             ============================== -->
+
+                        <div class="cc-support-notice">
+
+                            <strong>
+                                Atenção à segurança
+                            </strong>
+
+                            <p>
+
+                                Não realize pagamentos
+                                adicionais para liberar
+                                uma devolução.
+
+                                Não compartilhe senhas,
+                                tokens de acesso ou
+                                códigos de autenticação
+                                bancária.
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ======================================
+                         FIM DO BLOCO 02 DE 03
+
+                         COMPONENTES ELABORADOS:
+
+                         17. Politica de cancelamento.
+                         18. Elegibilidade e prazo.
+                         19. Iniciar solicitacao.
+                         20. Formulario de cancelamento.
+                         21. Acompanhamento do estorno.
+                         22. Orientacoes financeiras.
+                         23. Atendimento alternativo.
+
+                         REGRAS OPERACIONAIS:
+
+                         - Motivo opcional.
+                         - Limite de 500 caracteres.
+                         - Confirmacao expressa do cliente.
+                         - Valores nao editaveis.
+                         - Prazo informado pelo servidor.
+                         - Nenhum estorno pelo HTML.
+                         - Nenhuma credencial privada.
+                         - Nenhuma cobranca adicional.
+                         - Nenhuma confirmacao ficticia.
+                         - Atendimento alternativo disponivel.
+
+                         IMPORTANTE:
+
+                         A coluna cc-payment-column
+                         permanece aberta.
+
+                         Nao encerrar neste bloco:
+
+                         div.cc-payment-column
+                         div.cc-layout
+                         div.cc-container
+                         main
+                         body
+                         html
+
+                         PROXIMO BLOCO:
+
+                         24. Painel lateral.
+                         25. Acompanhamento operacional.
+                         26. Suporte institucional.
+                         27. Condicoes comerciais.
+                         28. Documentos financeiros.
+                         29. Rodape.
+                         30. Encerramento do arquivo.
+
+                         ====================================== -->
+                                        <!-- ======================================
+                         CASA CONTABIL
+                         ARQUIVO: pagamento.html
+                         VERSAO: 1.2.0
+
+                         ETAPA 07 - BLOCO 03 DE 03
+
+                         CONTINUACAO DOS BLOCOS 01 E 02
+
+                         OBJETIVOS:
+
+                         - Acompanhamento operacional.
+                         - Controle das etapas do atendimento.
+                         - Orientacao documental.
+                         - Suporte institucional.
+                         - Condicoes comerciais.
+                         - Documentos financeiros.
+                         - Privacidade.
+                         - Rodape institucional.
+
+                         A confirmacao financeira nao
+                         representa conclusao do servico.
+                         ====================================== -->
+
+
+                </div>
+
+
+                <!-- ==========================================
+                     24. PAINEL LATERAL
+
+                     Preservar os identificadores utilizados
+                     pelo pagamento.js.
+
+                     As etapas devem refletir as informacoes
+                     efetivamente disponiveis no servidor.
+
+                     Nenhuma etapa deve ser considerada
+                     concluida exclusivamente pelo HTML.
+                     ========================================== -->
+
+                <aside
+                    class="cc-sidebar"
+                    aria-label="Acompanhamento e suporte"
+                >
+
+
+                    <!-- ======================================
+                         25. ACOMPANHAMENTO OPERACIONAL
+                         ====================================== -->
+
+                    <section
+                        class="cc-card cc-timeline-card"
                         aria-labelledby="etapas-titulo"
                     >
 
-                        <h2 id="etapas-titulo">
-                            Próximas etapas
-                        </h2>
+                        <div class="cc-section-header">
+
+                            <span
+                                class="cc-section-icon"
+                                aria-hidden="true"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    focusable="false"
+                                >
+
+                                    <rect
+                                        x="5"
+                                        y="4"
+                                        width="14"
+                                        height="17"
+                                        rx="2"
+                                    />
+
+                                    <path d="M9 4V2h6v2"/>
+
+                                    <path d="m8 10 1 1 2-2"/>
+
+                                    <path d="M13 10h3"/>
+
+                                    <path d="m8 16 1 1 2-2"/>
+
+                                    <path d="M13 16h3"/>
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <span class="cc-eyebrow">
+                                    Organização do atendimento
+                                </span>
+
+                                <h2 id="etapas-titulo">
+                                    Próximas etapas
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                        <p class="cc-section-description">
+
+                            Conheça as etapas previstas
+                            para o atendimento e a execução
+                            dos serviços contratados.
+
+                        </p>
+
+
+                        <!-- ==============================
+                             25.01. LINHA DO TEMPO
+
+                             Estados utilizados:
+
+                             aguardando
+                             atual
+                             concluido
+
+                             O pagamento.js deve controlar
+                             os estados de acordo com as
+                             informacoes disponiveis.
+
+                             As etapas operacionais nao
+                             devem ser concluidas apenas
+                             pela confirmacao financeira.
+                             ============================== -->
 
                         <ol class="cc-timeline">
+
+
+                            <!-- ==========================
+                                 ETAPA 01
+                                 CONFIRMACAO FINANCEIRA
+                                 ========================== -->
 
                             <li
                                 id="etapa-pagamento"
@@ -681,13 +2760,21 @@
                                     </strong>
 
                                     <p id="etapa-pagamento-texto">
+
                                         Aguardando validação
                                         do pagamento.
+
                                     </p>
 
                                 </div>
 
                             </li>
+
+
+                            <!-- ==========================
+                                 ETAPA 02
+                                 ANALISE PROFISSIONAL
+                                 ========================== -->
 
                             <li
                                 id="etapa-analise"
@@ -708,13 +2795,24 @@
                                     </strong>
 
                                     <p>
+
                                         Avaliação profissional
-                                        do serviço solicitado.
+                                        do serviço solicitado,
+                                        identificação do escopo
+                                        e das condições necessárias
+                                        para o atendimento.
+
                                     </p>
 
                                 </div>
 
                             </li>
+
+
+                            <!-- ==========================
+                                 ETAPA 03
+                                 CONFERENCIA DOCUMENTAL
+                                 ========================== -->
 
                             <li
                                 id="etapa-documentos"
@@ -735,13 +2833,23 @@
                                     </strong>
 
                                     <p>
+
                                         Recebimento e análise
-                                        dos documentos necessários.
+                                        dos documentos necessários
+                                        para a execução do serviço,
+                                        quando aplicável.
+
                                     </p>
 
                                 </div>
 
                             </li>
+
+
+                            <!-- ==========================
+                                 ETAPA 04
+                                 EXECUCAO DO SERVICO
+                                 ========================== -->
 
                             <li
                                 id="etapa-execucao"
@@ -762,9 +2870,13 @@
                                     </strong>
 
                                     <p>
+
                                         Após aprovação,
-                                        documentação e formalização
-                                        da contratação, quando exigida.
+                                        conferência documental
+                                        e formalização da
+                                        contratação, quando
+                                        exigida.
+
                                     </p>
 
                                 </div>
@@ -773,25 +2885,139 @@
 
                         </ol>
 
+
+                        <!-- ==============================
+                             25.02. LIMITES DO ACOMPANHAMENTO
+
+                             A linha do tempo possui
+                             natureza informativa.
+
+                             Nao apresentar a conclusao
+                             automatica de etapas que
+                             ainda nao possuem integracao
+                             operacional com o servidor.
+                             ============================== -->
+
+                        <div class="cc-timeline-notice">
+
+                            <p>
+
+                                As etapas apresentadas
+                                representam o fluxo previsto
+                                de atendimento.
+
+                                A execução e a conclusão
+                                dos serviços dependem da
+                                confirmação das respectivas
+                                condições operacionais.
+
+                            </p>
+
+                        </div>
+
                     </section>
 
-                    <!-- SUPORTE -->
+
+                    <!-- ======================================
+                         26. SUPORTE INSTITUCIONAL
+
+                         O atendimento deve permanecer
+                         disponivel independentemente
+                         da situacao financeira.
+
+                         Preservar o identificador:
+
+                         link-whatsapp
+
+                         O JavaScript pode atualizar
+                         o endereco de atendimento.
+
+                         Nunca incluir credenciais
+                         privadas ou tokens de acesso.
+                         ====================================== -->
 
                     <section
                         class="cc-card cc-support"
                         aria-labelledby="suporte-titulo"
                     >
 
-                        <h2 id="suporte-titulo">
-                            Precisa de ajuda?
-                        </h2>
+                        <div class="cc-section-header">
+
+                            <span
+                                class="cc-section-icon"
+                                aria-hidden="true"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    focusable="false"
+                                >
+
+                                    <path d="M4 13v-2a8 8 0 0 1 16 0v2"/>
+
+                                    <rect
+                                        x="3"
+                                        y="12"
+                                        width="4"
+                                        height="6"
+                                        rx="1"
+                                    />
+
+                                    <rect
+                                        x="17"
+                                        y="12"
+                                        width="4"
+                                        height="6"
+                                        rx="1"
+                                    />
+
+                                    <path d="M19 18v1a2 2 0 0 1-2 2h-5"/>
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <span class="cc-eyebrow">
+                                    Atendimento ao cliente
+                                </span>
+
+                                <h2 id="suporte-titulo">
+                                    Precisa de ajuda?
+                                </h2>
+
+                            </div>
+
+                        </div>
 
                         <p>
-                            Nossa equipe está disponível
-                            para orientar você sobre
-                            pagamentos, documentos e
-                            contratação dos serviços.
+
+                            Entre em contato com a
+                            Casa Contábil para obter
+                            orientações sobre pagamentos,
+                            documentos, contratação
+                            e execução dos serviços.
+
                         </p>
+
+                        <p>
+
+                            Tenha em mãos o protocolo
+                            de atendimento, quando
+                            disponível.
+
+                        </p>
+
+
+                        <!-- ==============================
+                             26.01. WHATSAPP
+                             ============================== -->
 
                         <a
                             id="link-whatsapp"
@@ -802,19 +3028,100 @@
                             target="_blank"
                             rel="noopener noreferrer"
                         >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+
+                                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.5-4.5A8.5 8.5 0 1 1 21 11.5Z"/>
+
+                                <path d="M9 10h7"/>
+
+                                <path d="M9 14h4"/>
+
+                            </svg>
+
                             Falar pelo WhatsApp
+
                         </a>
 
                         <p class="cc-support-phone">
+
                             (69) 99384-2735
+
+                        </p>
+
+
+                        <!-- ==============================
+                             26.02. EMAIL
+                             ============================== -->
+
+                        <a
+                            class="cc-button
+                                   cc-button-secondary
+                                   cc-button-full"
+                            href="mailto:diogoreissilva11@gmail.com?subject=Atendimento%20Casa%20Cont%C3%A1bil"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="14"
+                                    rx="2"
+                                />
+
+                                <path d="m3 7 9 6 9-6"/>
+
+                            </svg>
+
+                            Enviar e-mail
+
+                        </a>
+
+                        <p class="cc-support-email">
+
+                            diogoreissilva11@gmail.com
+
                         </p>
 
                     </section>
 
-                    <!-- CONDICOES COMERCIAIS -->
+
+                    <!-- ======================================
+                         27. CONDICOES COMERCIAIS
+
+                         Separar:
+
+                         - Confirmacao financeira.
+                         - Formalizacao da contratacao.
+                         - Execucao do servico.
+                         - Entrega do servico.
+
+                         Nenhuma destas etapas deve ser
+                         confundida com as demais.
+                         ====================================== -->
 
                     <section
-                        class="cc-card cc-support"
+                        class="cc-card cc-support cc-contract-card"
                         aria-labelledby="contratacao-titulo"
                     >
 
@@ -823,12 +3130,68 @@
                         </h2>
 
                         <p>
-                            A confirmação do pagamento não
-                            representa conclusão automática
-                            do serviço contábil. A solicitação
-                            permanece sujeita à análise
-                            profissional e às condições
-                            de contratação.
+
+                            A confirmação do pagamento
+                            não representa a conclusão
+                            automática do serviço contábil.
+
+                        </p>
+
+                        <p>
+
+                            A solicitação permanece sujeita
+                            à análise profissional e às
+                            condições de contratação
+                            previamente informadas.
+
+                        </p>
+
+                        <ul class="cc-contract-list">
+
+                            <li>
+
+                                Identificação do serviço
+                                solicitado.
+
+                            </li>
+
+                            <li>
+
+                                Validação das condições
+                                comerciais.
+
+                            </li>
+
+                            <li>
+
+                                Conferência dos documentos
+                                necessários.
+
+                            </li>
+
+                            <li>
+
+                                Formalização contratual,
+                                quando exigida.
+
+                            </li>
+
+                            <li>
+
+                                Execução conforme o escopo
+                                e os prazos aplicáveis.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            Eventuais serviços adicionais
+                            deverão ser informados ao
+                            cliente e submetidos à sua
+                            aprovação antes de nova cobrança.
+
                         </p>
 
                         <a
@@ -837,50 +3200,573 @@
                                    cc-button-secondary
                                    cc-button-full"
                         >
+
                             Consultar termos de serviço
+
+                        </a>
+
+                    </section>
+
+
+                    <!-- ======================================
+                         28. DOCUMENTOS FINANCEIROS
+
+                         Esta secao possui natureza
+                         exclusivamente informativa.
+
+                         A emissao e a disponibilizacao
+                         dos documentos dependerao
+                         da integracao operacional.
+
+                         Nao gerar documentos ficticios.
+                         Nao apresentar links de download
+                         sem documentos efetivamente
+                         emitidos e autorizados.
+                         ====================================== -->
+
+                    <section
+                        class="cc-card cc-financial-documents"
+                        aria-labelledby="documentos-financeiros-titulo"
+                    >
+
+                        <div class="cc-section-header">
+
+                            <span
+                                class="cc-section-icon"
+                                aria-hidden="true"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    focusable="false"
+                                >
+
+                                    <path d="M6 3h8l4 4v14H6z"/>
+
+                                    <path d="M14 3v5h4"/>
+
+                                    <path d="M9 12h6"/>
+
+                                    <path d="M9 16h6"/>
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <span class="cc-eyebrow">
+                                    Organização financeira
+                                </span>
+
+                                <h2 id="documentos-financeiros-titulo">
+                                    Documentos financeiros
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                        <p>
+
+                            Conheça os documentos relacionados
+                            à contratação e ao pagamento
+                            dos serviços.
+
+                        </p>
+
+
+                        <!-- ==============================
+                             28.01. COMPROVANTE
+                             ============================== -->
+
+                        <article class="cc-document-item">
+
+                            <h3>
+                                Comprovante de pagamento
+                            </h3>
+
+                            <p>
+
+                                Documento disponibilizado
+                                pela instituição financeira
+                                responsável pela transação.
+
+                            </p>
+
+                            <p class="cc-document-status">
+
+                                Consulte o aplicativo
+                                ou a plataforma utilizada
+                                para realizar o pagamento.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- ==============================
+                             28.02. RECIBO
+                             ============================== -->
+
+                        <article class="cc-document-item">
+
+                            <h3>
+                                Recibo de pagamento
+                            </h3>
+
+                            <p>
+
+                                Documento de quitação,
+                                quando aplicável, emitido
+                                após a validação do
+                                recebimento financeiro.
+
+                            </p>
+
+                            <p class="cc-document-status">
+
+                                Informações disponíveis
+                                pelo atendimento.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- ==============================
+                             28.03. NOTA FISCAL
+
+                             A emissao deve observar
+                             a legislacao aplicavel.
+
+                             Nao condicionar o cumprimento
+                             de obrigacoes fiscais a uma
+                             solicitacao do cliente.
+                             ============================== -->
+
+                        <article class="cc-document-item">
+
+                            <h3>
+                                Nota fiscal de serviço
+                            </h3>
+
+                            <p>
+
+                                Documento fiscal emitido
+                                conforme a legislação
+                                aplicável à prestação
+                                dos serviços.
+
+                            </p>
+
+                            <p class="cc-document-status">
+
+                                Consulte o atendimento
+                                para obter informações
+                                sobre sua disponibilização.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- ==============================
+                             28.04. COMPROVANTE DE ESTORNO
+                             ============================== -->
+
+                        <article class="cc-document-item">
+
+                            <h3>
+                                Comprovante de devolução
+                            </h3>
+
+                            <p>
+
+                                Documento relacionado
+                                à devolução efetivamente
+                                realizada pela instituição
+                                financeira.
+
+                            </p>
+
+                            <p class="cc-document-status">
+
+                                Disponibilidade condicionada
+                                à realização e à confirmação
+                                da devolução.
+
+                            </p>
+
+                        </article>
+
+
+                        <!-- ==============================
+                             28.05. ATENDIMENTO DOCUMENTAL
+
+                             Nao duplicar o identificador
+                             btn-nota-fiscal do bloco 01.
+
+                             Este link representa somente
+                             atendimento institucional.
+                             ============================== -->
+
+                        <a
+                            class="cc-button
+                                   cc-button-secondary
+                                   cc-button-full"
+                            href="https://wa.me/5569993842735?text=Ol%C3%A1%2C%20gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20sobre%20os%20documentos%20financeiros%20da%20minha%20contrata%C3%A7%C3%A3o."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            Consultar documentos
+
+                        </a>
+
+                        <p class="cc-document-note">
+
+                            A impressão desta página
+                            possui finalidade informativa
+                            e não substitui documentos
+                            fiscais ou comprovantes oficiais.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ======================================
+                         29. PRIVACIDADE E SEGURANCA
+
+                         Nao solicitar dados desnecessarios.
+
+                         Nao apresentar tokens, senhas
+                         ou identificadores internos.
+
+                         A protecao efetiva dos dados
+                         depende tambem da infraestrutura
+                         e das regras do servidor.
+                         ====================================== -->
+
+                    <section
+                        class="cc-card cc-privacy-card"
+                        aria-labelledby="privacidade-titulo"
+                    >
+
+                        <div class="cc-section-header">
+
+                            <span
+                                class="cc-section-icon"
+                                aria-hidden="true"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    focusable="false"
+                                >
+
+                                    <rect
+                                        x="5"
+                                        y="10"
+                                        width="14"
+                                        height="11"
+                                        rx="2"
+                                    />
+
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                                    <path d="M12 14v3"/>
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <span class="cc-eyebrow">
+                                    Proteção de dados
+                                </span>
+
+                                <h2 id="privacidade-titulo">
+                                    Privacidade e segurança
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                        <p>
+
+                            As informações relacionadas
+                            à contratação e ao pagamento
+                            devem ser utilizadas para
+                            as finalidades necessárias
+                            ao atendimento e ao cumprimento
+                            das obrigações aplicáveis.
+
+                        </p>
+
+                        <ul class="cc-privacy-list">
+
+                            <li>
+
+                                Não compartilhe senhas
+                                ou códigos de autenticação.
+
+                            </li>
+
+                            <li>
+
+                                Não envie tokens de acesso
+                                pelos canais de atendimento.
+
+                            </li>
+
+                            <li>
+
+                                Utilize os canais oficiais
+                                da Casa Contábil.
+
+                            </li>
+
+                            <li>
+
+                                Evite acessar informações
+                                financeiras em dispositivos
+                                públicos ou compartilhados.
+
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            Para informações sobre o
+                            tratamento de dados pessoais
+                            e o exercício dos direitos
+                            previstos na legislação,
+                            consulte nossa política
+                            de privacidade.
+
+                        </p>
+
+                        <a
+                            href="privacidade.html"
+                            class="cc-button
+                                   cc-button-secondary
+                                   cc-button-full"
+                        >
+
+                            Política de privacidade
+
+                        </a>
+
+                    </section>
+
+
+                    <!-- ======================================
+                         30. RECUPERACAO DO ATENDIMENTO
+
+                         Canal alternativo quando a
+                         autorizacao financeira expirar.
+
+                         Nao gerar novos tokens pelo HTML.
+
+                         A recuperacao automatizada
+                         dependera de implementacao
+                         posterior no servidor.
+                         ====================================== -->
+
+                    <section
+                        class="cc-card cc-access-recovery"
+                        aria-labelledby="recuperacao-titulo"
+                    >
+
+                        <h2 id="recuperacao-titulo">
+                            Não consegue acessar seu pagamento?
+                        </h2>
+
+                        <p>
+
+                            A autorização de consulta
+                            pode possuir prazo de validade.
+
+                        </p>
+
+                        <p>
+
+                            Caso seu acesso esteja
+                            indisponível ou expirado,
+                            solicite orientação pelo
+                            atendimento da Casa Contábil.
+
+                        </p>
+
+                        <p>
+
+                            A indisponibilidade da consulta
+                            não altera os direitos legais
+                            relacionados à contratação,
+                            ao cancelamento ou à devolução
+                            de valores.
+
+                        </p>
+
+                        <a
+                            class="cc-button
+                                   cc-button-secondary
+                                   cc-button-full"
+                            href="https://wa.me/5569993842735?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20para%20acessar%20o%20acompanhamento%20financeiro%20da%20minha%20contrata%C3%A7%C3%A3o."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            Solicitar ajuda com o acesso
+
                         </a>
 
                     </section>
 
                 </aside>
 
+
+                <!-- ======================================
+                     ENCERRAMENTO DO PAINEL LATERAL
+                     ====================================== -->
+
+
             </div>
+
+
+            <!-- ==========================================
+                 31. ORIENTACAO INSTITUCIONAL FINAL
+                 ========================================== -->
+
+            <section
+                class="cc-institutional-notice"
+                aria-labelledby="institucional-titulo"
+            >
+
+                <div class="cc-institutional-content">
+
+                    <h2 id="institucional-titulo">
+
+                        Casa Contábil
+
+                    </h2>
+
+                    <p>
+
+                        Contabilidade e soluções
+                        empresariais.
+
+                    </p>
+
+                    <p>
+
+                        Atendimento profissional,
+                        organização das informações
+                        e acompanhamento dos serviços.
+
+                    </p>
+
+                    <p class="cc-institutional-registration">
+
+                        Responsável técnico:
+                        Diogo Reis Silva
+
+                        <span aria-hidden="true">
+                            |
+                        </span>
+
+                        CRC: RO-011266/O-5
+
+                    </p>
+
+                    <p>
+
+                        Ji-Paraná — Rondônia
+
+                    </p>
+
+                </div>
+
+            </section>
 
         </div>
 
     </main>
 
-    <!-- 07. RODAPE INSTITUCIONAL -->
+
+    <!-- ==============================================
+         32. RODAPE INSTITUCIONAL
+
+         Preservar a identificacao profissional
+         e os canais oficiais de atendimento.
+
+         Nao apresentar CNPJ, endereco comercial
+         ou outras informacoes nao confirmadas.
+         ============================================== -->
 
     <footer class="cc-footer">
 
         <div class="cc-container cc-footer-inner">
 
-            <div>
+
+            <!-- ======================================
+                 32.01. IDENTIFICACAO PROFISSIONAL
+                 ====================================== -->
+
+            <div class="cc-footer-brand">
 
                 <strong>
                     Casa Contábil
                 </strong>
 
                 <p>
-                    Responsável técnico: Diogo Reis Silva
+
+                    Responsável técnico:
+                    Diogo Reis Silva
+
                 </p>
 
                 <p>
+
                     CRC: RO-011266/O-5
+
                 </p>
 
                 <p>
+
                     Ji-Paraná — Rondônia
+
                 </p>
 
                 <p>
+
                     Atendimento contábil online
+
                 </p>
 
             </div>
 
-            <div>
+
+            <!-- ======================================
+                 32.02. NAVEGACAO INSTITUCIONAL
+                 ====================================== -->
+
+            <div class="cc-footer-navigation">
 
                 <nav
                     class="cc-footer-links"
@@ -888,63 +3774,360 @@
                 >
 
                     <a href="index.html">
+
                         Início
+
+                    </a>
+
+                    <a href="atendimento.html">
+
+                        Serviços contábeis
+
                     </a>
 
                     <a href="termos.html">
+
                         Termos de serviço
+
                     </a>
 
                     <a href="privacidade.html">
+
                         Privacidade
+
                     </a>
 
                 </nav>
 
-                <p>
 
-                    Instagram:
+                <!-- ==================================
+                     32.03. CONTATOS INSTITUCIONAIS
+                     ================================== -->
 
-                    <a
-                        href="https://www.instagram.com/casa.contabil/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        @casa.contabil
-                    </a>
+                <div class="cc-footer-contact">
 
-                </p>
+                    <p>
 
-                <p>
+                        WhatsApp:
+
+                        <a
+                            href="https://wa.me/5569993842735"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            (69) 99384-2735
+
+                        </a>
+
+                    </p>
+
+                    <p>
+
+                        E-mail:
+
+                        <a href="mailto:diogoreissilva11@gmail.com">
+
+                            diogoreissilva11@gmail.com
+
+                        </a>
+
+                    </p>
+
+                    <p>
+
+                        Instagram:
+
+                        <a
+                            href="https://www.instagram.com/casa.contabil/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            @casa.contabil
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+
+                <!-- ==================================
+                     32.04. DIREITOS RESERVADOS
+                     ================================== -->
+
+                <p class="cc-footer-copyright">
+
                     © 2026 Casa Contábil.
                     Todos os direitos reservados.
+
                 </p>
 
             </div>
 
         </div>
 
+
+        <!-- ==========================================
+             32.05. INFORMACAO FINANCEIRA
+
+             Nao utilizar selos de certificacao
+             ou garantias de seguranca que nao
+             tenham sido efetivamente comprovados.
+             ========================================== -->
+
+        <div class="cc-container cc-footer-bottom">
+
+            <p>
+
+                As informações financeiras desta página
+                dependem da validação do servidor.
+
+                Nenhuma confirmação de pagamento ou
+                devolução é realizada exclusivamente
+                pelo navegador.
+
+            </p>
+
+            <a
+                href="#conteudo-principal"
+                class="cc-back-top"
+            >
+
+                Voltar ao início da página
+
+            </a>
+
+        </div>
+
     </footer>
+
+
+    <!-- ==============================================
+         33. ENCERRAMENTO DA PAGINA
+
+         Os scripts config.js e pagamento.js
+         foram carregados no head com defer.
+
+         Nao duplicar o carregamento dos scripts.
+
+         Nao adicionar scripts financeiros
+         diretamente neste arquivo.
+
+         Nao inserir credenciais privadas.
+
+         Nao criar cobrancas pelo HTML.
+
+         Nao executar devolucoes pelo HTML.
+         ============================================== -->
 
 </body>
 
 </html>
 
-<!-- ==============================================
-     FIM - PAGAMENTO.HTML
+
+<!-- ==================================================
+     FIM DO BLOCO 03 DE 03
+
      CASA CONTABIL
-     VERSAO: 1.1.0
+     ARQUIVO: pagamento.html
+     VERSAO: 1.2.0
 
-     DEPENDENCIAS:
-     pagamento.css - VERSAO 1.0.0
-     config.js - VERSAO 2.3.0
-     pagamento.js
+     ETAPA 07 - ATUALIZACAO DO FRONTEND FINANCEIRO
 
-     NENHUM TOKEN OU SEGREDO ADMINISTRATIVO
-     DEVE SER INSERIDO NESTE ARQUIVO.
+     DEPENDENCIAS PREVISTAS:
 
-     A CONFIRMACAO FINANCEIRA DEPENDE
-     EXCLUSIVAMENTE DA RESPOSTA DO SERVIDOR.
+     config.js     - VERSAO 3.4.0
+     pagamento.js  - VERSAO 1.2.0
+     pagamento.css - ATUALIZACAO PENDENTE
 
-     PAGAMENTOS REAIS DESATIVADOS.
-     ============================================== -->
+
+     ==================================================
+     COMPONENTES DO BLOCO 01
+     ==================================================
+
+     01. Acessibilidade.
+     02. Cabecalho institucional.
+     03. Identificacao do ambiente.
+     04. Conteudo principal.
+     05. JavaScript desativado.
+     06. Mensagens de erro.
+     07. Avisos operacionais.
+     08. Layout financeiro.
+     09. Coluna principal.
+     10. Cartao financeiro.
+     11. Identificacao Pix.
+     12. Dados autorizados.
+     13. Acoes do cliente.
+     14. Atualizacao financeira.
+     15. Natureza do documento.
+     16. Seguranca financeira.
+
+
+     ==================================================
+     COMPONENTES DO BLOCO 02
+     ==================================================
+
+     17. Politica de cancelamento.
+     18. Area de cancelamento.
+     19. Iniciar solicitacao.
+     20. Formulario de cancelamento.
+     21. Acompanhamento do estorno.
+     22. Orientacoes sobre devolucao.
+     23. Canal alternativo de atendimento.
+
+
+     ==================================================
+     COMPONENTES DO BLOCO 03
+     ==================================================
+
+     24. Painel lateral.
+     25. Acompanhamento operacional.
+     26. Suporte institucional.
+     27. Condicoes comerciais.
+     28. Documentos financeiros.
+     29. Privacidade e seguranca.
+     30. Recuperacao do atendimento.
+     31. Orientacao institucional.
+     32. Rodape institucional.
+     33. Encerramento da pagina.
+
+
+     ==================================================
+     IDENTIFICADORES PRINCIPAIS DO PAGAMENTO.JS
+     ==================================================
+
+     aviso-ambiente
+     pagamento-card
+     carregamento
+     carregamento-texto
+     status-titulo
+     status-mensagem
+     pagamento-valor
+     dados-pagamento
+     pagamento-protocolo
+     pagamento-status
+     pagamento-metodo
+     pagamento-data
+     pagamento-provedor
+     pagamento-ambiente
+     atendimento-status
+     mensagem-erro
+     erro-titulo
+     erro-descricao
+     mensagem-aviso
+     aviso-titulo
+     aviso-descricao
+     btn-atualizar
+     btn-imprimir
+     btn-copiar-protocolo
+     btn-nota-fiscal
+     ultima-atualizacao
+     consulta-automatica
+     feedback-acao
+     etapa-pagamento
+     etapa-pagamento-texto
+     etapa-analise
+     etapa-documentos
+     etapa-execucao
+     link-whatsapp
+
+
+     ==================================================
+     IDENTIFICADORES ADICIONAIS - PIX
+     ==================================================
+
+     area-pix
+     pix-status
+
+
+     ==================================================
+     IDENTIFICADORES ADICIONAIS - CANCELAMENTO
+     ==================================================
+
+     area-cancelamento
+     cancelamento-prazo
+     cancelamento-elegibilidade
+     cancelamento-mensagem
+     cancelamento-valor
+     btn-solicitar-estorno
+     form-cancelamento
+     cancelamento-motivo
+     cancelamento-aceite
+     btn-confirmar-estorno
+     btn-desistir-estorno
+     link-atendimento-cancelamento
+
+
+     ==================================================
+     IDENTIFICADORES ADICIONAIS - ESTORNO
+     ==================================================
+
+     area-acompanhamento-estorno
+     estorno-protocolo
+     estorno-status
+     estorno-valor
+     estorno-data
+     estorno-concluido-em
+     estorno-mensagem
+     btn-atualizar-estorno
+     btn-copiar-protocolo-estorno
+
+
+     ==================================================
+     REGRAS OPERACIONAIS
+     ==================================================
+
+     - Nenhuma credencial privada no HTML.
+
+     - Nenhuma autorizacao financeira local.
+
+     - Nenhuma confirmacao ficticia de pagamento.
+
+     - Nenhuma confirmacao ficticia de devolucao.
+
+     - Nenhuma cobranca criada pelo HTML.
+
+     - Nenhum estorno executado pelo HTML.
+
+     - Nenhum valor de devolucao editavel.
+
+     - Nenhum motivo obrigatorio para exercer
+       o direito legal de arrependimento.
+
+     - Nenhuma emissao ficticia de documentos.
+
+     - Nenhuma conclusao automatica de servicos.
+
+     - Nenhuma recuperacao insegura de tokens.
+
+     - Atendimento alternativo disponivel.
+
+     - Validacao financeira pelo servidor.
+
+     - Revisao integrada pendente.
+
+
+     ==================================================
+     SITUACAO DO DESENVOLVIMENTO
+     ==================================================
+
+     ESTRUTURA HTML: ELABORADA.
+
+     ESTILIZACAO DOS NOVOS COMPONENTES: PENDENTE.
+
+     INTEGRACAO FINANCEIRA: PENDENTE.
+
+     INTEGRACAO DE ESTORNOS: PENDENTE.
+
+     RECUPERACAO DE ACESSO: PENDENTE.
+
+     TESTES INTEGRADOS: PENDENTES.
+
+     PAGAMENTOS REAIS: DESATIVADOS
+     NA CONFIGURACAO PREVISTA DE HOMOLOGACAO.
+
+
+     FIM DO ARQUIVO PAGAMENTO.HTML
+     ================================================== -->
